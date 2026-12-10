@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شجرة الإسناد · Isnad Studio</title>
+<style>
+:root{color-scheme:light;--ink:#18362e;--muted:#52665b;--line:#d5dfd5;--paper:#f7f7ee;--green:#216755;--gold:#985315;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0} button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,input,textarea,select{border:1px solid var(--line);border-radius:8px;background:white;padding:.58rem .75rem}button:hover{background:#edf4ed}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:#fff;border-color:var(--green)}button.primary:hover{background:#194f41}button.danger{color:#94392a}
+header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header h1{margin:0;font-size:1.65rem}header p{margin:.35rem 0 0;color:#c9ded1;font-size:.85rem}header button{color:var(--ink)}
+main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
+.graph.fit svg{max-width:100%;height:auto}
+.legend .unknown::before{border-top:3px dotted #65736d}.tag.unknown{color:#65736d}
+.legend .mawquf::before{border-top:3px solid #315c9b}.tag.mawquf{color:#315c9b}
+.strength-scale{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.8rem;color:var(--muted)}
+.strength-scale input{flex:1;height:.55rem;padding:0;border:0;appearance:none;background:linear-gradient(to right,hsl(0,66%,39%),hsl(36.25,66%,39%),hsl(72.5,66%,39%),hsl(108.75,66%,39%),hsl(145,66%,39%))}
+.strength-scale input::-webkit-slider-thumb{appearance:none;width:1rem;height:1rem;border:2px solid #18362e;border-radius:50%;background:#fff}
+.strength-scale input::-moz-range-thumb{width:.8rem;height:.8rem;border:2px solid #18362e;border-radius:50%;background:#fff}
+@media(max-width:810px){main{grid-template-columns:1fr}.workspace{grid-row:1}.graph{max-height:54vh}} 
+</style>
+<header>
+  <div><h1>شجرة الإسناد</h1><p lang="en" dir="ltr">Isnad Studio</p></div>
+  <div class="actions">
+    <button id="example">مثال حديث الجبن</button><button id="newProject">مشروع فارغ</button>
+    <button id="saveProject">حفظ المشروع</button><button id="openProject">فتح مشروع</button>
+    <input id="projectFile" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <aside class="panel">
+    <div class="pad">
+      <h2>المشروع</h2>
+      <label for="projectTitle">عنوان الشجرة</label><input id="projectTitle" dir="auto" maxlength="160">
+    </div>
+    <form id="routeForm" class="pad divider">
+      <h2 id="formTitle">إضافة طريق</h2>
+      <label for="source">المصدر والموضع</label><input id="source" dir="auto" maxlength="180" required placeholder="سنن أبي داود، رقم 3819">
+      <label for="narrationType">نوع الرواية</label>
+      <input id="narrationType" type="text" dir="auto" maxlength="24" aria-describedby="typeHelp" placeholder="موصول، موقوف، مرسل">
+      <small id="typeHelp">اترك الحقل فارغاً للتصنيف التلقائي.</small>
+      <label for="chain">الرواة بالترتيب</label>
+      <small id="chainHelp">اكتب اسماً في كل سطر، بدءاً بالمُخرِّج وانتهاءً بصاحب الخبر. اختم الخبر المرفوع بـ «النبي ﷺ»، والموقوف بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.</small>
+      <textarea id="chain" dir="auto" rows="7" required aria-describedby="chainHelp" placeholder="أبو داود&#10;يحيى بن موسى البلخي&#10;إبراهيم بن عيينة"></textarea>
+      <label for="note">ملاحظة</label><textarea id="note" dir="auto" rows="2" maxlength="240"></textarea>
+      <div class="actions"><button id="submitRoute" class="primary">أضف الطريق</button><button id="cancelRoute" type="button" hidden>إلغاء</button></div>
+    </form>
+  </aside>
+  <section class="panel workspace" aria-labelledby="treeTitle">
+    <div class="pad">
+      <div class="bar"><h2 id="treeTitle">الشجرة</h2>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+      </div>
+      <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى، وتتجه الأسهم نزولاً إلى الرواة ثم المُخرِّجين. انقر على اسم الراوي لتعديله.</p>
+      <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span></div>
+      <p id="status" class="message" role="status"></p>
+    </div>
+    <div id="graph" class="graph fit"></div>
+    <div class="pad"><div class="bar"><h2>الطرق والمصادر</h2><small id="counts"></small></div><div id="routes"></div></div>
+  </section>
+</main>
+<dialog id="nodeDialog" aria-labelledby="nodeHeading">
+  <form id="nodeForm">
+    <h2 id="nodeHeading">تعديل الراوي</h2>
+    <label for="nodeName">الاسم في جميع الطرق</label><input id="nodeName" dir="auto" maxlength="160" required>
+    <label for="nodeRole">طبقة الراوي</label><select id="nodeRole"><option value="unknown">غير محددة</option><option value="companion">صحابي</option><option value="successor">تابعي</option><option value="prophet">النبي ﷺ</option></select>
+    <label for="nodeAssessment">تقدير الراوي</label>
+    <input id="nodeAssessment" type="text" dir="auto" maxlength="80" list="assessmentTerms" aria-describedby="strengthHelp" placeholder="ضعيف، مقبول، ثقة…">
+    <datalist id="assessmentTerms"></datalist>
+    <small id="strengthHelp">اختر عبارة أو اكتب وصفك، واضبط لونه حسب تقديرك.</small>
+    <label for="assessmentTone">لون التقدير</label>
+    <div class="strength-scale" dir="ltr"><span>أضعف</span><input id="assessmentTone" type="range" min="0" max="100" aria-valuetext="وسط التدرج"><span>أقوى</span></div>
+    <label class="check"><input type="checkbox" id="mergeNode">ادمج مع الراوي الموجود إذا تطابق الاسمان</label>
+    <p id="nodeError" class="message error" role="alert"></p>
+    <div class="actions"><button class="primary">حفظ الراوي</button><button type="button" id="cancelNode">إلغاء</button></div>
+  </form>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const labels = {connected:'موصول', mawquf:'موقوف', mursal:'مرسل', unknown:'غير محدد'};
+const colors = {connected:'#216755', mawquf:'#315c9b', mursal:'#985315', unknown:'#65736d'};
+const dashes = {connected:'', mawquf:'', mursal:' stroke-dasharray="7 5"', unknown:' stroke-dasharray="2 5"'};
+const typedKinds = new Map([
+  ['موصول','connected'], ['mawsul','connected'],
+  ['موقوف','mawquf'], ['mawquf','mawquf'],
+  ['مرسل','mursal'], ['mursal','mursal']
+]);
+const typeError = 'اكتب موصول أو موقوف أو مرسل، أو اترك الحقل فارغاً.';
+const routeLabel = route => route.kind==='connected' && !route.narrationType ? 'موصول ظاهراً' : labels[route.kind];
+const prophet = 'النبي ﷺ', umar = 'ابن عمر', shabi = 'الشعبي';
+const amr = 'عمرو بن منصور', isa = 'عيسى بن يونس', yahya = 'يحيى بن موسى البلخي';
+const ibrahim = 'إبراهيم بن عيينة', dawud = 'أبو داود';
+const common = [amr, shabi, umar, prophet];
+const abuDawud = [dawud, yahya, ibrahim, ...common];
+const razzaq = ['عبد الرزاق', 'قيس بن الربيع', amr];
+const abdSource = 'مصنف عبد الرزاق، رقم 8795 (9074 في طبعة التأصيل)';
+const roles = ['unknown','companion','successor','prophet'];
+const knownRoles = new Map([
+  [prophet,'prophet'], ['النبي','prophet'], ['رسول الله','prophet'], ['رسول الله ﷺ','prophet'],
+  ['النبي صلى الله عليه وسلم','prophet'], ['رسول الله صلى الله عليه وسلم','prophet'],
+  [umar,'companion'], ['عبد الله بن عمر','companion'], ['ابن عباس','companion'],
+  ['عبد الله بن عباس','companion'], [shabi,'successor'],
+  ['عامر الشعبي','successor'], ['عامر بن شراحيل الشعبي','successor'], ['الضحاك بن مزاحم','successor']
+]);
+const example = {
+  version:1, title:'حديث الجبن في غزوة تبوك',
+  routes:[
+    ['مسند مسدد، المطالب العالية 2413', ['مسدد', isa, ...common]],
+    ['مصنف ابن أبي شيبة، رقم 24427', ['ابن أبي شيبة', isa, amr, shabi, prophet]],
+    [abdSource, [...razzaq, shabi, prophet], 'رواية الشعبي والضحاك مقرونين، وهذا فرع الشعبي.'],
+    [abdSource, [...razzaq, 'الضحاك بن مزاحم', prophet], 'رواية الشعبي والضحاك مقرونين، وهذا فرع الضحاك.'],
+    ['سنن أبي داود، رقم 3819', abuDawud],
+    ['السنن الكبرى للبيهقي، 10/6', ['البيهقي','أبو علي الروذباري','محمد بن بكر', ...abuDawud]],
+    ['صحيح ابن حبان، الإحسان رقم 2541', ['ابن حبان','الحسن بن سفيان', yahya, ibrahim, ...common], 'يحيى بن موسى بن ختّ هو يحيى بن موسى البلخي.'],
+    ['مسند البزار، 12/9', ['البزار','الحسن بن حماد', ibrahim, ...common]],
+    ['المعجم الأوسط للطبراني، رقم 1026', ['الطبراني','محمد بن عبد الله بن بكر السراج العسكري','محمد بن عباد المكي', ibrahim, ...common], 'ورد عمرو بن منصور في هذا المصدر منسوباً إلى المشرق: المشرقي.'],
+    ['علل ابن أبي حاتم، مسألة 1488', ['جابر الجعفي', shabi, 'ابن عباس', prophet], 'ذكر أبو حاتم هذا الوجه في سياق بيان العلة وحكم عليه بالنكارة. السلسلة تبدأ بجابر كما ذُكرت في المسألة.']
+  ].map(([source,chain,note='']) => ({source,chain,note}))
+};
+const storageKey = 'isnad-studio-v1';
+const clean = value => value.trim().replace(/\s+/gu, ' ').normalize('NFC');
+const strengthColor = score => `hsl(${score*1.45}, 66%, 39%)`;
+const assessmentOf = (name,assessments) => Object.hasOwn(assessments,name) ? assessments[name] : null;
+const assessmentPresets = [
+  ['متروك',6,'abandoned'], ['ضعيف جدا',13,'very weak'], ['ضعيف',23,'weak'],
+  ['سيئ الحفظ',29,'poor memory'], ['يخطئ',43,'makes errors','makes error'],
+  ['صدوق يهم',52], ['مقبول',57,'acceptable'], ['صدوق',68,'truthful'],
+  ['جيد الحفظ',78,'good memory'], ['ثقة',90,'thiqah','trustworthy'], ['ثقة ثبت',100]
+];
+const assessmentKey = text => clean(text).normalize('NFD').replace(/[\u0640\p{M}]/gu,'').toLowerCase();
+const assessmentColors = new Map(assessmentPresets.flatMap(([label,tone,...aliases]) =>
+  [label,...aliases].map(term=>[assessmentKey(term),tone])));
+for (const [label] of assessmentPresets) {
+  const option = document.createElement('option');
+  option.value = label;
+  $('assessmentTerms').append(option);
+}
+function typedKind(value) {
+  return typedKinds.get(clean(value).normalize('NFD').replace(/[\u0640\p{M}]/gu,'').toLowerCase());
+}
+function narratorRole(name, metadata) {
+  if (Object.hasOwn(metadata,name)) return metadata[name];
+  return knownRoles.get(clean(name.replace(/[\u0640\p{M}]/gu,''))) ?? 'unknown';
+}
+function classify(chain, metadata) {
+  const generations = chain.map(name => narratorRole(name,metadata));
+  const earlier = generations.slice(0,-1);
+  if (generations.at(-1)!=='prophet' || earlier.includes('prophet') ||
+      chain.slice(0,-1).some(name => /^(?:[.…؟?]+|انقطاع|راو(?:ي|ٍ)? (?:مجهول|مبهم))$/u.test(name))) return 'unknown';
+  if (earlier.at(-1)==='companion') return 'connected';
+  if (earlier.at(-1)==='successor' && !earlier.includes('companion')) return 'mursal';
+  return 'unknown';
+}
+const escaped = value => String(value).replace(/[&<>"']/g, char =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[char]);
+const font = 'Tahoma, Arial, sans-serif';
+const measure = document.createElement('canvas').getContext('2d');
+let project = structuredClone(example), editing = null, focusedRoute = null, selectedName = '';
+let hiddenRoutes = new Set();
+let drawing = null;
+
+function buildGraph(routes) {
+  const nodes = new Map(), edges = new Map();
+  for (const [index, route] of routes) {
+    for (const name of route.chain) {
+      if (!nodes.has(name)) nodes.set(name, {name, rank:0, incoming:0, next:[]});
+    }
+    for (let i = 1; i < route.chain.length; i++) {
+      const from = nodes.get(route.chain[i]), to = nodes.get(route.chain[i-1]);
+      const key = JSON.stringify([from.name,to.name]);
+      if (!edges.has(key)) {
+        const edge = {from,to,types:new Set(),routes:[]};
+        edges.set(key, edge);
+        from.next.push(to);
+        to.incoming++;
+      }
+      const edge = edges.get(key);
+      edge.types.add(route.kind);
+      edge.routes.push(index + 1);
+    }
+  }
+  const queue = [...nodes.values()].filter(node => node.incoming === 0);
+  for (const node of queue) {
+    for (const next of node.next) {
+      next.rank = Math.max(next.rank, node.rank + 1);
+      if (--next.incoming === 0) queue.push(next);
+    }
+  }
+  if (queue.length !== nodes.size) throw new Error('تؤدي هذه الأسماء وترتيبها إلى حلقة في الإسناد. راجع ترتيب الرواة أو ميّز بين الأسماء المتشابهة.');
+  return {nodes, edges};
+}
+
+function validate(data) {
+  const limited = (value,max) => typeof value === 'string' && value.length <= max;
+  if (data?.version !== 1 || !limited(data.title,160) || !Array.isArray(data.routes) || data.routes.length > 200) {
+    throw new Error('تعذّر فتح المشروع. اختر ملف JSON من شجرة الإسناد، بحد أقصى 200 طريق.');
+  }
+  const narratorRoles = data.narratorRoles ?? {};
+  if (typeof narratorRoles!=='object' || Array.isArray(narratorRoles) ||
+      Object.entries(narratorRoles).some(([name,role])=>!limited(name,160) || !clean(name) || !roles.includes(role))) {
+    throw new Error('تعذّرت قراءة طبقات الرواة من ملف المشروع.');
+  }
+  const legacyStrengths = data.narratorStrengths ?? {};
+  const narratorAssessments = data.narratorAssessments ?? Object.fromEntries(
+    Object.entries(legacyStrengths).map(([name,tone])=>[name,{label:'تقدير سابق',tone}]));
+  if (typeof narratorAssessments!=='object' || Array.isArray(narratorAssessments) ||
+      Object.entries(narratorAssessments).some(([name,entry])=>!limited(name,160) || !clean(name) ||
+        !entry || !limited(entry.label,80) || !clean(entry.label) ||
+        !Number.isInteger(entry.tone) || entry.tone<0 || entry.tone>100)) {
+    throw new Error('تعذّر قراءة تقديرات الرواة من ملف المشروع.');
+  }
+  const routes = data.routes.map(route => {
+    if (!route || !limited(route.source,180) || !clean(route.source) ||
+        !limited(route.note,240) ||
+        !Array.isArray(route.chain) || route.chain.length < 2 || route.chain.length > 60 ||
+        !route.chain.every(name => limited(name,160) && clean(name))) {
+      throw new Error('أدخل مصدراً واسمين إلى 60 اسماً في كل طريق. الحد الأقصى للاسم 160 حرفاً.');
+    }
+    const narrationType = route.narrationType ?? '';
+    if (!limited(narrationType,24) || (clean(narrationType) && !typedKind(narrationType))) throw new Error(typeError);
+    const chain = route.chain.map(clean);
+    return {source:clean(route.source),narrationType:clean(narrationType),
+      kind:typedKind(narrationType) ?? classify(chain,narratorRoles),chain,note:clean(route.note)};
+  });
+  buildGraph(routes.entries());
+  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments};
+}
+
+function status(message='', error=false) {
+  $('status').textContent = message;
+  $('status').classList.toggle('error',error);
+}
+function persist(message='') {
+  try { localStorage.setItem(storageKey,JSON.stringify(project)); status(message); }
+  catch { status([message,'تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.'].filter(Boolean).join(' '),true); }
+}
+function setProject(data) {
+  project = validate(data);
+  focusedRoute = null;
+  hiddenRoutes.clear();
+  $('projectTitle').value = project.title;
+  resetForm();
+  render();
+}
+function svgText(value,x,y,size,options={}) {
+  const {anchor='middle', color='#18362e', bold=false} = options;
+  const direction = /\p{Script=Arabic}/u.test(value) ? 'rtl' : 'ltr';
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" direction="${direction}" unicode-bidi="embed"${bold?' font-weight="bold"':''}>${escaped(value)}</text>`;
+}
+function textWidth(value,size,bold=false) {
+  measure.font = `${bold?'bold ':''}${size}px ${font}`;
+  return measure.measureText(value).width;
+}
+
+function makeDrawing(entries) {
+  const {nodes,edges} = buildGraph(entries);
+  if (!nodes.size) return null;
+  const rows = [];
+  const lastRank = Math.max(...Array.from(nodes.values(), node => node.rank));
+  let hasStrengths = false;
+  const add = point => (rows[point.rank] ??= []).push(point);
+  for (const node of nodes.values()) {
+    node.assessment = assessmentOf(node.name,project.narratorAssessments);
+    hasStrengths ||= node.assessment!==null;
+    const assessmentWidth = node.assessment ? textWidth(node.assessment.label,12,true)+54 : 0;
+    node.width = Math.ceil(Math.max(132,textWidth(node.name,17,true)+36,assessmentWidth));
+    if (node.next.length === 0) node.rank = lastRank;
+    add(node);
+  }
+  for (const edge of edges.values()) {
+    edge.points = [edge.from];
+    for (let rank=edge.from.rank+1; rank<edge.to.rank; rank++) {
+      const waypoint = {rank,width:10};
+      add(waypoint);
+      edge.points.push(waypoint);
+    }
+    edge.points.push(edge.to);
+  }
+  const gap = 26, padding = 30;
+  const rowWidths = rows.map(row => row.reduce((sum,node)=>sum+node.width+gap,-gap));
+  const heading = project.title || 'شجرة الإسناد';
+  const sources = entries.map(([i,r]) => ({
+    heading:`${i+1}. ${r.source} · ${routeLabel(r)}`,
+    chain:r.chain, note:r.note, kind:r.kind
+  }));
+  const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,...rowWidths.map(w=>w+2*padding)));
+  const firstRowY = hasStrengths ? 158 : 130;
+  rows.forEach((row,rank) => {
+    let right = (width+rowWidths[rank])/2;
+    row.forEach(node => {
+      node.x = right-node.width/2;
+      node.y = firstRowY+rank*90;
+      right -= node.width+gap;
+    });
+  });
+  const legend = Object.keys(labels).map((kind,index)=>{
+    const x = width/2+200-index*145;
+    return svgText(labels[kind],x-12,82,15)
+      + `<path d="M${x+43} 77 h32" stroke="${colors[kind]}" stroke-width="3"${dashes[kind]}/>`;
+  }).join('');
+  const markers = Object.entries(colors).map(([kind,color]) =>
+    `<marker id="arrow-${kind}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`).join('');
+  const links = [...edges.values()].map(edge => [...edge.types].map((kind,index) => {
+    const offset = (index-(edge.types.size-1)/2)*8;
+    const points = edge.points;
+    let path = `M${points[0].x+offset} ${points[0].y+21}`;
+    for (let i=1;i<points.length;i++) {
+      const a = points[i-1], b = points[i];
+      const ay = a.y+(a.name?21:0), by = b.y-(b.name?22:0);
+      const mid = (ay+by)/2;
+      path += ` C${a.x+offset} ${mid} ${b.x+offset} ${mid} ${b.x+offset} ${by}`;
+    }
+    return `<path d="${path}" fill="none" stroke="${colors[kind]}" stroke-width="2.2"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(labels[kind])} · ${edge.routes.filter(n=>project.routes[n-1].kind===kind).join(', ')}</title></path>`;
+  }).join('')).join('');
+  const strengthStops = [0,25,50,75,100].map(score =>
+    `<stop offset="${score}%" stop-color="${strengthColor(score)}"/>`).join('');
+  const strengthLegend = hasStrengths
+    ? svgText('تقدير الراوي',width/2+120,111,14)
+      + svgText('أضعف',width/2-112,111,12) + svgText('أقوى',width/2+61,111,12)
+      + `<rect x="${width/2-89}" y="103" width="129" height="8" rx="4" fill="url(#strength-gradient)"/>`
+    : '';
+  const orderedNodes = rows.flat().filter(point => point.name);
+  const boxes = orderedNodes.map((node,index) => {
+    const {x,y,assessment} = node;
+    const strengthBadge = assessment
+      ? `<path d="M${x-node.width/2+12} ${y+12} h9" stroke="${strengthColor(assessment.tone)}" stroke-width="5" stroke-linecap="round"/>`
+        + svgText(assessment.label,x+8,y+16,12,{bold:true,color:strengthColor(assessment.tone)})
+      : '';
+    return `<g data-node="${index}"><rect x="${x-node.width/2}" y="${y-21}" width="${node.width}" height="42" rx="9" fill="#fff" stroke="#acbdb0"/>`
+      + svgText(node.name,x,y+(assessment?0:6),17,{bold:true}) + strengthBadge + '</g>';
+  }).join('');
+  const graphHeight = firstRowY+(rows.length-1)*90+53;
+  let y = graphHeight+34;
+  const right = width-padding;
+  let bibliography = `<path d="M${padding} ${graphHeight} H${right}" stroke="#bdccbc"/>`
+    + svgText('الطرق والمصادر',right,y,20,{anchor:'start',bold:true});
+
+  function addWrapped(words,size,color) {
+    let line = '';
+    for (const word of words) {
+      const next = line ? line+' '+word : word;
+      if (line && textWidth(next,size)>width-2*padding) {
+        y+=24;
+        bibliography += svgText(line,right,y,size,{anchor:/\p{Script=Arabic}/u.test(line)?'start':'end',color});
+        line = word;
+      } else line = next;
+    }
+    if (line) {
+      y+=24;
+      bibliography += svgText(line,right,y,size,{anchor:/\p{Script=Arabic}/u.test(line)?'start':'end',color});
+    }
+  }
+  for (const source of sources) {
+    y+=12;
+    addWrapped(source.heading.split(' '),16,colors[source.kind]);
+    addWrapped(source.chain.join(' · ').split(' '),15,'#18362e');
+    if (source.note) addWrapped(source.note.split(' '),14,'#52665b');
+  }
+  const height = y+30;
+  const base = `<defs>${markers}<linearGradient id="strength-gradient">${strengthStops}</linearGradient></defs>`
+    + svgText(heading,width/2,47,26,{bold:true}) + legend + strengthLegend + links + boxes;
+  function svg(includeSources) {
+    const h = includeSources ? height : graphHeight;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}${includeSources?bibliography:''}</svg>`;
+  }
+  return {svg,width,height,names:orderedNodes.map(node => node.name)};
+}
+
+function element(tag,text,className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function action(label,callback,kind) {
+  const button = element('button',label,kind);
+  button.addEventListener('click',callback);
+  return button;
+}
+function render() {
+  const entries = [...project.routes.entries()];
+  const visible = focusedRoute===null ? entries.filter(([index])=>!hiddenRoutes.has(index)) : [entries[focusedRoute]];
+  drawing = makeDrawing(visible);
+  $('allRoutes').hidden = focusedRoute===null && hiddenRoutes.size===0;
+  $('zoom').disabled = !drawing;
+  $('svgExport').disabled = $('pngExport').disabled = !drawing;
+  $('graph').innerHTML = drawing?.svg(false) ?? '';
+  if (drawing) {
+    $('graph').querySelectorAll('[data-node]').forEach(node => {
+      const name = drawing.names[Number(node.dataset.node)];
+      node.setAttribute('tabindex','0');
+      node.setAttribute('role','button');
+      const assessment = assessmentOf(name,project.narratorAssessments);
+      node.setAttribute('aria-label','تعديل '+name+(assessment?'. تقدير الراوي: '+assessment.label:''));
+      node.addEventListener('click',()=>openNode(name));
+      node.addEventListener('keydown',event=>{
+        if (event.key==='Enter' || event.key===' ') {event.preventDefault(); openNode(name);}
+      });
+    });
+  } else {
+    const empty = element('p',entries.length?'جميع الطرق مخفية. أظهر طريقاً من قائمة المصادر أو اعرض جميع الطرق.':
+      'أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.','pad muted');
+    empty.dir = 'rtl';
+    $('graph').append(empty);
+  }
+  const list = $('routes');
+  list.replaceChildren();
+  $('counts').textContent = `${entries.length} طريق · ${new Set(entries.flatMap(([,r])=>r.chain)).size} عقدة`;
+  for (const [index,route] of entries) {
+    const card = element('article','','route');
+    const title = element('strong',`${index+1}. ${route.source}`);
+    title.dir = 'auto';
+    const heading = element('div','','bar');
+    heading.append(title,element('span',routeLabel(route),'tag '+route.kind));
+    const sequence = element('p',route.chain.map(name=>'\u2068'+name+'\u2069').join(' · '));
+    card.append(heading,sequence);
+    if (route.note) {
+      const note = element('p',route.note,'muted');
+      note.dir = 'auto';
+      card.append(note);
+    }
+    const actions = element('div','','actions');
+    const shown = !hiddenRoutes.has(index);
+    const toggle = action(shown?'إخفاء الطريق':'إظهار الطريق',()=>{
+      if (shown) hiddenRoutes.add(index);
+      else hiddenRoutes.delete(index);
+      focusedRoute = null;
+      render();
+      $(`visibility-${index}`).focus({preventScroll:true});
+    });
+    toggle.id = `visibility-${index}`;
+    toggle.setAttribute('aria-label',(shown?'إخفاء الطريق: ':'إظهار الطريق: ')+route.source);
+    actions.append(action(index===focusedRoute?'العودة إلى الشجرة':'عرض الطريق',()=>{
+      focusedRoute = index===focusedRoute?null:index;
+      render();
+      $('treeTitle').scrollIntoView({block:'nearest'});
+    }),action('تعديل',()=>editRoute(index)),action('حذف',()=>{
+      if (!confirm('حذف الطريق من المشروع؟')) return;
+      project.routes.splice(index,1);
+      hiddenRoutes = new Set([...hiddenRoutes].filter(hidden=>hidden!==index).map(hidden=>hidden>index?hidden-1:hidden));
+      focusedRoute = null;
+      resetForm();
+      render();
+      persist('حُذف الطريق.');
+    },'danger'),toggle);
+    card.append(actions);
+    list.append(card);
+  }
+}
+function resetForm() {
+  editing = null;
+  $('routeForm').reset();
+  $('narrationType').setCustomValidity('');
+  $('formTitle').textContent = 'إضافة طريق';
+  $('submitRoute').textContent = 'أضف الطريق';
+  $('cancelRoute').hidden = true;
+}
+function editRoute(index) {
+  editing = index;
+  const route = project.routes[index];
+  $('narrationType').setCustomValidity('');
+  $('narrationType').value = route.narrationType;
+  $('source').value = route.source;
+  $('chain').value = route.chain.join('\n');
+  $('note').value = route.note;
+  $('formTitle').textContent = 'تعديل الطريق '+(index+1);
+  $('submitRoute').textContent = 'حفظ الطريق';
+  $('cancelRoute').hidden = false;
+  $('source').focus();
+}
+function openNode(name) {
+  selectedName = name;
+  $('nodeName').value = name;
+  $('nodeRole').value = narratorRole(name,project.narratorRoles);
+  const assessment = assessmentOf(name,project.narratorAssessments);
+  $('nodeAssessment').value = assessment?.label ?? '';
+  $('assessmentTone').value = assessment?.tone ?? 50;
+  updateToneLabel();
+  $('mergeNode').checked = false;
+  $('nodeError').textContent = '';
+  $('nodeDialog').showModal();
+  $('nodeName').select();
+}
+function updateToneLabel() {
+  const tone = $('assessmentTone').valueAsNumber;
+  $('assessmentTone').setAttribute('aria-valuetext',tone<34?'ناحية الأحمر':tone>66?'ناحية الأخضر':'وسط التدرج');
+}
+$('assessmentTone').oninput = updateToneLabel;
+$('nodeAssessment').oninput = () => {
+  const tone = assessmentColors.get(assessmentKey($('nodeAssessment').value));
+  if (tone!==undefined) $('assessmentTone').value = tone;
+  updateToneLabel();
+};
+$('cancelNode').onclick = ()=>$('nodeDialog').close();
+$('cancelRoute').onclick = resetForm;
+$('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
+$('allRoutes').onclick = ()=>{focusedRoute=null;hiddenRoutes.clear();render();};
+$('zoom').onclick = ()=>{
+  const fit = $('graph').classList.toggle('fit');
+  $('zoom').textContent = fit?'الحجم الفعلي':'ملاءمة العرض';
+};
+$('routeForm').onsubmit = event => {
+  event.preventDefault();
+  const narrationType = clean($('narrationType').value);
+  if (narrationType && !typedKind(narrationType)) {
+    $('narrationType').setCustomValidity(typeError);
+    $('narrationType').reportValidity();
+    return;
+  }
+  try {
+    const route = {source:$('source').value,narrationType,note:$('note').value,
+      chain:$('chain').value.split(/\r?\n/u).map(clean).filter(Boolean)};
+    const routes = [...project.routes];
+    routes[editing ?? routes.length] = route;
+    project = validate({...project,routes});
+    if (editing===null) focusedRoute=null;
+    resetForm();
+    render();
+    persist('حُفظ الطريق.');
+  } catch (error) { status(error.message,true); }
+};
+$('nodeForm').onsubmit = event => {
+  event.preventDefault();
+  try {
+    const name = clean($('nodeName').value);
+    if (!name) throw new Error('أدخل اسم الراوي.');
+    if (name!==selectedName && project.routes.some(r=>r.chain.includes(name)) && !$('mergeNode').checked) {
+      throw new Error('هذا الاسم موجود. فعّل خيار الدمج أو اختر اسماً مميزاً.');
+    }
+    const routes = project.routes.map(route=>({...route,chain:route.chain.map(old=>old===selectedName?name:old)}));
+    const narratorRoles = {...project.narratorRoles};
+    delete narratorRoles[selectedName];
+    const targetRole = narratorRole(name,project.narratorRoles);
+    const role = $('nodeRole').value;
+    const merging = name!==selectedName && project.routes.some(route=>route.chain.includes(name));
+    if (merging && targetRole!=='unknown' && role!=='unknown' && targetRole!==role) {
+      throw new Error('طبقتا الراويين مختلفتان. اختر طبقة الراوي الذي تريد الدمج معه.');
+    }
+    Object.defineProperty(narratorRoles,name,{value:merging && role==='unknown'?targetRole:role,enumerable:true});
+    const narratorAssessments = {...project.narratorAssessments};
+    const targetAssessment = assessmentOf(name,narratorAssessments);
+    delete narratorAssessments[selectedName];
+    const label = clean($('nodeAssessment').value);
+    const assessment = label ? {label,tone:$('assessmentTone').valueAsNumber} : (merging ? targetAssessment : null);
+    if (assessment) Object.defineProperty(narratorAssessments,name,{value:assessment,enumerable:true});
+    project = validate({...project,routes,narratorRoles,narratorAssessments});
+    if (editing!==null) {
+      $('chain').value = $('chain').value.split(/\r?\n/u).map(old=>clean(old)===selectedName?name:old).join('\n');
+    }
+    $('nodeDialog').close();
+    render();
+    persist('حُفظ الراوي وحُدِّث تصنيف الطرق.');
+  } catch (error) { $('nodeError').textContent = error.message; }
+};
+$('projectTitle').oninput = () => {
+  project.title = clean($('projectTitle').value);
+  render();
+  persist();
+};
+const canReplace = () => !(project.routes.length || $('source').value || $('chain').value || $('note').value || $('narrationType').value) ||
+  confirm('استبدال المشروع المفتوح؟ احفظ نسخة منه أولاً إذا أردت الرجوع إليه.');
+$('example').onclick = ()=>{if(canReplace()){setProject(example);persist('فُتح مثال حديث الجبن.');}};
+$('newProject').onclick = ()=>{if(canReplace()){setProject({version:1,title:'',routes:[]});persist('فُتح مشروع فارغ.');}};
+$('openProject').onclick = ()=>$('projectFile').click();
+$('projectFile').onchange = async event=>{
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size > 20_000_000) throw new Error('ملف المشروع كبير جداً.');
+    const data = validate(JSON.parse(await file.text()));
+    if (canReplace()) {setProject(data);persist('فُتح المشروع.');}
+  } catch (error) {
+    status(error instanceof SyntaxError?'تعذّرت قراءة ملف JSON.':error.message,true);
+  }
+};
+function download(blob,extension) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = (project.title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,90) || 'isnad')+'.'+extension;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+const svgBlob = drawing => new Blob([drawing.svg(true)],{type:'image/svg+xml;charset=utf-8'});
+$('saveProject').onclick = ()=>download(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),'json');
+$('svgExport').onclick = ()=>{if(drawing) download(svgBlob(drawing),'svg');};
+$('pngExport').onclick = async ()=>{
+  if (!drawing) return;
+  const snapshot = drawing;
+  const url = URL.createObjectURL(svgBlob(snapshot));
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const scale = Math.min(2,8192/snapshot.width,8192/snapshot.height,
+      Math.sqrt(24_000_000/(snapshot.width*snapshot.height)));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(snapshot.width*scale));
+    canvas.height = Math.max(1,Math.round(snapshot.height*scale));
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    const png = await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if (!png) throw new Error();
+    download(png,'png');
+  } catch { status('تعذّر تصدير PNG. جرّب تصدير SVG أو عرض طريق واحد.',true); }
+  finally { URL.revokeObjectURL(url); }
+};
+try {
+  const saved = localStorage.getItem(storageKey);
+  setProject(saved ? JSON.parse(saved) : example);
+} catch {
+  setProject(example);
+  status('تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.',true);
+}
+</script>
+</html>
