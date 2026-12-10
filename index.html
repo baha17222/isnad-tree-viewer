@@ -61,23 +61,25 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
   <form id="nodeForm">
     <h2 id="nodeHeading">تعديل الراوي</h2>
     <label for="nodeName">الاسم في جميع الطرق</label><input id="nodeName" dir="auto" maxlength="160" required>
-    <label class="check"><input type="checkbox" id="nodePropheticSource" aria-controls="nodeGeneration">هذا الاسم للنبي ﷺ، صاحب الخبر</label>
+    <label id="propheticSourceChoice" class="check"><input type="checkbox" id="nodePropheticSource" aria-controls="nodeGeneration nodeAssessmentFields">هذا الاسم للنبي ﷺ، صاحب الخبر</label>
     <div id="nodeGeneration">
       <label for="nodeRole">طبقة الراوي</label>
       <select id="nodeRole"><option value="unknown">غير محددة</option><option value="companion">صحابي</option><option value="successor">تابعي</option></select>
     </div>
-    <label for="assessmentChoice">تقدير الراوي</label>
-    <select id="assessmentChoice" aria-describedby="strengthHelp">
-      <option value="">بلا تقدير</option>
-      <option value="custom">تقدير مخصّص…</option>
-    </select>
-    <div id="customAssessment" hidden>
-      <label for="nodeAssessment">وصف التقدير المخصّص</label>
-      <input id="nodeAssessment" type="text" dir="auto" maxlength="80">
+    <div id="nodeAssessmentFields">
+      <label for="assessmentChoice">تقدير الراوي</label>
+      <select id="assessmentChoice" aria-describedby="strengthHelp">
+        <option value="">بلا تقدير</option>
+        <option value="custom">تقدير مخصّص…</option>
+      </select>
+      <div id="customAssessment" hidden>
+        <label for="nodeAssessment">وصف التقدير المخصّص</label>
+        <input id="nodeAssessment" type="text" dir="auto" maxlength="80">
+      </div>
+      <small id="strengthHelp">اختر تقديراً من القائمة واضبط لونه حسب تقديرك.</small>
+      <label for="assessmentTone">لون التقدير</label>
+      <div class="strength-scale" dir="ltr"><span>أضعف</span><input id="assessmentTone" type="range" min="0" max="100" aria-valuetext="وسط التدرج"><span>أقوى</span></div>
     </div>
-    <small id="strengthHelp">اختر تقديراً من القائمة واضبط لونه حسب تقديرك.</small>
-    <label for="assessmentTone">لون التقدير</label>
-    <div class="strength-scale" dir="ltr"><span>أضعف</span><input id="assessmentTone" type="range" min="0" max="100" aria-valuetext="وسط التدرج"><span>أقوى</span></div>
     <label class="check"><input type="checkbox" id="mergeNode">ادمج مع الراوي الموجود إذا تطابق الاسمان</label>
     <p id="nodeError" class="message error" role="alert"></p>
     <div class="actions"><button class="primary">حفظ الراوي</button><button type="button" id="cancelNode">إلغاء</button></div>
@@ -149,6 +151,17 @@ function typedKind(value) {
 function narratorRole(name, metadata) {
   if (Object.hasOwn(metadata,name)) return metadata[name];
   return knownRoles.get(clean(name.replace(/[\u0640\p{M}]/gu,''))) ?? 'unknown';
+}
+function isAllahName(name) {
+  const normalized = clean(name.normalize('NFKC').replace(/[\u0640\p{M}]/gu,'')).toLowerCase();
+  return /^(?:الله(?: (?:تعالى|سبحانه|سبحانه وتعالى|عز وجل|جل جلاله|تبارك وتعالى))?|allah(?: (?:swt|\(swt\)))?)$/u.test(normalized);
+}
+function isProphetName(name) {
+  return narratorRole(name,{})==='prophet';
+}
+function displayedAssessment(name) {
+  if (isAllahName(name) || isProphetName(name) || narratorRole(name,project.narratorRoles)==='prophet') return null;
+  return assessmentOf(name,project.narratorAssessments);
 }
 function classify(chain, metadata) {
   const generations = chain.map(name => narratorRole(name,metadata));
@@ -268,7 +281,7 @@ function makeDrawing(entries) {
   let hasStrengths = false;
   const add = point => (rows[point.rank] ??= []).push(point);
   for (const node of nodes.values()) {
-    node.assessment = assessmentOf(node.name,project.narratorAssessments);
+    node.assessment = displayedAssessment(node.name);
     hasStrengths ||= node.assessment!==null;
     const assessmentWidth = node.assessment ? textWidth(node.assessment.label,12,true)+54 : 0;
     node.width = Math.ceil(Math.max(132,textWidth(node.name,17,true)+36,assessmentWidth));
@@ -398,7 +411,7 @@ function render() {
       const name = drawing.names[Number(node.dataset.node)];
       node.setAttribute('tabindex','0');
       node.setAttribute('role','button');
-      const assessment = assessmentOf(name,project.narratorAssessments);
+      const assessment = displayedAssessment(name);
       node.setAttribute('aria-label','تعديل '+name+(assessment?'. تقدير الراوي: '+assessment.label:''));
       node.addEventListener('click',()=>openNode(name));
       node.addEventListener('keydown',event=>{
@@ -476,13 +489,23 @@ function editRoute(index) {
   $('cancelRoute').hidden = false;
   $('source').focus();
 }
+function updateNodeFields() {
+  const name = $('nodeName').value;
+  const isAllah = isAllahName(name);
+  const isProphet = isProphetName(name);
+  const sourceChoice = $('nodePropheticSource');
+  if (isProphet) sourceChoice.checked = true;
+  sourceChoice.disabled = isProphet;
+  $('propheticSourceChoice').hidden = isAllah;
+  $('nodeGeneration').hidden = $('nodeAssessmentFields').hidden = isAllah || sourceChoice.checked;
+}
 function openNode(name) {
   selectedName = name;
   $('nodeName').value = name;
   const role = narratorRole(name,project.narratorRoles);
   $('nodePropheticSource').checked = role==='prophet';
-  $('nodeGeneration').hidden = role==='prophet';
   $('nodeRole').value = role==='prophet' ? 'unknown' : role;
+  updateNodeFields();
   const assessment = assessmentOf(name,project.narratorAssessments);
   const label = assessment?.label ?? '';
   const isCustom = label!=='' && !assessmentPresets.some(([preset])=>preset===label);
@@ -518,7 +541,8 @@ assessmentChoice.onchange = () => {
   }
 };
 $('nodeAssessment').oninput = event=>updateAssessmentTone(event.target.value);
-$('nodePropheticSource').onchange = event=>{$('nodeGeneration').hidden = event.target.checked;};
+$('nodeName').oninput = updateNodeFields;
+$('nodePropheticSource').onchange = updateNodeFields;
 $('cancelNode').onclick = ()=>$('nodeDialog').close();
 $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
@@ -559,17 +583,21 @@ $('nodeForm').onsubmit = event => {
     const narratorRoles = {...project.narratorRoles};
     delete narratorRoles[selectedName];
     const targetRole = narratorRole(name,project.narratorRoles);
-    const role = $('nodePropheticSource').checked ? 'prophet' : $('nodeRole').value;
+    const isAllah = isAllahName(name);
+    const isProphet = !isAllah && (isProphetName(name) || $('nodePropheticSource').checked);
+    const role = isAllah ? 'unknown' : isProphet ? 'prophet' : $('nodeRole').value;
     const merging = name!==selectedName && project.routes.some(route=>route.chain.includes(name));
     if (merging && targetRole!=='unknown' && role!=='unknown' && targetRole!==role) {
       throw new Error('طبقتا الراويين مختلفتان. اختر طبقة الراوي الذي تريد الدمج معه.');
     }
     Object.defineProperty(narratorRoles,name,{value:merging && role==='unknown'?targetRole:role,enumerable:true});
     const narratorAssessments = {...project.narratorAssessments};
+    const previousAssessment = assessmentOf(selectedName,narratorAssessments);
     const targetAssessment = assessmentOf(name,narratorAssessments);
     delete narratorAssessments[selectedName];
     const label = assessmentChoice.value==='custom' ? clean($('nodeAssessment').value) : assessmentChoice.value;
-    const assessment = label ? {label,tone:$('assessmentTone').valueAsNumber} : (merging ? targetAssessment : null);
+    const assessment = isAllah || isProphet ? previousAssessment ?? targetAssessment :
+      label ? {label,tone:$('assessmentTone').valueAsNumber} : (merging ? targetAssessment : null);
     if (assessment) Object.defineProperty(narratorAssessments,name,{value:assessment,enumerable:true});
     project = validate({...project,routes,narratorRoles,narratorAssessments});
     if (editing!==null) {
