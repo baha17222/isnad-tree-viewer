@@ -9,6 +9,7 @@
 header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header h1{margin:0;font-size:1.65rem}header p{margin:.35rem 0 0;color:#c9ded1;font-size:.85rem}header button{color:var(--ink)}
 main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
+.node-route-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
 .legend .unknown::before{border-top:3px dotted #65736d}.tag.unknown{color:#65736d}
 .legend .mawquf::before{border-top:3px solid #315c9b}.tag.mawquf{color:#315c9b}
 .strength-scale{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.8rem;color:var(--muted)}
@@ -46,10 +47,10 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
   </aside>
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
-      <div class="bar"><h2 id="treeTitle">الشجرة</h2>
+      <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
         <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
-      <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى، وتتجه الأسهم نزولاً إلى الرواة ثم المُخرِّجين. انقر على اسم الراوي لتعديله.</p>
+      <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى، ويظهر اسم الله فوق النبي ﷺ إذا ورد في السند. انقر على اسم الراوي لتعديله أو لعرض أحد طرقه منفرداً.</p>
       <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span></div>
       <p id="status" class="message" role="status"></p>
     </div>
@@ -60,6 +61,11 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
 <dialog id="nodeDialog" aria-labelledby="nodeHeading">
   <form id="nodeForm">
     <h2 id="nodeHeading">تعديل الراوي</h2>
+    <label for="nodeRoute">الطرق التي يرد فيها هذا الاسم</label>
+    <div class="node-route-picker">
+      <select id="nodeRoute" dir="auto"></select>
+      <button type="button" id="showNodeRoute">عرض الطريق</button>
+    </div>
     <label for="nodeName">الاسم في جميع الطرق</label><input id="nodeName" dir="auto" maxlength="160" required>
     <label id="propheticSourceChoice" class="check"><input type="checkbox" id="nodePropheticSource" aria-controls="nodeGeneration nodeAssessmentFields">هذا الاسم للنبي ﷺ، صاحب الخبر</label>
     <div id="nodeGeneration">
@@ -183,11 +189,14 @@ let drawing = null;
 function buildGraph(routes) {
   const nodes = new Map(), edges = new Map();
   for (const [index, route] of routes) {
-    for (const name of route.chain) {
-      if (!nodes.has(name)) nodes.set(name, {name, rank:0, incoming:0, next:[]});
-    }
-    for (let i = 1; i < route.chain.length; i++) {
-      const from = nodes.get(route.chain[i]), to = nodes.get(route.chain[i-1]);
+    const chain = route.chain.map(name=>{
+      if (!nodes.has(name)) nodes.set(name, {name, divine:isAllahName(name), rank:0, incoming:0, next:[]});
+      return nodes.get(name);
+    });
+    // Place divine sources at the source end for drawing without changing the stored chain.
+    const displayChain = [...chain.filter(node=>!node.divine), ...chain.filter(node=>node.divine)];
+    for (let i = 1; i < displayChain.length; i++) {
+      const from = displayChain[i], to = displayChain[i-1];
       const key = JSON.stringify([from.name,to.name]);
       if (!edges.has(key)) {
         const edge = {from,to,types:new Set(),routes:[]};
@@ -198,6 +207,11 @@ function buildGraph(routes) {
       const edge = edges.get(key);
       edge.types.add(route.kind);
       edge.routes.push(index + 1);
+    }
+  }
+  if ([...nodes.values()].some(node=>node.divine)) {
+    for (const node of nodes.values()) {
+      if (!node.divine) node.rank = 1;
     }
   }
   const queue = [...nodes.values()].filter(node => node.incoming === 0);
@@ -398,6 +412,12 @@ function action(label,callback,kind) {
   button.addEventListener('click',callback);
   return button;
 }
+function showRoute(index) {
+  focusedRoute = index;
+  render();
+  $('treeTitle').focus();
+  $('treeTitle').scrollIntoView({block:'nearest'});
+}
 function render() {
   const entries = [...project.routes.entries()];
   const visible = focusedRoute===null ? entries.filter(([index])=>!hiddenRoutes.has(index)) : [entries[focusedRoute]];
@@ -412,7 +432,7 @@ function render() {
       node.setAttribute('tabindex','0');
       node.setAttribute('role','button');
       const assessment = displayedAssessment(name);
-      node.setAttribute('aria-label','تعديل '+name+(assessment?'. تقدير الراوي: '+assessment.label:''));
+      node.setAttribute('aria-label','بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:''));
       node.addEventListener('click',()=>openNode(name));
       node.addEventListener('keydown',event=>{
         if (event.key==='Enter' || event.key===' ') {event.preventDefault(); openNode(name);}
@@ -451,11 +471,8 @@ function render() {
     });
     toggle.id = `visibility-${index}`;
     toggle.setAttribute('aria-label',(shown?'إخفاء الطريق: ':'إظهار الطريق: ')+route.source);
-    actions.append(action(index===focusedRoute?'العودة إلى الشجرة':'عرض الطريق',()=>{
-      focusedRoute = index===focusedRoute?null:index;
-      render();
-      $('treeTitle').scrollIntoView({block:'nearest'});
-    }),action('تعديل',()=>editRoute(index)),action('حذف',()=>{
+    actions.append(action(index===focusedRoute?'العودة إلى الشجرة':'عرض الطريق',
+      ()=>showRoute(index===focusedRoute?null:index)),action('تعديل',()=>editRoute(index)),action('حذف',()=>{
       if (!confirm('حذف الطريق من المشروع؟')) return;
       project.routes.splice(index,1);
       hiddenRoutes = new Set([...hiddenRoutes].filter(hidden=>hidden!==index).map(hidden=>hidden>index?hidden-1:hidden));
@@ -501,6 +518,11 @@ function updateNodeFields() {
 }
 function openNode(name) {
   selectedName = name;
+  const routeChoices = project.routes.flatMap((route,index)=>route.chain.includes(name)
+    ? [new Option(`${index+1}. ${route.source} · ${routeLabel(route)}`,index)]
+    : []);
+  $('nodeRoute').replaceChildren(...routeChoices);
+  if (focusedRoute!==null) $('nodeRoute').value = focusedRoute;
   $('nodeName').value = name;
   const role = narratorRole(name,project.narratorRoles);
   $('nodePropheticSource').checked = role==='prophet';
@@ -543,6 +565,11 @@ assessmentChoice.onchange = () => {
 $('nodeAssessment').oninput = event=>updateAssessmentTone(event.target.value);
 $('nodeName').oninput = updateNodeFields;
 $('nodePropheticSource').onchange = updateNodeFields;
+$('showNodeRoute').onclick = ()=>{
+  const index = Number($('nodeRoute').value);
+  $('nodeDialog').close();
+  showRoute(index);
+};
 $('cancelNode').onclick = ()=>$('nodeDialog').close();
 $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
