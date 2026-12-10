@@ -61,11 +61,21 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
   <form id="nodeForm">
     <h2 id="nodeHeading">تعديل الراوي</h2>
     <label for="nodeName">الاسم في جميع الطرق</label><input id="nodeName" dir="auto" maxlength="160" required>
-    <label for="nodeRole">طبقة الراوي</label><select id="nodeRole"><option value="unknown">غير محددة</option><option value="companion">صحابي</option><option value="successor">تابعي</option><option value="prophet">النبي ﷺ</option></select>
-    <label for="nodeAssessment">تقدير الراوي</label>
-    <input id="nodeAssessment" type="text" dir="auto" maxlength="80" list="assessmentTerms" aria-describedby="strengthHelp" placeholder="ضعيف، مقبول، ثقة…">
-    <datalist id="assessmentTerms"></datalist>
-    <small id="strengthHelp">اختر عبارة أو اكتب وصفك، واضبط لونه حسب تقديرك.</small>
+    <label class="check"><input type="checkbox" id="nodePropheticSource" aria-controls="nodeGeneration">هذا الاسم للنبي ﷺ، صاحب الخبر</label>
+    <div id="nodeGeneration">
+      <label for="nodeRole">طبقة الراوي</label>
+      <select id="nodeRole"><option value="unknown">غير محددة</option><option value="companion">صحابي</option><option value="successor">تابعي</option></select>
+    </div>
+    <label for="assessmentChoice">تقدير الراوي</label>
+    <select id="assessmentChoice" aria-describedby="strengthHelp">
+      <option value="">بلا تقدير</option>
+      <option value="custom">تقدير مخصّص…</option>
+    </select>
+    <div id="customAssessment" hidden>
+      <label for="nodeAssessment">وصف التقدير المخصّص</label>
+      <input id="nodeAssessment" type="text" dir="auto" maxlength="80">
+    </div>
+    <small id="strengthHelp">اختر تقديراً من القائمة واضبط لونه حسب تقديرك.</small>
     <label for="assessmentTone">لون التقدير</label>
     <div class="strength-scale" dir="ltr"><span>أضعف</span><input id="assessmentTone" type="range" min="0" max="100" aria-valuetext="وسط التدرج"><span>أقوى</span></div>
     <label class="check"><input type="checkbox" id="mergeNode">ادمج مع الراوي الموجود إذا تطابق الاسمان</label>
@@ -129,10 +139,9 @@ const assessmentPresets = [
 const assessmentKey = text => clean(text).normalize('NFD').replace(/[\u0640\p{M}]/gu,'').toLowerCase();
 const assessmentColors = new Map(assessmentPresets.flatMap(([label,tone,...aliases]) =>
   [label,...aliases].map(term=>[assessmentKey(term),tone])));
+const assessmentChoice = $('assessmentChoice');
 for (const [label] of assessmentPresets) {
-  const option = document.createElement('option');
-  option.value = label;
-  $('assessmentTerms').append(option);
+  assessmentChoice.add(new Option(label,label),assessmentChoice.options.length-1);
 }
 function typedKind(value) {
   return typedKinds.get(clean(value).normalize('NFD').replace(/[\u0640\p{M}]/gu,'').toLowerCase());
@@ -470,9 +479,16 @@ function editRoute(index) {
 function openNode(name) {
   selectedName = name;
   $('nodeName').value = name;
-  $('nodeRole').value = narratorRole(name,project.narratorRoles);
+  const role = narratorRole(name,project.narratorRoles);
+  $('nodePropheticSource').checked = role==='prophet';
+  $('nodeGeneration').hidden = role==='prophet';
+  $('nodeRole').value = role==='prophet' ? 'unknown' : role;
   const assessment = assessmentOf(name,project.narratorAssessments);
-  $('nodeAssessment').value = assessment?.label ?? '';
+  const label = assessment?.label ?? '';
+  const isCustom = label!=='' && !assessmentPresets.some(([preset])=>preset===label);
+  assessmentChoice.value = isCustom ? 'custom' : label;
+  $('customAssessment').hidden = !isCustom;
+  $('nodeAssessment').value = isCustom ? label : '';
   $('assessmentTone').value = assessment?.tone ?? 50;
   updateToneLabel();
   $('mergeNode').checked = false;
@@ -485,11 +501,24 @@ function updateToneLabel() {
   $('assessmentTone').setAttribute('aria-valuetext',tone<34?'ناحية الأحمر':tone>66?'ناحية الأخضر':'وسط التدرج');
 }
 $('assessmentTone').oninput = updateToneLabel;
-$('nodeAssessment').oninput = () => {
-  const tone = assessmentColors.get(assessmentKey($('nodeAssessment').value));
+function updateAssessmentTone(label) {
+  const tone = assessmentColors.get(assessmentKey(label));
   if (tone!==undefined) $('assessmentTone').value = tone;
   updateToneLabel();
+}
+assessmentChoice.onchange = () => {
+  const isCustom = assessmentChoice.value==='custom';
+  $('customAssessment').hidden = !isCustom;
+  if (isCustom) {
+    updateAssessmentTone($('nodeAssessment').value);
+    $('nodeAssessment').focus();
+  } else {
+    if (!assessmentChoice.value) $('assessmentTone').value = 50;
+    updateAssessmentTone(assessmentChoice.value);
+  }
 };
+$('nodeAssessment').oninput = event=>updateAssessmentTone(event.target.value);
+$('nodePropheticSource').onchange = event=>{$('nodeGeneration').hidden = event.target.checked;};
 $('cancelNode').onclick = ()=>$('nodeDialog').close();
 $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
@@ -530,7 +559,7 @@ $('nodeForm').onsubmit = event => {
     const narratorRoles = {...project.narratorRoles};
     delete narratorRoles[selectedName];
     const targetRole = narratorRole(name,project.narratorRoles);
-    const role = $('nodeRole').value;
+    const role = $('nodePropheticSource').checked ? 'prophet' : $('nodeRole').value;
     const merging = name!==selectedName && project.routes.some(route=>route.chain.includes(name));
     if (merging && targetRole!=='unknown' && role!=='unknown' && targetRole!==role) {
       throw new Error('طبقتا الراويين مختلفتان. اختر طبقة الراوي الذي تريد الدمج معه.');
@@ -539,7 +568,7 @@ $('nodeForm').onsubmit = event => {
     const narratorAssessments = {...project.narratorAssessments};
     const targetAssessment = assessmentOf(name,narratorAssessments);
     delete narratorAssessments[selectedName];
-    const label = clean($('nodeAssessment').value);
+    const label = assessmentChoice.value==='custom' ? clean($('nodeAssessment').value) : assessmentChoice.value;
     const assessment = label ? {label,tone:$('assessmentTone').valueAsNumber} : (merging ? targetAssessment : null);
     if (assessment) Object.defineProperty(narratorAssessments,name,{value:assessment,enumerable:true});
     project = validate({...project,routes,narratorRoles,narratorAssessments});
