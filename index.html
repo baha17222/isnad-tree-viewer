@@ -9,6 +9,7 @@
 header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header h1{margin:0;font-size:1.65rem}header p{margin:.35rem 0 0;color:#c9ded1;font-size:.85rem}header button{color:var(--ink)}
 main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
+.route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
 .node-route-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
 .legend .unknown::before{border-top:3px dotted #65736d}.tag.unknown{color:#65736d}
 .legend .mawquf::before{border-top:3px solid #315c9b}.tag.mawquf{color:#315c9b}
@@ -36,7 +37,7 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
       <h2 id="formTitle">إضافة طريق</h2>
       <label for="source">المصدر والموضع</label><input id="source" dir="auto" maxlength="180" required placeholder="سنن أبي داود، رقم 3819">
       <label for="narrationType">نوع الرواية</label>
-      <input id="narrationType" type="text" dir="auto" maxlength="24" aria-describedby="typeHelp" placeholder="موصول، موقوف، مرسل">
+      <input id="narrationType" type="text" dir="auto" maxlength="24" aria-describedby="typeHelp" placeholder="موصول، موقوف، مرسل، غير محدد">
       <small id="typeHelp">اترك الحقل فارغاً للتصنيف التلقائي.</small>
       <label for="chain">الرواة بالترتيب</label>
       <small id="chainHelp">اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.</small>
@@ -100,9 +101,10 @@ const dashes = {connected:'', mawquf:'', mursal:' stroke-dasharray="7 5"', unkno
 const typedKinds = new Map([
   ['موصول','connected'], ['mawsul','connected'],
   ['موقوف','mawquf'], ['mawquf','mawquf'],
-  ['مرسل','mursal'], ['mursal','mursal']
+  ['مرسل','mursal'], ['mursal','mursal'],
+  ['غير محدد','unknown'], ['unknown','unknown']
 ]);
-const typeError = 'اكتب موصول أو موقوف أو مرسل، أو اترك الحقل فارغاً.';
+const typeError = 'اكتب موصول أو موقوف أو مرسل أو غير محدد، أو اترك الحقل فارغاً.';
 const routeLabel = route => route.kind==='connected' && !route.narrationType ? 'موصول ظاهراً' : labels[route.kind];
 const prophet = 'النبي ﷺ', umar = 'ابن عمر', shabi = 'الشعبي';
 const amr = 'عمرو بن منصور', isa = 'عيسى بن يونس', yahya = 'يحيى بن موسى البلخي';
@@ -527,6 +529,33 @@ function showRoute(index) {
   $('treeTitle').focus();
   $('treeTitle').scrollIntoView({block:'nearest'});
 }
+function changeRouteKind(index, value) {
+  if (value!=='' && !Object.hasOwn(labels,value)) return;
+  const narrationType=value ? labels[value] : '';
+  const routes=project.routes.map((route,i)=>i===index ? {...route,narrationType} : route);
+  project=validate({...project,routes});
+  // If the same route is open in the form, keep its type in sync without
+  // disturbing any unsaved edits to the other fields.
+  if (editing===index) {
+    $('narrationType').value=narrationType;
+    $('narrationType').setCustomValidity('');
+  }
+  render();
+  persist('حُدِّث نوع الرواية.');
+  $(`route-kind-${index}`)?.focus({preventScroll:true});
+}
+function routeKindSelect(index,route) {
+  const select=element('select','','route-kind-select '+route.kind);
+  select.id=`route-kind-${index}`;
+  select.setAttribute('aria-label','نوع الرواية: '+route.source);
+  select.title='تغيير نوع الرواية';
+  const autoKind=classify(route.chain,project.narratorRoles);
+  select.add(new Option('تلقائي · '+routeLabel({...route,kind:autoKind,narrationType:''}), ''));
+  for (const [kind,label] of Object.entries(labels)) select.add(new Option(label,kind));
+  select.value=route.narrationType ? route.kind : '';
+  select.addEventListener('change',()=>changeRouteKind(index,select.value));
+  return select;
+}
 function render() {
   const entries = [...project.routes.entries()];
   const visible = focusedRoute===null ? entries.filter(([index])=>!hiddenRoutes.has(index)) : [entries[focusedRoute]];
@@ -560,8 +589,8 @@ function render() {
     const card = element('article','','route');
     const title = element('strong',`${index+1}. ${route.source}`);
     title.dir = 'auto';
-    const heading = element('div','','bar');
-    heading.append(title,element('span',routeLabel(route),'tag '+route.kind));
+    const heading = element('div','','route-heading');
+    heading.append(title,routeKindSelect(index,route));
     const sequence = element('p',route.chain.map(name=>'\u2068'+name+'\u2069').join(' · '));
     card.append(heading,sequence);
     if (route.note) {
