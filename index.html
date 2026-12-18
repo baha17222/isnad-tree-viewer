@@ -39,7 +39,7 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
       <input id="narrationType" type="text" dir="auto" maxlength="24" aria-describedby="typeHelp" placeholder="موصول، موقوف، مرسل">
       <small id="typeHelp">اترك الحقل فارغاً للتصنيف التلقائي.</small>
       <label for="chain">الرواة بالترتيب</label>
-      <small id="chainHelp">اكتب اسماً في كل سطر، بدءاً بالمُخرِّج وانتهاءً بصاحب الخبر. اختم الخبر المرفوع بـ «النبي ﷺ»، والموقوف بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.</small>
+      <small id="chainHelp">اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.</small>
       <textarea id="chain" dir="auto" rows="7" required aria-describedby="chainHelp" placeholder="أبو داود&#10;يحيى بن موسى البلخي&#10;إبراهيم بن عيينة"></textarea>
       <label for="note">ملاحظة</label><textarea id="note" dir="auto" rows="2" maxlength="240"></textarea>
       <div class="actions"><button id="submitRoute" class="primary">أضف الطريق</button><button id="cancelRoute" type="button" hidden>إلغاء</button></div>
@@ -169,7 +169,20 @@ function displayedAssessment(name) {
   if (isAllahName(name) || isProphetName(name) || narratorRole(name,project.narratorRoles)==='prophet') return null;
   return assessmentOf(name,project.narratorAssessments);
 }
+// Accept either input direction for a prophetic report, without changing the
+// user's saved text. Canonical order is compiler -> Prophet -> Allah.
+function sourceOrder(chain, metadata) {
+  const people=chain.filter(name=>!isAllahName(name));
+  const divine=chain.filter(isAllahName);
+  const prophetic=name=>isProphetName(name)||narratorRole(name,metadata)==='prophet';
+  if (people.length>1 && prophetic(people[0]) && !prophetic(people.at(-1))) people.reverse();
+  if (people.slice(0,-1).some(prophetic)) {
+    throw new Error('يجب أن يكون النبي ﷺ في أول السند أو آخره.');
+  }
+  return [...people,...divine];
+}
 function classify(chain, metadata) {
+  chain=sourceOrder(chain,metadata).filter(name=>!isAllahName(name));
   const generations = chain.map(name => narratorRole(name,metadata));
   const earlier = generations.slice(0,-1);
   if (generations.at(-1)!=='prophet' || earlier.includes('prophet') ||
@@ -186,11 +199,11 @@ let project = structuredClone(example), editing = null, focusedRoute = null, sel
 let hiddenRoutes = new Set();
 let drawing = null;
 
-function buildGraph(routes) {
+function buildGraph(routes, metadata={}) {
   const nodes = new Map(), edges = new Map();
   for (const [index, route] of routes) {
-    const chain = route.chain.map(name=>{
-      if (!nodes.has(name)) nodes.set(name, {name, divine:isAllahName(name), rank:0, incoming:0, next:[]});
+    const chain = sourceOrder(route.chain,metadata).map(name=>{
+      if (!nodes.has(name)) nodes.set(name, {name, divine:isAllahName(name), prophetic:isProphetName(name)||narratorRole(name,metadata)==='prophet', rank:0, incoming:0, next:[]});
       return nodes.get(name);
     });
     // Place divine sources at the source end for drawing without changing the stored chain.
@@ -209,10 +222,11 @@ function buildGraph(routes) {
       edge.routes.push(index + 1);
     }
   }
-  if ([...nodes.values()].some(node=>node.divine)) {
-    for (const node of nodes.values()) {
-      if (!node.divine) node.rank = 1;
-    }
+  const hasDivine=[...nodes.values()].some(n=>n.divine);
+  const hasProphet=[...nodes.values()].some(n=>n.prophetic);
+  for (const n of nodes.values()) {
+    n.minRank=n.divine?0:n.prophetic?Number(hasDivine):Number(hasDivine)+Number(hasProphet);
+    n.rank=n.minRank;
   }
   const queue = [...nodes.values()].filter(node => node.incoming === 0);
   for (const node of queue) {
@@ -257,7 +271,7 @@ function validate(data) {
     return {source:clean(route.source),narrationType:clean(narrationType),
       kind:typedKind(narrationType) ?? classify(chain,narratorRoles),chain,note:clean(route.note)};
   });
-  buildGraph(routes.entries());
+  buildGraph(routes.entries(),narratorRoles);
   return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments};
 }
 
@@ -287,45 +301,139 @@ function textWidth(value,size,bold=false) {
   return measure.measureText(value).width;
 }
 
+// Compact layered layout: preserve every edge's direction, shorten rank spans,
+// and align connected nodes horizontally without overlapping their labels.
+function compactRanks(nodes, edges) {
+  const all = [...nodes.values()];
+  const maxRank = all.reduce((m,n)=>Math.max(m,n.rank),0);
+  const parents = new Map(all.map(n=>[n,[]]));
+  for (const {from,to} of edges.values()) parents.get(to).push(from);
+  const order = all.slice().sort((a,b)=>a.rank-b.rank);
+  // Changing a rank changes the sum of edge spans by (in-degree - out-degree).
+  // Alternate sweeps; accept only span-reducing moves and keep roots at rank zero
+  // when they represent the Prophet.
+  for (let pass=0;pass<12;pass++) {
+    let changed=false;
+    const sweep = pass%2 ? order : order.slice().reverse();
+    for (const n of sweep) {
+      const prev=parents.get(n), next=n.next;
+      if (n.divine || n.prophetic) continue;
+      const lo=prev.reduce((m,p)=>Math.max(m,p.rank+1),n.minRank);
+      const hi=next.reduce((m,p)=>Math.min(m,p.rank-1),maxRank);
+      const rank=prev.length>next.length ? lo : next.length>prev.length ? hi : n.rank;
+      if (rank!==n.rank) { n.rank=rank; changed=true; }
+    }
+    if (!changed && pass%2) break;
+  }
+}
+
+function compactRows(rows, edges, gap, rowStep) {
+  const points=rows.flat();
+  for (const p of points) p.neighbors=[];
+  for (const edge of edges.values()) {
+    for (let i=1;i<edge.points.length;i++) {
+      const a=edge.points[i-1], b=edge.points[i];
+      a.neighbors.push(b); b.neighbors.push(a);
+    }
+  }
+  // Start with compact centered rows in the existing right-to-left order.
+  for (const row of rows) {
+    row.reverse();
+    const total=row.reduce((s,p)=>s+p.width+gap,-gap);
+    let left=-total/2;
+    for (const p of row) { p.x=left+p.width/2; left+=p.width+gap; }
+  }
+  const target=p=>p.neighbors.length
+    ? p.neighbors.reduce((s,n)=>s+n.x,0)/p.neighbors.length : p.x;
+  // Weighted isotonic regression: fit positions to neighbors while enforcing
+  // each pair's minimum separation. Allows rows to shift instead of recentering.
+  function fit(row) {
+    const offsets=[], blocks=[];
+    for (let i=0;i<row.length;i++) {
+      const p=row[i];
+      offsets[i]=i ? offsets[i-1]+(row[i-1].width+p.width)/2+gap : 0;
+      const weight=Math.max(1,p.neighbors.length);
+      const desired=target(p)-offsets[i];
+      blocks.push({first:i,last:i,weight,sum:desired*weight,mean:desired});
+      while (blocks.length>1 && blocks.at(-2).mean>blocks.at(-1).mean) {
+        const b=blocks.pop(), a=blocks.at(-1);
+        a.last=b.last; a.weight+=b.weight; a.sum+=b.sum; a.mean=a.sum/a.weight;
+      }
+    }
+    for (const b of blocks) for(let i=b.first;i<=b.last;i++) row[i].x=b.mean+offsets[i];
+  }
+  const score=()=>{
+    let cost=0;
+    for (const edge of edges.values()) {
+      for (let i=1;i<edge.points.length;i++) {
+        const a=edge.points[i-1], b=edge.points[i];
+        const dy=rowStep-(a.name?21:0)-(b.name?22:0);
+        cost+=Math.hypot(a.x-b.x,dy)*edge.types.size;
+      }
+    }
+    return cost;
+  };
+  let best=score(), bestX=points.map(p=>p.x);
+  const iterations=points.length>2500?8:24;
+  for (let pass=0;pass<iterations;pass++) {
+    const sweep=pass%2 ? rows.slice().reverse() : rows;
+    for (const row of sweep) {
+      // Periodically try a neighbor-based ordering to keep related branches close.
+      // Subsequent fixed-order sweeps refine the actual horizontal positions.
+      if (pass<8 || pass%6===0) {
+        const desired=new Map(row.map(p=>[p,target(p)]));
+        row.sort((a,b)=>desired.get(a)-desired.get(b)||a.x-b.x);
+      }
+      fit(row);
+    }
+    const current=score();
+    if (current<best-0.01) { best=current; bestX=points.map(p=>p.x); }
+  }
+  points.forEach((p,i)=>p.x=bestX[i]);
+  let left=Infinity,right=-Infinity;
+  for (const p of points) {
+    left=Math.min(left,p.x-p.width/2); right=Math.max(right,p.x+p.width/2);
+  }
+  return {left,right};
+}
+
 function makeDrawing(entries) {
-  const {nodes,edges} = buildGraph(entries);
+  const {nodes,edges} = buildGraph(entries,project.narratorRoles);
   if (!nodes.size) return null;
+  compactRanks(nodes,edges);
   const rows = [];
-  const lastRank = Math.max(...Array.from(nodes.values(), node => node.rank));
   let hasStrengths = false;
   const add = point => (rows[point.rank] ??= []).push(point);
   for (const node of nodes.values()) {
     node.assessment = displayedAssessment(node.name);
     hasStrengths ||= node.assessment!==null;
     const assessmentWidth = node.assessment ? textWidth(node.assessment.label,12,true)+54 : 0;
-    node.width = Math.ceil(Math.max(132,textWidth(node.name,17,true)+36,assessmentWidth));
-    if (node.next.length === 0) node.rank = lastRank;
+    node.width = Math.ceil(Math.max(112,textWidth(node.name,17,true)+30,assessmentWidth));
     add(node);
   }
   for (const edge of edges.values()) {
     edge.points = [edge.from];
     for (let rank=edge.from.rank+1; rank<edge.to.rank; rank++) {
-      const waypoint = {rank,width:10};
+      const waypoint = {rank,width:Math.max(10,edge.types.size*8)};
       add(waypoint);
       edge.points.push(waypoint);
     }
     edge.points.push(edge.to);
   }
-  const gap = 26, padding = 30;
-  const rowWidths = rows.map(row => row.reduce((sum,node)=>sum+node.width+gap,-gap));
+  const gap = 18, padding = 30, rowStep = 68;
+  const {left,right:layoutRight} = compactRows(rows,edges,gap,rowStep);
   const heading = project.title || 'شجرة الإسناد';
   const sources = entries.map(([i,r]) => ({
     heading:`${i+1}. ${r.source} · ${routeLabel(r)}`,
     chain:r.chain, note:r.note, kind:r.kind
   }));
-  const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,...rowWidths.map(w=>w+2*padding)));
+  const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding));
   const firstRowY = hasStrengths ? 158 : 130;
+  const shift = (width-left-layoutRight)/2;
   rows.forEach((row,rank) => {
-    let right = (width+rowWidths[rank])/2;
     row.forEach(node => {
-      node.x = right-node.width/2;
-      node.y = firstRowY+rank*90;
-      right -= node.width+gap;
+      node.x = Math.round((node.x+shift)*100)/100;
+      node.y = firstRowY+rank*rowStep;
     });
   });
   const legend = Object.keys(labels).map((kind,index)=>{
@@ -340,10 +448,11 @@ function makeDrawing(entries) {
     const points = edge.points;
     let path = `M${points[0].x+offset} ${points[0].y+21}`;
     for (let i=1;i<points.length;i++) {
-      const a = points[i-1], b = points[i];
-      const ay = a.y+(a.name?21:0), by = b.y-(b.name?22:0);
-      const mid = (ay+by)/2;
-      path += ` C${a.x+offset} ${mid} ${b.x+offset} ${mid} ${b.x+offset} ${by}`;
+      const b = points[i];
+      const by = b.y-(b.name?22:0);
+      // A straight segment is the shortest route between successive levels.
+      // Intermediate waypoints keep long links clear of other narrator boxes.
+      path += ` L${b.x+offset} ${by}`;
     }
     return `<path d="${path}" fill="none" stroke="${colors[kind]}" stroke-width="2.2"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(labels[kind])} · ${edge.routes.filter(n=>project.routes[n-1].kind===kind).join(', ')}</title></path>`;
   }).join('')).join('');
@@ -354,7 +463,7 @@ function makeDrawing(entries) {
       + svgText('أضعف',width/2-112,111,12) + svgText('أقوى',width/2+61,111,12)
       + `<rect x="${width/2-89}" y="103" width="129" height="8" rx="4" fill="url(#strength-gradient)"/>`
     : '';
-  const orderedNodes = rows.flat().filter(point => point.name);
+  const orderedNodes = rows.flat().filter(point=>point.name);
   const boxes = orderedNodes.map((node,index) => {
     const {x,y,assessment} = node;
     const strengthBadge = assessment
@@ -364,7 +473,7 @@ function makeDrawing(entries) {
     return `<g data-node="${index}"><rect x="${x-node.width/2}" y="${y-21}" width="${node.width}" height="42" rx="9" fill="#fff" stroke="#acbdb0"/>`
       + svgText(node.name,x,y+(assessment?0:6),17,{bold:true}) + strengthBadge + '</g>';
   }).join('');
-  const graphHeight = firstRowY+(rows.length-1)*90+53;
+  const graphHeight = firstRowY+(rows.length-1)*rowStep+53;
   let y = graphHeight+34;
   const right = width-padding;
   let bibliography = `<path d="M${padding} ${graphHeight} H${right}" stroke="#bdccbc"/>`
