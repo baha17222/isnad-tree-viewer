@@ -16,6 +16,7 @@ Isnad Studio is a free bilingual Arabic and English tool for visualizing and com
 - Record narrator assessments (jarh wa taʿdil) and optional Hijri birth and death dates.
 - Explore approximate narrator timelines and a descriptive madar index based on branching and chain coverage.
 - Reorder links, export PNG/SVG graphs, and import or export JSON projects.
+- Share a self-contained tree link with selected paths and display settings, without uploading the project to a server.
 - Use browser-local recovery and optional working-file autosave in supported browsers.
 - Switch between Arabic and English and enable colorblind mode.
 
