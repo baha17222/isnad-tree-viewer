@@ -9,6 +9,16 @@
 header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header h1{margin:0;font-size:1.65rem}header p{margin:.35rem 0 0;color:#c9ded1;font-size:.85rem}header button{color:var(--ink)}
 main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
+.madar-panel{margin:.8rem 0 0;border:1px solid var(--line);border-radius:9px;padding:.75rem;background:#faf9fd}
+.madar-panel h3{margin:0;font-size:.95rem;color:#574584}.madar-panel p{margin:.35rem 0}
+.madar-table-wrap{max-height:260px;overflow:auto;margin-top:.5rem}
+.madar-table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:right}
+.madar-table th,.madar-table td{padding:.46rem .5rem;border-bottom:1px solid var(--line)}
+.madar-table th{position:sticky;top:0;background:#f0edf7;white-space:nowrap}
+.madar-table button{padding:.2rem .35rem;text-align:right;border:0;background:transparent;text-decoration:underline}
+.madar-table td:last-child{font-weight:bold;color:#574584}
+.madar-node-stats{margin:.65rem 0;padding:.6rem .7rem;border-radius:8px;background:#f0edf7;color:#574584;font-size:.85rem;line-height:1.7}
+#madarToggle[aria-pressed="true"]{background:#f0edf7;color:#574584;border-color:#9b8cb9}
 .graph [data-routes]{transition:opacity .12s ease}
 .graph [data-routes].path-muted{opacity:.17}
 .graph path[data-routes].path-related{stroke-width:3.7}
@@ -57,11 +67,17 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة حساب الروابط</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة حساب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
       <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span></div>
+      <section id="madarPanel" class="madar-panel" hidden aria-labelledby="madarHeading">
+        <h3 id="madarHeading">مؤشر المدار</h3>
+        <p id="madarSummary" class="muted"></p>
+        <small>المؤشر = 100 × نسبة الأسانيد المميزة المارة بالراوي × (1 − 1 ÷ عدد تلاميذه المباشرين). من له تلميذ واحد أو لا تلميذ له يحصل على صفر. تُستبعد الأسانيد المتطابقة من العد. هذا مقياس وصفي للطرق المعروضة، وليس حكما على صحة الرواية أو استقلال الطرق تاريخيا.</small>
+        <div id="madarRanking" class="madar-table-wrap"></div>
+      </section>
       <p id="status" class="message" role="status"></p>
     </div>
     <div id="graph" class="graph fit"></div>
@@ -71,6 +87,7 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
 <dialog id="nodeDialog" aria-labelledby="nodeHeading">
   <form id="nodeForm">
     <h2 id="nodeHeading">تعديل الراوي</h2>
+    <div id="nodeMadar" class="madar-node-stats" hidden></div>
     <label for="nodeRoute">الطرق التي يرد فيها هذا الاسم</label>
     <div class="node-route-picker">
       <select id="nodeRoute" dir="auto"></select>
@@ -218,7 +235,7 @@ const measure = document.createElement('canvas').getContext('2d');
 let project = structuredClone(example), editing = null, selectedName = '';
 // null means all routes; a Set contains the explicitly selected route indices.
 let selectedRoutes = null;
-let drawing = null, timelineEnabled = true;
+let drawing = null, timelineEnabled = true, madarEnabled = false;
 const datesOf=(name,dates=project.narratorDates)=>Object.hasOwn(dates??{},name)?dates[name]:null;
 const dateYear=d=>d ? (d.birth!==null && d.death!==null ? (d.birth+d.death)/2 : d.birth??d.death) : null;
 const yearLabel=y=>y<0 ? Math.abs(y)+' ق.هـ' : y===0 ? 'الهجرة' : y+' هـ';
@@ -555,9 +572,35 @@ function compactRows(rows, edges, gap, rowStep, halfHeight=21, previous=null) {
   return {left,right,layout:{xs:bestX,seed, ...best}};
 }
 
+// Count exact, canonical isnads once, independently of report type or source label.
+function calculateMadar(entries,metadata={}) {
+  const chains=new Map(), stats=new Map();
+  for(const [,route] of entries) {
+    const chain=sourceOrder(route.chain,metadata);
+    chains.set(JSON.stringify(chain),chain);
+  }
+  for(const chain of chains.values()) {
+    for(let i=0;i<chain.length;i++) {
+      const name=chain[i];
+      if(isAllahName(name)||isProphetName(name)||narratorRole(name,metadata)==='prophet') continue;
+      if(!stats.has(name)) stats.set(name,{name,chains:0,students:new Set()});
+      const stat=stats.get(name);
+      stat.chains++;
+      if(i>0&&!isAllahName(chain[i-1])) stat.students.add(chain[i-1]);
+    }
+  }
+  const total=chains.size;
+  for(const stat of stats.values()) {
+    stat.coverage=stat.chains/total;
+    stat.score=100*stat.coverage*(stat.students.size>1?1-1/stat.students.size:0);
+  }
+  return {total,stats};
+}
+const madarScore=stat=>stat.score.toFixed(1).replace(/\.0$/,'');
 function makeDrawing(entries,previousLayout=null) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   if (!nodes.size) return null;
+  const madar=calculateMadar(entries,project.narratorRoles);
   for(const n of nodes.values()) {
     n.dates=n.divine?null:datesOf(n.name);
     n.year=dateYear(n.dates);
@@ -573,7 +616,9 @@ function makeDrawing(entries,previousLayout=null) {
     hasStrengths ||= node.assessment!==null;
     const assessmentWidth = node.assessment ? textWidth(node.assessment.label,12,true)+54 : 0;
     node.dateText=dateLabel(node.dates);
-    node.width = Math.ceil(Math.max(112,textWidth(node.name,17,true)+30,assessmentWidth,node.dateText?textWidth(node.dateText,12)+30:0));
+    const stat=madar.stats.get(node.name);
+    node.madarText=madarEnabled&&stat?'مدار: '+madarScore(stat):'';
+    node.width = Math.ceil(Math.max(112,textWidth(node.name,17,true)+30,assessmentWidth,node.dateText?textWidth(node.dateText,12)+30:0,node.madarText?textWidth(node.madarText,12,true)+30:0));
     add(node);
   }
   for (const edge of edges.values()) {
@@ -585,7 +630,7 @@ function makeDrawing(entries,previousLayout=null) {
     }
     edge.points.push(edge.to);
   }
-  const gap = 18, padding = 30, halfHeight=hasDates?32:21, rowStep=hasDates?88:68, axisSpace=timeline?108:0;
+  const gap = 18, padding = 30, halfHeight=(hasDates?32:21)+(madarEnabled?11:0), rowStep=(hasDates?88:68)+(madarEnabled?22:0), axisSpace=timeline?108:0;
   const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout);
   const heading = entries.length===1 ? entries[0][1].source : project.title || 'شجرة الإسناد';
   const sources = entries.map(([i,r]) => ({
@@ -644,15 +689,17 @@ function makeDrawing(entries,previousLayout=null) {
   const boxes = orderedNodes.map((node,index) => {
     const {x,y,assessment} = node;
     const hasDate=!!node.dateText;
-    const nameY=hasDates?(assessment||hasDate?y-10:y+6):y+(assessment?0:6);
-    const badgeY=hasDates?(hasDate?y+6:y+14):y+16;
+    const contentY=y-(node.madarText?11:0);
+    const nameY=hasDates?(assessment||hasDate?contentY-10:contentY+6):contentY+(assessment?0:6);
+    const badgeY=hasDates?(hasDate?contentY+6:contentY+14):contentY+16;
     const strengthBadge = assessment
       ? `<path d="M${x-node.width/2+12} ${badgeY-4} h9" stroke="${strengthColor(assessment.tone)}" stroke-width="5" stroke-linecap="round"/>`
         + svgText(assessment.label,x+8,badgeY,12,{bold:true,color:strengthColor(assessment.tone)})
       : '';
-    const dates=hasDate?svgText(node.dateText,x,assessment?y+23:y+14,12,{color:'#52665b'}):'';
+    const dates=hasDate?svgText(node.dateText,x,assessment?contentY+23:contentY+14,12,{color:'#52665b'}):'';
+    const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7,12,{bold:true,color:'#574584'}):'';
     return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="#fff" stroke="#acbdb0"/>`
-      + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + '</g>';
+      + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + madarBadge + '</g>';
   }).join('');
   const graphHeight = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
   let y = graphHeight+34;
@@ -688,7 +735,7 @@ function makeDrawing(entries,previousLayout=null) {
     const h = includeSources ? height : graphHeight;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}${includeSources?bibliography:''}</svg>`;
   }
-  return {svg,width,height,layout,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
+  return {svg,width,height,layout,madar,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
 }
 
 function element(tag,text,className) {
@@ -796,6 +843,36 @@ function bindPathHighlights(graph,list) {
   }
   graph.onpointerleave=()=>{if(hovered) {hovered=null;refresh();}};
 }
+function renderMadar() {
+  const panel=$('madarPanel'), ranking=$('madarRanking');
+  $('madarToggle').disabled=!drawing;
+  $('madarToggle').setAttribute('aria-pressed',String(madarEnabled));
+  panel.hidden=!madarEnabled||!drawing;
+  ranking.replaceChildren();
+  if(panel.hidden) return;
+  const {stats,total}=drawing.madar;
+  $('madarSummary').textContent=`حسب ${total} إسناد مميز من الطرق المعروضة.`;
+  const ranked=[...stats.values()].filter(s=>s.students.size>1).sort((a,b)=>b.score-a.score||b.chains-a.chains||b.students.size-a.students.size||a.name.localeCompare(b.name,'ar'));
+  if(!ranked.length) {
+    ranking.append(element('p','لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.','muted'));
+    return;
+  }
+  const table=element('table','','madar-table');
+  const head=element('thead',''), hrow=element('tr','');
+  for(const label of ['الراوي','الأسانيد','التلاميذ','المؤشر']) {
+    const th=element('th',label);th.scope='col';hrow.append(th);
+  }
+  head.append(hrow);table.append(head);
+  const body=element('tbody','');
+  for(const stat of ranked) {
+    const row=element('tr',''), nameCell=element('td','');
+    nameCell.append(action(stat.name,()=>openNode(stat.name)));
+    const coverage=element('td',`${stat.chains}/${total} (${Math.round(stat.coverage*100)}%)`);
+    row.append(nameCell,coverage,element('td',String(stat.students.size)),element('td',madarScore(stat)));
+    body.append(row);
+  }
+  table.append(body);ranking.append(table);
+}
 function render(refineLayout=false) {
   const entries = [...project.routes.entries()];
   const visible = entries.filter(([index])=>routeIncluded(index));
@@ -819,6 +896,7 @@ function render(refineLayout=false) {
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
   $('graph').onpointerleave=null;
   $('graph').innerHTML = drawing?.svg(false) ?? '';
+  renderMadar();
   if (drawing) {
     $('graph').querySelectorAll('[data-node]').forEach(node => {
       const name = drawing.names[Number(node.dataset.node)];
@@ -918,6 +996,11 @@ function updateNodeFields() {
 }
 function openNode(name) {
   selectedName = name;
+  const stat=drawing?.madar.stats.get(name);
+  $('nodeMadar').hidden=!stat;
+  $('nodeMadar').textContent=stat?`مؤشر المدار: ${madarScore(stat)} / 100 · الأسانيد المميزة: ${stat.chains}/${drawing.madar.total} (${Math.round(stat.coverage*100)}%) · التلاميذ المباشرون: ${stat.students.size}`:'';
+  if(stat?.students.size) $('nodeMadar').title=[...stat.students].join('، ');
+  else $('nodeMadar').title='';
   const routeChoices = project.routes.flatMap((route,index)=>route.chain.includes(name)
     ? [new Option(`${index+1}. ${route.source} · ${routeLabel(route)}`,index)]
     : []);
@@ -995,6 +1078,7 @@ $('recalculateLayout').onclick=()=>{
     ? 'أُعيد ترتيب الشجرة لتقليل طول الروابط وتقاطعها.'
     : 'أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.');
 };
+$('madarToggle').onclick=()=>{madarEnabled=!madarEnabled;render();};
 $('zoom').onclick = ()=>{
   const fit = $('graph').classList.toggle('fit');
   $('zoom').textContent = fit?'الحجم الفعلي':'ملاءمة العرض';
