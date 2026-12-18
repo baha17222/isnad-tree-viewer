@@ -7,7 +7,7 @@
 :root{color-scheme:light;--ink:#18362e;--muted:#52665b;--line:#d5dfd5;--paper:#f7f7ee;--green:#216755;--gold:#985315;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0} button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,input,textarea,select{border:1px solid var(--line);border-radius:8px;background:white;padding:.58rem .75rem}button:hover{background:#edf4ed}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:#fff;border-color:var(--green)}button.primary:hover{background:#194f41}button.danger{color:#94392a}
 header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header h1{margin:0;font-size:1.65rem}header p{margin:.35rem 0 0;color:#c9ded1;font-size:.85rem}header button{color:var(--ink)}
-main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
+main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
 body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:none}
 #helpPage{max-width:1280px;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:1.1rem;margin:auto}
@@ -77,7 +77,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 .graph [data-node].path-active>rect{fill:#c9e5d6;stroke:#153a30;stroke-width:3}
 .graph [data-node][data-highlight]>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke)}
 .graph [data-node][data-highlight].path-related>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:2.7}
-.graph [data-node][data-highlight].path-active>rect,.graph [data-node][data-highlight]:hover>rect,.graph [data-node][data-highlight]:focus>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:3.5}
+.graph [data-node][data-highlight].path-active>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:3.5}
 .legend .madar-highlight::before,.legend .terminal-highlight::before{height:12px;width:17px;border-radius:4px;vertical-align:middle;border:1px solid #9a7448;background:#e5d2b5}
 .legend .terminal-highlight::before{border-color:#699bc0;background:#dcefff}
 .route.path-related{background:#eaf4ec;border-radius:7px;box-shadow:inset 3px 0 var(--green);padding-inline:.5rem}
@@ -218,6 +218,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <p>بعد الضغط على أضف الطريق، تظهر الشجرة وقائمة الطرق. يمكنك تعديل المصدر أو السند أو نوع الرواية أو الملاحظة، أو حذف الطريق بعد التأكيد.</p>
 <p>لعرض طريق واحد اضغط عرض هذا الطريق فقط. حدّد مربعات في العرض للطرق الأخرى لإضافتها إلى الشجرة نفسها. اضغط عرض جميع الطرق لاستعادتها. عنوان المصدر يظهر عند عرض طريق واحد، وتظهر أسماء الطرق المختارة فوق الشجرة.</p>
 <p>مرّر مؤشر الفأرة على بطاقة راوٍ لتظهر جميع الأسانيد المعروضة التي تمر به، وتخفت العقد والروابط غير المرتبطة. يؤدي الانتقال بالتركيز من لوحة المفاتيح إلى إبراز مماثل.</p>
+<p>على الهاتف، اضغط خارج بطاقة الراوي لإلغاء الإبراز، أو خارج نافذة التعديل لإغلاقها واستعادة الشجرة المعروضة.</p>
 </section>
 <section class="help-section" id="help-types"><h3 tabindex="-1">أنواع الرواية والروابط</h3>
 <p>اختر نوع الرواية عند إدخال الطريق أو من القائمة بجانب المصدر. اترك النوع فارغاً لاستخدام التصنيف التلقائي حسب طبقة الراوي المتصل بالنبي ﷺ؛ صحّح النوع يدوياً عند الحاجة. هذا التصنيف وصف للسند وليس حكماً بصحته.</p>
@@ -325,6 +326,7 @@ const en=new Map([
 ["محتويات الدليل", "Guide contents"],
 ["البدء وإنشاء مشروع", "Getting started"],
 ["الطرق والمصادر", "Paths and sources"],
+["على الهاتف، اضغط خارج بطاقة الراوي لإلغاء الإبراز، أو خارج نافذة التعديل لإغلاقها واستعادة الشجرة المعروضة.", "On mobile, tap outside a narrator card to clear highlighting, or outside the editor to close it and restore the displayed tree."],
 ["أنواع الرواية والروابط", "Report types and links"],
 ["بطاقات الرواة والجرح والتعديل", "Narrator cards and jarh wa-taʿdil"],
 ["الخط الزمني وترتيب الروابط", "Timeline and layout"],
@@ -1240,6 +1242,20 @@ function routeKindSelect(index,route) {
 }
 // Highlight the union of actual displayed paths through a narrator, not
 // all graph-reachable nodes (which could imply a chain that was never reported).
+let clearPathHighlights=()=>{};
+let pathHighlightInput='keyboard';
+// Touch browsers may retain a tapped SVG card's focus or synthetic hover.
+// Dismiss transient highlighting on any outside tap, without altering route checkboxes.
+document.addEventListener('pointerdown',event=>{
+  pathHighlightInput=event.pointerType;
+  if(event.pointerType==='touch' || !event.target.closest?.('#graph [data-node]')) {
+    clearPathHighlights();
+  }
+},true);
+document.addEventListener('keydown',()=>{pathHighlightInput='keyboard';},true);
+document.addEventListener('click',event=>{
+  if(!event.target.closest?.('#graph [data-node]')) clearPathHighlights();
+},true);
 function bindPathHighlights(graph,list) {
   const items=[...graph.querySelectorAll('[data-routes]')].map(el=>({
     el,routes:el.dataset.routes.split(' ').map(Number)
@@ -1259,6 +1275,11 @@ function bindPathHighlights(graph,list) {
       card.classList.toggle('path-related',routeIds.has(Number(card.dataset.routeNumber)));
     }
   }
+  clearPathHighlights=()=>{
+    if(hovered===null && focused===null) return;
+    hovered=focused=null;
+    refresh();
+  };
   for(const node of graph.querySelectorAll('[data-node]')) {
     node.addEventListener('pointerenter',event=>{
       if(event.pointerType==='touch') return;
@@ -1268,7 +1289,7 @@ function bindPathHighlights(graph,list) {
       if(hovered===node) {hovered=null;refresh();}
     });
     node.addEventListener('focus',()=>{
-      if(node.matches(':focus-visible')) {focused=node;refresh();}
+      if(pathHighlightInput==='keyboard' && node.matches(':focus-visible')) {focused=node;refresh();}
     });
     node.addEventListener('blur',()=>{
       if(focused===node) {focused=null;refresh();}
@@ -1327,6 +1348,7 @@ function render(refineLayout=false) {
   $('timelineToggle').hidden=!drawing?.hasDates;
   $('timelineToggle').textContent=tr(drawing?.timeline?'عرض مضغوط':'عرض زمني');
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
+  clearPathHighlights=()=>{};
   $('graph').onpointerleave=null;
   $('graph').innerHTML = drawing?.svg(false) ?? '';
   renderMadar();
@@ -1459,6 +1481,7 @@ function openNode(name) {
   updateToneLabel();
   $('mergeNode').checked = false;
   $('nodeError').textContent = '';
+  clearPathHighlights();
   $('nodeDialog').showModal();
   $('nodeName').select();
 }
@@ -1497,6 +1520,22 @@ $('addNodeRoute').onclick = ()=>{
   $('nodeDialog').close();
   render();
 };
+// A tap on the modal backdrop dismisses the card editor just like Cancel.
+// Ignore taps inside the dialog, including its padding and form controls.
+$('nodeDialog').addEventListener('click',event=>{
+  const dialog=$('nodeDialog');
+  if(event.target!==dialog) return;
+  const rect=dialog.getBoundingClientRect();
+  if(event.clientX<rect.left || event.clientX>rect.right ||
+     event.clientY<rect.top || event.clientY>rect.bottom) dialog.close();
+});
+$('nodeDialog').addEventListener('close',()=>{
+  clearPathHighlights();
+  // Touch browsers may restore SVG focus after a modal closes.
+  if(pathHighlightInput!=='keyboard' && document.activeElement?.closest?.('#graph [data-node]')) {
+    document.activeElement.blur();
+  }
+});
 $('cancelNode').onclick = ()=>$('nodeDialog').close();
 $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
