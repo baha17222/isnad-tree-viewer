@@ -9,6 +9,18 @@
 header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header h1{margin:0;font-size:1.65rem}header p{margin:.35rem 0 0;color:#c9ded1;font-size:.85rem}header button{color:var(--ink)}
 main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
+.working-status{color:#e1eee7;flex-basis:100%;text-align:end;overflow-wrap:anywhere}
+#autosaveToggle[aria-pressed="true"],#colorblindToggle[aria-pressed="true"]{background:#dcefff;color:#163e63;border-color:#699bc0}
+body.colorblind .legend span:not(.mawquf):not(.mursal):not(.unknown):not(.madar-highlight):not(.terminal-highlight)::before{border-color:#005a9c}
+body.colorblind .legend .mawquf::before{border:0;height:3px;background:repeating-linear-gradient(to right,#9c5700 0 10px,transparent 10px 13px,#9c5700 13px 15px,transparent 15px 18px)}
+body.colorblind .legend .mursal::before{border-color:#5c357c}
+body.colorblind .legend .unknown::before{border-color:#343434}
+body.colorblind .legend .terminal-highlight::before{background:#fff0bd;border:1px dashed #8b6500}
+body.colorblind .route-kind-select.connected{color:#005a9c}body.colorblind .route-kind-select.mawquf{color:#9c5700}body.colorblind .route-kind-select.mursal{color:#5c357c}body.colorblind .route-kind-select.unknown{color:#343434}
+body.colorblind .strength-scale input{background:linear-gradient(to right,#a04c00,#797979,#005a9c)}
+body.colorblind .graph [data-node].path-related:not([data-highlight])>rect{fill:#e5efff;stroke:#005a9c}
+body.colorblind .graph [data-node].path-active:not([data-highlight])>rect{fill:#c7dfff;stroke:#003867}
+body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #005a9c}
 .madar-panel{margin:.8rem 0 0;border:1px solid var(--line);border-radius:9px;padding:.75rem;background:#faf9fd}
 .madar-panel h3{margin:0;font-size:.95rem;color:#574584}.madar-panel p{margin:.35rem 0}
 .madar-table-wrap{max-height:260px;overflow:auto;margin-top:.5rem}
@@ -45,8 +57,10 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
 <header>
   <div><h1>شجرة الإسناد</h1><p lang="en" dir="ltr">Isnad Studio</p></div>
   <div class="actions">
-    <button id="example">مثال حديث الجبن</button><button id="newProject">مشروع فارغ</button>
-    <button id="saveProject">حفظ المشروع</button><button id="openProject">فتح مشروع</button>
+    <button id="languageToggle" lang="en">English</button><button id="example">مثال حديث الجبن</button><button id="newProject">مشروع فارغ</button>
+    <button id="saveProject">حفظ نسخة العمل</button><button id="autosaveToggle" aria-pressed="false">الحفظ التلقائي: متوقف</button>
+    <button id="saveCopy">تنزيل نسخة JSON</button><button id="openProject">فتح مشروع</button>
+    <small id="workingStatus" role="status" class="working-status"></small>
     <input id="projectFile" type="file" accept=".json,application/json" hidden>
   </div>
 </header>
@@ -72,7 +86,7 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة حساب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة حساب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
@@ -135,17 +149,64 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
+let english=false;
+const en=new Map([
+['شجرة الإسناد · Isnad Studio','Isnad Studio — Isnad Tree'],['شجرة الإسناد','Isnad Tree'],['مثال حديث الجبن','Cheese hadith example'],['مشروع فارغ','New project'],['حفظ نسخة العمل','Save working copy'],['الحفظ التلقائي: متوقف','Autosave: Off'],['الحفظ التلقائي: مفعّل','Autosave: On'],['تنزيل نسخة JSON','Download JSON copy'],['فتح مشروع','Open project'],['المشروع','Project'],['عنوان الشجرة','Tree title'],['إضافة طريق','Add a path'],['المصدر والموضع','Source and reference'],['نوع الرواية','Report type'],['موصول، موقوف، مرسل، غير محدد','mawsul, mawquf, mursal, unknown'],['اترك الحقل فارغاً للتصنيف التلقائي.','Leave blank for automatic classification.'],['الرواة بالترتيب','Narrators in order'],['اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.','Enter one name per line. Prophetic reports may start or end with the Prophet ﷺ, who is placed at the top automatically. For mawquf reports, start with the compiler and end with the person credited with the report. Classification uses narrator generation; click a narrator to set it.'],['ملاحظة','Note'],['أضف الطريق','Add path'],['إلغاء','Cancel'],['الشجرة','Tree'],['عرض جميع الطرق','Show all paths'],['عرض مضغوط','Compact view'],['عرض زمني','Timeline view'],['تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة','Reduce link crossings and lengths while preserving narrator order'],['إعادة حساب الروابط','Recalculate links'],['مؤشر المدار','Madar index'],['وضع عمى الألوان','Colorblind mode'],['الحجم الفعلي','Actual size'],['ملاءمة العرض','Fit view'],['تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.','The source of the report appears at the top. Select paths in the source list, or click a narrator to edit or view their paths.'],['موصول','Mawsul (connected)'],['موقوف','Mawquf'],['مرسل','Mursal'],['غير محدد','Unknown'],['موصول ظاهراً','Apparently connected'],['أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد','Top quarter of positive madar scores, including ties'],['أعلى المدارات (25٪)','Top madars (25%)'],['آخر راوٍ في الطريق','Final narrator'],['المؤشر = 100 × نسبة الأسانيد المميزة المارة بالراوي × (1 − 1 ÷ عدد تلاميذه المباشرين). من له تلميذ واحد أو لا تلميذ له يحصل على صفر. تُستبعد الأسانيد المتطابقة من العد. هذا مقياس وصفي للطرق المعروضة، وليس حكما على صحة الرواية أو استقلال الطرق تاريخيا.','Index = 100 × fraction of distinct chains through the narrator × (1 − 1 ÷ direct students). Zero or one student gives a score of zero. Identical chains are counted once. This describes displayed paths, not authenticity or historical independence.'],['الطرق والمصادر','Paths and sources'],['تعديل الراوي','Edit narrator'],['الطرق التي يرد فيها هذا الاسم','Paths containing this narrator'],['عرض الطريق فقط','Show only this path'],['إضافة إلى العرض','Add to view'],['الاسم في جميع الطرق','Name across all paths'],['هذا الاسم للنبي ﷺ، صاحب الخبر','This name refers to the Prophet ﷺ, the source of the report'],['طبقة الراوي','Narrator generation'],['غير محددة','Unknown'],['صحابي','Companion'],['تابعي','Successor'],['تقدير الراوي','Narrator assessment'],['بلا تقدير','No assessment'],['تقدير مخصّص…','Custom assessment…'],['وصف التقدير المخصّص','Custom assessment'],['اختر تقديراً من القائمة واضبط لونه حسب تقديرك.','Choose an assessment and adjust its color.'],['لون التقدير','Assessment color'],['أضعف','Weaker'],['وسط التدرج','Middle of scale'],['أقوى','Stronger'],['تاريخ الميلاد والوفاة (اختياري)','Birth and death dates (optional)'],['سنة الميلاد (هـ)','Birth year (AH)'],['مثال: 35','Example: 35'],['سنة الوفاة (هـ)','Death year (AH)'],['مثال: 110','Example: 110'],['أدخل السنة الهجرية؛ استخدم السالب لما قبل الهجرة (مثال: -20). اترك المجهول فارغاً.','Enter Hijri years; use negative numbers before Hijrah (e.g. -20). Leave unknown dates blank.'],['ادمج مع الراوي الموجود إذا تطابق الاسمان','Merge with an existing narrator if names match'],['حفظ الراوي','Save narrator'],['عرض الطريق','Viewing path'],['الطرق المختارة','Selected paths'],['في العرض','In view'],['عرض هذا الطريق فقط','Show only this path'],['تعديل','Edit'],['حذف','Delete'],['حفظ الطريق','Save path'],['الراوي','Narrator'],['الأسانيد','Chains'],['التلاميذ','Students'],['المؤشر','Index'],['لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.','No narrator branches to more than one direct student in the displayed paths.'],['لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.','No paths selected. Check a path in the list or show all paths.'],['أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.','Add a path or open the cheese hadith example.'],['السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة','Hijri years · approximate positions based on birth and death'],['تغيير نوع الرواية','Change report type'],['حُدِّث نوع الرواية.','Report type updated.'],['حُذف الطريق.','Path deleted.'],['حُفظ الطريق.','Path saved.'],['حُفظ الراوي وحُدِّث تصنيف الطرق.','Narrator saved and paths reclassified.'],['حذف الطريق من المشروع؟','Delete this path from the project?'],['استبدال المشروع المفتوح؟ احفظ نسخة منه أولاً إذا أردت الرجوع إليه.','Replace the open project? Save a copy first if you want to return to it.'],['فُتح مثال حديث الجبن.','Cheese hadith example opened.'],['فُتح مشروع فارغ.','New project opened.'],['فُتح المشروع.','Project opened.'],['أُعيد ترتيب الشجرة لتقليل طول الروابط وتقاطعها.','Tree rearranged to reduce link length and crossings.'],['أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.','Recalculated; the current arrangement is the best one tested.'],['ملف المشروع كبير جداً.','Project file is too large.'],['تعذّرت قراءة ملف JSON.','Could not read the JSON file.'],['لا توجد نسخة عمل مرتبطة. يُحفظ المشروع في المتصفح.','No working file linked. Your project is saved in the browser.'],['حفظ التعديلات في نفس ملف JSON','Save changes to the same JSON file'],['استخدم حفظ نسخة JSON؛ متصفحك لا يدعم الكتابة إلى ملف العمل.','Use Download JSON copy; this browser cannot write to a working file.'],['الحفظ في المتصفح متاح؛ الربط بملف JSON يتطلب متصفح Chrome أو Edge يدعم الوصول للملفات.','Browser saving is available; linking a JSON file requires Chrome or Edge with file access support.'],['نسخة العمل مرتبطة لهذه الجلسة؛ قد يلزم إعادة ربطها بعد إعادة التحميل.','Working file linked for this session; you may need to reconnect after reload.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً أو احفظ نسخة أخرى لتجنب الكتابة فوقه.','Working file changed externally. Reopen it or save another copy to avoid overwriting it.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً قبل الحفظ.','Working file changed externally. Reopen it before saving.'],['تعذر استعادة ارتباط ملف العمل. اربطه مجدداً عند الحفظ.','Could not restore the working file link. Reconnect it when saving.'],['لم يُمنح إذن الكتابة.','Write permission was not granted.'],['تحقق من إذن الكتابة؛ النسخة في المتصفح محفوظة.','Check write permission; the browser copy is saved.'],['تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.','Browser save failed. Save a project copy.'],['تعذّر تصدير PNG. جرّب تصدير SVG أو عرض طريق واحد.','PNG export failed. Try SVG or display one path.'],['تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.','Local copy could not be opened; the example was loaded.'],['أدخل اسم الراوي.','Enter a narrator name.'],['هذا الاسم موجود. فعّل خيار الدمج أو اختر اسماً مميزاً.','This name already exists. Enable merging or choose a distinct name.'],['طبقتا الراويين مختلفتان. اختر طبقة الراوي الذي تريد الدمج معه.','The generations differ. Select the generation of the narrator you want to merge with.'],['تواريخ الراويين مختلفة. وحّد التواريخ قبل الدمج.','The dates differ. Reconcile the dates before merging.'],['لا يمكن أن تسبق الوفاة الميلاد.','Death cannot precede birth.'],['أدخل سنة هجرية صحيحة (السالب قبل الهجرة)، أو اتركها فارغة.','Enter a valid Hijri year (negative before Hijrah), or leave blank.'],['يجب أن يكون النبي ﷺ في أول السند أو آخره.','The Prophet ﷺ must be at the beginning or end of the chain.'],['تؤدي هذه الأسماء وترتيبها إلى حلقة في الإسناد. راجع ترتيب الرواة أو ميّز بين الأسماء المتشابهة.','These names and their order create a cycle. Check the order or distinguish similar names.'],['تعذّر فتح المشروع. اختر ملف JSON من شجرة الإسناد، بحد أقصى 200 طريق.','Cannot open project. Choose an Isnad Studio JSON file with up to 200 paths.'],['تعذّرت قراءة طبقات الرواة من ملف المشروع.','Could not read narrator generations.'],['تعذّر قراءة تقديرات الرواة من ملف المشروع.','Could not read narrator assessments.'],['تعذّرت قراءة تواريخ الرواة؛ تأكد من ترتيب الميلاد والوفاة.','Could not read narrator dates; check birth and death order.'],['أدخل مصدراً واسمين إلى 60 اسماً في كل طريق. الحد الأقصى للاسم 160 حرفاً.','Enter a source and 2–60 names per path. Names may contain up to 160 characters.'],['اكتب موصول أو موقوف أو مرسل أو غير محدد، أو اترك الحقل فارغاً.','Enter mawsul, mawquf, mursal, unknown, or leave blank.'],['متروك','Abandoned (matruk)'],['ضعيف جدا','Very weak'],['ضعيف','Weak'],['سيئ الحفظ','Poor memory'],['يخطئ','Makes errors'],['صدوق يهم','Truthful, makes mistakes'],['مقبول','Acceptable'],['صدوق','Truthful'],['جيد الحفظ','Good memory'],['ثقة','Reliable (thiqah)'],['ثقة ثبت','Highly reliable'],['ناحية الأحمر','Weaker end'],['ناحية الأخضر','Stronger end']
+]);
+function tr(text) {
+ if(!english||typeof text!=='string')return text;
+ if(en.has(text))return en.get(text);
+ return text
+  .replace(/^تعديل الطريق (\d+)$/,'Edit path $1')
+  .replace(/^عرض (\d+) من (\d+) طريق:$/,'Showing $1 of $2 paths:')
+  .replace(/^(\d+) \/ (\d+) طريق · (\d+) عقدة$/,'$1 / $2 paths · $3 nodes')
+  .replace(/^حسب (\d+) إسناد مميز من الطرق المعروضة\.$/,'Based on $1 distinct displayed chains.')
+  .replace(/^مؤشر المدار: (.*?) · الأسانيد المميزة: (.*?) · التلاميذ المباشرون: (.*)$/,'Madar index: $1 · Distinct chains: $2 · Direct students: $3')
+  .replace(/^نوع الرواية: /,'Report type: ').replace(/^تضمين الطريق في العرض: /,'Include path: ')
+  .replace(/^بطاقة /,'Narrator: ').replace(/\. تقدير الراوي: /,'. Assessment: ')
+  .replace(/^نسخة العمل: /,'Working file: ').replace(/^حُفظت نسخة العمل: /,'Working file saved: ')
+  .replace(/ · حفظ تلقائي$/,' · Autosave').replace(/ · حفظ يدوي$/,' · Manual save').replace(/ · تلقائياً$/,' · Automatically')
+  .replace(/^تعذر الحفظ في نسخة العمل\. /,'Could not save working file. ').replace(/^تعذر الوصول إلى ملف العمل: /,'Could not access working file: ');
+}
+// Capture only static interface nodes, before dynamic project content exists.
+const staticText=[], staticAttrs=[];
+function captureInterface() {
+ const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+ for(let node=walker.nextNode();node;node=walker.nextNode()){
+  if(node.parentElement.closest('script,style')||!en.has(node.nodeValue.trim())) continue;
+  staticText.push([node,node.nodeValue]);
+ }
+ for(const el of document.querySelectorAll('[title],[placeholder],[aria-valuetext]')){
+  for(const attr of ['title','placeholder','aria-valuetext']){
+   const value=el.getAttribute(attr);
+   if(en.has(value)) staticAttrs.push([el,attr,value]);
+  }
+ }
+}
+function applyLanguage() {
+ document.documentElement.lang=english?'en':'ar';
+ document.documentElement.dir=english?'ltr':'rtl';
+ $('languageToggle').textContent=english?'العربية':'English';
+ for(const [node,original] of staticText)if(node.isConnected)node.nodeValue=english?original.replace(original.trim(),tr(original.trim())):original;
+ for(const [el,attr,original] of staticAttrs)el.setAttribute(attr,tr(original));
+ for(const option of $('assessmentChoice').options){
+  if(option.value&&option.value!=='custom')option.textContent=tr(option.value);
+ }
+ document.title=tr('شجرة الإسناد · Isnad Studio');
+}
+captureInterface();
+
 const labels = {connected:'موصول', mawquf:'موقوف', mursal:'مرسل', unknown:'غير محدد'};
 const colors = {connected:'#216755', mawquf:'#315c9b', mursal:'#985315', unknown:'#65736d'};
 const dashes = {connected:'', mawquf:'', mursal:' stroke-dasharray="7 5"', unknown:' stroke-dasharray="2 5"'};
 const typedKinds = new Map([
-  ['موصول','connected'], ['mawsul','connected'],
+  ['موصول','connected'], ['mawsul','connected'], ['connected','connected'],
   ['موقوف','mawquf'], ['mawquf','mawquf'],
   ['مرسل','mursal'], ['mursal','mursal'],
   ['غير محدد','unknown'], ['unknown','unknown']
 ]);
 const typeError = 'اكتب موصول أو موقوف أو مرسل أو غير محدد، أو اترك الحقل فارغاً.';
-const routeLabel = route => route.kind==='connected' && !route.narrationType ? 'موصول ظاهراً' : labels[route.kind];
+const routeLabel = route => tr(route.kind==='connected' && !route.narrationType ? 'موصول ظاهراً' : labels[route.kind]);
 const prophet = 'النبي ﷺ', umar = 'ابن عمر', shabi = 'الشعبي';
 const amr = 'عمرو بن منصور', isa = 'عيسى بن يونس', yahya = 'يحيى بن موسى البلخي';
 const ibrahim = 'إبراهيم بن عيينة', dawud = 'أبو داود';
@@ -178,7 +239,18 @@ const example = {
 };
 const storageKey = 'isnad-studio-v1';
 const clean = value => value.trim().replace(/\s+/gu, ' ').normalize('NFC');
-const strengthColor = score => `hsl(${score*1.45}, 66%, 39%)`;
+let colorblind=false;
+const normalColors={...colors}, normalDashes={...dashes};
+function setColorblind(enabled) {
+  colorblind=enabled;
+  Object.assign(colors,enabled?{connected:'#005a9c',mawquf:'#9c5700',mursal:'#5c357c',unknown:'#343434'}:normalColors);
+  Object.assign(dashes,enabled?{connected:'',mawquf:' stroke-dasharray="10 3 2 3"',mursal:' stroke-dasharray="7 5"',unknown:' stroke-dasharray="2 5"'}:normalDashes);
+  document.body.classList.toggle('colorblind',enabled);
+  $('colorblindToggle').setAttribute('aria-pressed',String(enabled));
+}
+const strengthColor = score => colorblind
+  ? (score<=50?`hsl(29, ${Math.round(100-2*score)}%, 31%)`:`hsl(207, ${Math.round(2*(score-50))}%, 31%)`)
+  : `hsl(${score*1.45}, 66%, 39%)`;
 const assessmentOf = (name,assessments) => Object.hasOwn(assessments,name) ? assessments[name] : null;
 const assessmentPresets = [
   ['متروك',6,'abandoned'], ['ضعيف جدا',13,'very weak'], ['ضعيف',23,'weak'],
@@ -243,8 +315,8 @@ let selectedRoutes = null;
 let drawing = null, timelineEnabled = true, madarEnabled = false;
 const datesOf=(name,dates=project.narratorDates)=>Object.hasOwn(dates??{},name)?dates[name]:null;
 const dateYear=d=>d ? (d.birth!==null && d.death!==null ? (d.birth+d.death)/2 : d.birth??d.death) : null;
-const yearLabel=y=>y<0 ? Math.abs(y)+' ق.هـ' : y===0 ? 'الهجرة' : y+' هـ';
-const dateLabel=d=>d ? [d.birth!==null?'م: '+yearLabel(d.birth):'',d.death!==null?'و: '+yearLabel(d.death):''].filter(Boolean).join(' · ') : '';
+const yearLabel=y=>y<0 ? Math.abs(y)+(english?' BH':' ق.هـ') : y===0 ? (english?'Hijrah':'الهجرة') : y+(english?' AH':' هـ');
+const dateLabel=d=>d ? [d.birth!==null?(english?'B: ':'م: ')+yearLabel(d.birth):'',d.death!==null?(english?'D: ':'و: ')+yearLabel(d.death):''].filter(Boolean).join(' · ') : '';
 function parseYear(value) {
   const raw=value.trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/−/g,'-');
   if (!raw) return null;
@@ -339,12 +411,13 @@ function validate(data) {
 }
 
 function status(message='', error=false) {
-  $('status').textContent = message;
+  $('status').textContent = tr(message);
   $('status').classList.toggle('error',error);
 }
 function persist(message='') {
   try { localStorage.setItem(storageKey,JSON.stringify(project)); status(message); }
-  catch { status([message,'تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.'].filter(Boolean).join(' '),true); }
+  catch { try{localStorage.removeItem(workingKey);}catch{} status([message,'تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.'].filter(Boolean).join(' '),true); }
+  if(working?.autosave) enqueueWorkingSave(working);
 }
 function setProject(data) {
   project = validate(data);
@@ -635,10 +708,10 @@ function makeDrawing(entries,previousLayout=null) {
   for (const node of nodes.values()) {
     node.assessment = displayedAssessment(node.name);
     hasStrengths ||= node.assessment!==null;
-    const assessmentWidth = node.assessment ? textWidth(node.assessment.label,12,true)+54 : 0;
+    const assessmentWidth = node.assessment ? textWidth(tr(node.assessment.label),12,true)+54 : 0;
     node.dateText=dateLabel(node.dates);
     const stat=madar.stats.get(node.name);
-    node.madarText=madarEnabled&&stat?'مدار: '+madarScore(stat):'';
+    node.madarText=madarEnabled&&stat?(english?'Madar: ':'مدار: ')+madarScore(stat):'';
     node.width = Math.ceil(Math.max(112,textWidth(node.name,17,true)+30,assessmentWidth,node.dateText?textWidth(node.dateText,12)+30:0,node.madarText?textWidth(node.madarText,12,true)+30:0));
     add(node);
   }
@@ -653,7 +726,7 @@ function makeDrawing(entries,previousLayout=null) {
   }
   const gap = 18, padding = 30, halfHeight=(hasDates?32:21)+(madarEnabled?11:0), rowStep=(hasDates?88:68)+(madarEnabled?22:0), axisSpace=timeline?108:0;
   const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout);
-  const heading = entries.length===1 ? entries[0][1].source : project.title || 'شجرة الإسناد';
+  const heading = entries.length===1 ? entries[0][1].source : project.title || tr('شجرة الإسناد');
   const sources = entries.map(([i,r]) => ({
     heading:`${i+1}. ${r.source} · ${routeLabel(r)}`,
     chain:r.chain, note:r.note, kind:r.kind
@@ -669,7 +742,7 @@ function makeDrawing(entries,previousLayout=null) {
   });
   const legend = Object.keys(labels).map((kind,index)=>{
     const x = width/2+200-index*145;
-    return svgText(labels[kind],x-12,82,15)
+    return svgText(tr(labels[kind]),x-12,82,english?11:15)
       + `<path d="M${x+43} 77 h32" stroke="${colors[kind]}" stroke-width="3"${dashes[kind]}/>`;
   }).join('');
   const markers = Object.entries(colors).map(([kind,color]) =>
@@ -686,18 +759,18 @@ function makeDrawing(entries,previousLayout=null) {
       path += ` L${b.x+offset} ${by}`;
     }
     const routeNumbers=edge.routes.filter(n=>project.routes[n-1].kind===kind);
-    return `<path data-routes="${routeNumbers.join(' ')}" d="${path}" fill="none" stroke="${colors[kind]}" stroke-width="2.2"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(labels[kind])} · ${routeNumbers.join(', ')}</title></path>`;
+    return `<path data-routes="${routeNumbers.join(' ')}" d="${path}" fill="none" stroke="${colors[kind]}" stroke-width="2.2"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(tr(labels[kind]))} · ${routeNumbers.join(', ')}</title></path>`;
   }).join('')).join('');
   const strengthStops = [0,25,50,75,100].map(score =>
     `<stop offset="${score}%" stop-color="${strengthColor(score)}"/>`).join('');
   const strengthLegend = hasStrengths
-    ? svgText('تقدير الراوي',width/2+120,111,14)
-      + svgText('أضعف',width/2-112,111,12) + svgText('أقوى',width/2+61,111,12)
+    ? svgText(tr('تقدير الراوي'),width/2+120,111,14)
+      + svgText(tr('أضعف'),width/2-112,111,12) + svgText(tr('أقوى'),width/2+61,111,12)
       + `<rect x="${width/2-89}" y="103" width="129" height="8" rx="4" fill="url(#strength-gradient)"/>`
     : '';
   const axis=timeline ? (() => {
     const x=90, end=firstRowY+(rows.length-1)*rowStep;
-    let result=svgText('السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة',width/2,hasStrengths?140:112,13,{color:'#52665b'})
+    let result=svgText(tr('السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة'),width/2,hasStrengths?140:112,13,{color:'#52665b'})
       +`<path d="M${x} ${firstRowY} V${end}" stroke="#a6b8af" stroke-width="1.5"/>`;
     for(let i=0;i<rows.length;i++) {
       const y=firstRowY+i*rowStep, year=Math.round(timeline.origin+i*timeline.step);
@@ -715,25 +788,25 @@ function makeDrawing(entries,previousLayout=null) {
     const badgeY=hasDates?(hasDate?contentY+6:contentY+14):contentY+16;
     const strengthBadge = assessment
       ? `<path d="M${x-node.width/2+12} ${badgeY-4} h9" stroke="${strengthColor(assessment.tone)}" stroke-width="5" stroke-linecap="round"/>`
-        + svgText(assessment.label,x+8,badgeY,12,{bold:true,color:strengthColor(assessment.tone)})
+        + svgText(tr(assessment.label),x+8,badgeY,12,{bold:true,color:strengthColor(assessment.tone)})
       : '';
     const dates=hasDate?svgText(node.dateText,x,assessment?contentY+23:contentY+14,12,{color:'#52665b'}):'';
     const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7,12,{bold:true,color:'#574584'}):'';
     const high=highlights.get(node.name), terminal=terminals.has(node.name);
     // A node can be the last narrator of one path and a branching point in
     // another: keep the blue fill and show its purple rank on the outline.
-    const fill=terminal?'#dcefff':high?.fill??'#fff';
-    const stroke=high?.stroke??(terminal?'#699bc0':'#acbdb0');
+    const fill=terminal?(colorblind?'#fff0bd':'#dcefff'):high?.fill??'#fff';
+    const stroke=high?.stroke??(terminal?(colorblind?'#8b6500':'#699bc0'):'#acbdb0');
     const marked=terminal||high;
     const highlightAttrs=marked?` data-highlight="${terminal&&high?'both':terminal?'terminal':'madar'}" style="--highlight-fill:${fill};--highlight-stroke:${stroke}"`:'';
-    return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${marked?` stroke-width="${terminal&&high?2.8:1.6}"`:''}/>`
+    return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${terminal&&high?2.8:1.6}"`:''}/>`
       + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + madarBadge + '</g>';
   }).join('');
   const graphHeight = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
   let y = graphHeight+34;
   const right = width-padding;
   let bibliography = `<path d="M${padding} ${graphHeight} H${right}" stroke="#bdccbc"/>`
-    + svgText('الطرق والمصادر',right,y,20,{anchor:'start',bold:true});
+    + svgText(tr('الطرق والمصادر'),right,y,20,{anchor:english?'end':'start',bold:true});
 
   function addWrapped(words,size,color) {
     let line = '';
@@ -824,11 +897,11 @@ function changeRouteKind(index, value) {
 function routeKindSelect(index,route) {
   const select=element('select','','route-kind-select '+route.kind);
   select.id=`route-kind-${index}`;
-  select.setAttribute('aria-label','نوع الرواية: '+route.source);
-  select.title='تغيير نوع الرواية';
+  select.setAttribute('aria-label',tr('نوع الرواية: '+route.source));
+  select.title=tr('تغيير نوع الرواية');
   const autoKind=classify(route.chain,project.narratorRoles);
-  select.add(new Option('تلقائي · '+routeLabel({...route,kind:autoKind,narrationType:''}), ''));
-  for (const [kind,label] of Object.entries(labels)) select.add(new Option(label,kind));
+  select.add(new Option((english?'Auto · ':'تلقائي · ')+routeLabel({...route,kind:autoKind,narrationType:''}), ''));
+  for (const [kind,label] of Object.entries(labels)) select.add(new Option(tr(label),kind));
   select.value=route.narrationType ? route.kind : '';
   select.addEventListener('change',()=>changeRouteKind(index,select.value));
   return select;
@@ -879,16 +952,16 @@ function renderMadar() {
   ranking.replaceChildren();
   if(panel.hidden) return;
   const {stats,total}=drawing.madar;
-  $('madarSummary').textContent=`حسب ${total} إسناد مميز من الطرق المعروضة.`;
+  $('madarSummary').textContent=tr(`حسب ${total} إسناد مميز من الطرق المعروضة.`);
   const ranked=[...stats.values()].filter(s=>s.students.size>1).sort((a,b)=>b.score-a.score||b.chains-a.chains||b.students.size-a.students.size||a.name.localeCompare(b.name,'ar'));
   if(!ranked.length) {
-    ranking.append(element('p','لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.','muted'));
+    ranking.append(element('p',tr('لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.'),'muted'));
     return;
   }
   const table=element('table','','madar-table');
   const head=element('thead',''), hrow=element('tr','');
   for(const label of ['الراوي','الأسانيد','التلاميذ','المؤشر']) {
-    const th=element('th',label);th.scope='col';hrow.append(th);
+    const th=element('th',tr(label));th.scope='col';hrow.append(th);
   }
   head.append(hrow);table.append(head);
   const body=element('tbody','');
@@ -906,12 +979,12 @@ function render(refineLayout=false) {
   const visible = entries.filter(([index])=>routeIncluded(index));
   drawing = makeDrawing(visible,refineLayout?drawing?.layout:null);
   $('allRoutes').hidden = selectedRoutes===null;
-  $('treeTitle').textContent = visible.length===1 ? 'عرض الطريق' : selectedRoutes===null ? 'الشجرة' : 'الطرق المختارة';
+  $('treeTitle').textContent = tr(visible.length===1 ? 'عرض الطريق' : selectedRoutes===null ? 'الشجرة' : 'الطرق المختارة');
   const summary = $('viewSelection');
   summary.replaceChildren();
   summary.hidden = selectedRoutes===null && visible.length!==1;
   if (!summary.hidden) {
-    summary.append(element('small',`عرض ${visible.length} من ${entries.length} طريق:`));
+    summary.append(element('small',tr(`عرض ${visible.length} من ${entries.length} طريق:`)));
     for (const [index,route] of visible) {
       const source = element('span',`${index+1}. ${route.source}`);
       source.dir='auto';
@@ -920,7 +993,7 @@ function render(refineLayout=false) {
   }
   $('zoom').disabled = $('recalculateLayout').disabled = !drawing;
   $('timelineToggle').hidden=!drawing?.hasDates;
-  $('timelineToggle').textContent=drawing?.timeline?'عرض مضغوط':'عرض زمني';
+  $('timelineToggle').textContent=tr(drawing?.timeline?'عرض مضغوط':'عرض زمني');
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
   $('graph').onpointerleave=null;
   $('graph').innerHTML = drawing?.svg(false) ?? '';
@@ -931,21 +1004,21 @@ function render(refineLayout=false) {
       node.setAttribute('tabindex','0');
       node.setAttribute('role','button');
       const assessment = displayedAssessment(name);
-      node.setAttribute('aria-label','بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:''));
+      node.setAttribute('aria-label',tr('بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:'')));
       node.addEventListener('click',()=>openNode(name));
       node.addEventListener('keydown',event=>{
         if (event.key==='Enter' || event.key===' ') {event.preventDefault(); openNode(name);}
       });
     });
   } else {
-    const empty = element('p',entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
-      'أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.','pad muted');
+    const empty = element('p',tr(entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
+      'أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.'),'pad muted');
     empty.dir = 'rtl';
     $('graph').append(empty);
   }
   const list = $('routes');
   list.replaceChildren();
-  $('counts').textContent = `${visible.length} / ${entries.length} طريق · ${new Set(visible.flatMap(([,r])=>r.chain)).size} عقدة`;
+  $('counts').textContent = tr(`${visible.length} / ${entries.length} طريق · ${new Set(visible.flatMap(([,r])=>r.chain)).size} عقدة`);
   for (const [index,route] of entries) {
     const card = element('article','','route');
     card.dataset.routeNumber=String(index+1);
@@ -958,13 +1031,13 @@ function render(refineLayout=false) {
     checkbox.type='checkbox';
     checkbox.id=`visibility-${index}`;
     checkbox.checked=routeIncluded(index);
-    checkbox.setAttribute('aria-label','تضمين الطريق في العرض: '+route.source);
+    checkbox.setAttribute('aria-label',tr('تضمين الطريق في العرض: '+route.source));
     checkbox.addEventListener('change',()=>{
       setRouteIncluded(index,checkbox.checked);
       render();
       $(`visibility-${index}`)?.focus({preventScroll:true});
     });
-    include.append(checkbox,element('span','في العرض'));
+    include.append(checkbox,element('span',tr('في العرض')));
     controls.append(routeKindSelect(index,route),include);
     heading.append(title,controls);
     const sequence = element('p',route.chain.map(name=>'\u2068'+name+'\u2069').join(' · '));
@@ -975,10 +1048,10 @@ function render(refineLayout=false) {
       card.append(note);
     }
     const actions = element('div','','actions');
-    const isolate = action('عرض هذا الطريق فقط',()=>showRoute(index));
+    const isolate = action(tr('عرض هذا الطريق فقط'),()=>showRoute(index));
     isolate.disabled=visible.length===1 && routeIncluded(index);
-    actions.append(isolate,action('تعديل',()=>editRoute(index)),action('حذف',()=>{
-      if (!confirm('حذف الطريق من المشروع؟')) return;
+    actions.append(isolate,action(tr('تعديل'),()=>editRoute(index)),action(tr('حذف'),()=>{
+      if (!confirm(tr('حذف الطريق من المشروع؟'))) return;
       project.routes.splice(index,1);
       shiftSelectionAfterDeletion(index);
       resetForm();
@@ -994,8 +1067,8 @@ function resetForm() {
   editing = null;
   $('routeForm').reset();
   $('narrationType').setCustomValidity('');
-  $('formTitle').textContent = 'إضافة طريق';
-  $('submitRoute').textContent = 'أضف الطريق';
+  $('formTitle').textContent = tr('إضافة طريق');
+  $('submitRoute').textContent = tr('أضف الطريق');
   $('cancelRoute').hidden = true;
 }
 function editRoute(index) {
@@ -1006,8 +1079,8 @@ function editRoute(index) {
   $('source').value = route.source;
   $('chain').value = route.chain.join('\n');
   $('note').value = route.note;
-  $('formTitle').textContent = 'تعديل الطريق '+(index+1);
-  $('submitRoute').textContent = 'حفظ الطريق';
+  $('formTitle').textContent = tr('تعديل الطريق '+(index+1));
+  $('submitRoute').textContent = tr('حفظ الطريق');
   $('cancelRoute').hidden = false;
   $('source').focus();
 }
@@ -1026,7 +1099,7 @@ function openNode(name) {
   selectedName = name;
   const stat=drawing?.madar.stats.get(name);
   $('nodeMadar').hidden=!stat;
-  $('nodeMadar').textContent=stat?`مؤشر المدار: ${madarScore(stat)} / 100 · الأسانيد المميزة: ${stat.chains}/${drawing.madar.total} (${Math.round(stat.coverage*100)}%) · التلاميذ المباشرون: ${stat.students.size}`:'';
+  $('nodeMadar').textContent=stat?tr(`مؤشر المدار: ${madarScore(stat)} / 100 · الأسانيد المميزة: ${stat.chains}/${drawing.madar.total} (${Math.round(stat.coverage*100)}%) · التلاميذ المباشرون: ${stat.students.size}`):'';
   if(stat?.students.size) $('nodeMadar').title=[...stat.students].join('، ');
   else $('nodeMadar').title='';
   const routeChoices = project.routes.flatMap((route,index)=>route.chain.includes(name)
@@ -1059,7 +1132,7 @@ function openNode(name) {
 }
 function updateToneLabel() {
   const tone = $('assessmentTone').valueAsNumber;
-  $('assessmentTone').setAttribute('aria-valuetext',tone<34?'ناحية الأحمر':tone>66?'ناحية الأخضر':'وسط التدرج');
+  $('assessmentTone').setAttribute('aria-valuetext',tr(tone<34?'ناحية الأحمر':tone>66?'ناحية الأخضر':'وسط التدرج'));
 }
 $('assessmentTone').oninput = updateToneLabel;
 function updateAssessmentTone(label) {
@@ -1109,13 +1182,13 @@ $('recalculateLayout').onclick=()=>{
 $('madarToggle').onclick=()=>{madarEnabled=!madarEnabled;render();};
 $('zoom').onclick = ()=>{
   const fit = $('graph').classList.toggle('fit');
-  $('zoom').textContent = fit?'الحجم الفعلي':'ملاءمة العرض';
+  $('zoom').textContent = tr(fit?'الحجم الفعلي':'ملاءمة العرض');
 };
 $('routeForm').onsubmit = event => {
   event.preventDefault();
   const narrationType = clean($('narrationType').value);
   if (narrationType && !typedKind(narrationType)) {
-    $('narrationType').setCustomValidity(typeError);
+    $('narrationType').setCustomValidity(tr(typeError));
     $('narrationType').reportValidity();
     return;
   }
@@ -1177,18 +1250,158 @@ $('nodeForm').onsubmit = event => {
     $('nodeDialog').close();
     render();
     persist('حُفظ الراوي وحُدِّث تصنيف الطرق.');
-  } catch (error) { $('nodeError').textContent = error.message; }
+  } catch (error) { $('nodeError').textContent = tr(error.message); }
 };
 $('projectTitle').oninput = () => {
   project.title = clean($('projectTitle').value);
   render();
   persist();
 };
+// File-system access is optional. Local browser recovery remains available
+// independently of the working-file autosave switch.
+const workingKey=storageKey+'-working', colorblindKey=storageKey+'-colorblind';
+const fileAccess=typeof window!=='undefined'&&typeof window.showSaveFilePicker==='function'&&typeof window.showOpenFilePicker==='function';
+const jsonPickerTypes=[{description:'Isnad Studio JSON',accept:{'application/json':['.json']}}];
+let working=null,filePickerBusy=false,workingMessage='';
+const fileStamp=file=>file.lastModified+':'+file.size;
+function projectJSON(){return JSON.stringify(project,null,2);}
+function projectFilename(){return (project.title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,90)||'isnad')+'.json';}
+function workingDB(){
+  return new Promise((resolve,reject)=>{
+    if(typeof indexedDB==='undefined'){reject(new Error('IndexedDB unavailable'));return;}
+    const request=indexedDB.open('isnad-studio-working-files',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('handles');
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function handleStore(key,handle) {
+  const db=await workingDB();
+  try {
+    return await new Promise((resolve,reject)=>{
+      const write=handle!==undefined;
+      const tx=db.transaction('handles',write?'readwrite':'readonly');
+      const store=tx.objectStore('handles'), request=write?(handle===null?store.delete(key):store.put(handle,key)):store.get(key);
+      tx.oncomplete=()=>resolve(request.result);
+      tx.onerror=()=>reject(tx.error);
+      tx.onabort=()=>reject(tx.error);
+    });
+  } finally {db.close();}
+}
+function rememberWorking() {
+  try {
+    if(working) localStorage.setItem(workingKey,JSON.stringify({token:working.token,autosave:working.autosave,stamp:working.stamp}));
+    else localStorage.removeItem(workingKey);
+  } catch {}
+}
+function updateWorkingUI(message) {
+  if(message!==undefined) workingMessage=message;
+  const button=$('autosaveToggle');
+  button.setAttribute('aria-pressed',String(!!working?.autosave));
+  button.textContent=tr(working?.autosave?'الحفظ التلقائي: مفعّل':'الحفظ التلقائي: متوقف');
+  $('workingStatus').textContent=tr(workingMessage||(working?('نسخة العمل: '+working.handle.name+(working.autosave?' · حفظ تلقائي':' · حفظ يدوي')):'لا توجد نسخة عمل مرتبطة. يُحفظ المشروع في المتصفح.'));
+  button.disabled=!fileAccess||filePickerBusy;
+  $('saveProject').disabled=!fileAccess||filePickerBusy;
+  $('openProject').disabled=filePickerBusy;
+  $('newProject').disabled=$('example').disabled=filePickerBusy;
+  $('saveProject').title=tr(fileAccess?'حفظ التعديلات في نفس ملف JSON':'استخدم حفظ نسخة JSON؛ متصفحك لا يدعم الكتابة إلى ملف العمل.');
+  if(!fileAccess) $('workingStatus').textContent=tr('الحفظ في المتصفح متاح؛ الربط بملف JSON يتطلب متصفح Chrome أو Edge يدعم الوصول للملفات.');
+}
+function detachWorking() {
+  const old=working;
+  working=null;
+  rememberWorking();
+  if(old) handleStore(old.token,null).catch(()=>{});
+  updateWorkingUI('');
+}
+function bindWorking(handle,stamp,autosave=false) {
+  detachWorking();
+  const token=typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
+  working={handle,stamp,autosave,token,queue:Promise.resolve(),blocked:false};
+  try{localStorage.setItem(storageKey,JSON.stringify(project));}catch{}
+  rememberWorking();
+  const binding=working;
+  handleStore(token,handle).catch(()=>{if(working===binding) updateWorkingUI('نسخة العمل مرتبطة لهذه الجلسة؛ قد يلزم إعادة ربطها بعد إعادة التحميل.');});
+  updateWorkingUI();
+  return binding;
+}
+async function ensureWritePermission(handle) {
+  if(!handle.queryPermission||await handle.queryPermission({mode:'readwrite'})==='granted') return true;
+  return !!handle.requestPermission&&await handle.requestPermission({mode:'readwrite'})==='granted';
+}
+function enqueueWorkingSave(binding=working,snapshot=projectJSON()) {
+  if(!binding) return Promise.resolve(false);
+  // Each operation writes its own snapshot to its own handle. Changing project
+  // cannot redirect a pending write to another working file.
+  binding.queue=binding.queue.then(async()=>{
+    if(binding.blocked) return false;
+    try {
+      const current=await binding.handle.getFile();
+      if(fileStamp(current)!==binding.stamp) {
+        binding.blocked=true;
+        throw new Error('تغير ملف العمل خارج البرنامج. افتحه مجدداً أو احفظ نسخة أخرى لتجنب الكتابة فوقه.');
+      }
+      const stream=await binding.handle.createWritable();
+      try {await stream.write(snapshot);await stream.close();}
+      catch(error){try{await stream.abort();}catch{}throw error;}
+      binding.stamp=fileStamp(await binding.handle.getFile());
+      if(working===binding){rememberWorking();updateWorkingUI('حُفظت نسخة العمل: '+binding.handle.name+(binding.autosave?' · تلقائياً':''));}
+      return true;
+    }catch(error) {
+      binding.autosave=false;
+      if(working===binding){rememberWorking();updateWorkingUI('تعذر الحفظ في نسخة العمل. '+(binding.blocked?error.message:'تحقق من إذن الكتابة؛ النسخة في المتصفح محفوظة.'));}
+      return false;
+    }
+  });
+  return binding.queue;
+}
+async function createWorking(autosave) {
+  const handle=await window.showSaveFilePicker({suggestedName:projectFilename(),types:jsonPickerTypes});
+  // The picker explicitly authorizes replacing the selected file.
+  const file=await handle.getFile();
+  const binding=bindWorking(handle,fileStamp(file),autosave);
+  return enqueueWorkingSave(binding);
+}
+async function withFilePicker(task) {
+  if(filePickerBusy) return;
+  filePickerBusy=true;updateWorkingUI('');
+  try {await task();}
+  catch(error){if(error.name!=='AbortError')status('تعذر الوصول إلى ملف العمل: '+error.message,true);}
+  finally {filePickerBusy=false;updateWorkingUI();}
+}
+async function restoreWorking() {
+  if(!fileAccess) {updateWorkingUI();return;}
+  try {
+    const saved=JSON.parse(localStorage.getItem(workingKey)||'null');
+    if(!saved||!localStorage.getItem(storageKey)) return;
+    const handle=await handleStore(saved.token);
+    if(!handle||working||JSON.parse(localStorage.getItem(workingKey)||'null')?.token!==saved.token) return;
+    const permission=await handle.queryPermission({mode:'readwrite'});
+    if(working||JSON.parse(localStorage.getItem(workingKey)||'null')?.token!==saved.token) return;
+    // An expired permission pauses file autosave; do not prompt on page load.
+    working={handle,token:saved.token,stamp:saved.stamp,autosave:saved.autosave&&permission==='granted',queue:Promise.resolve(),blocked:false};
+    if(permission==='granted'&&fileStamp(await handle.getFile())!==saved.stamp) {working.autosave=false;working.blocked=true;}
+    rememberWorking();updateWorkingUI(working.blocked?'تغير ملف العمل خارج البرنامج. افتحه مجدداً قبل الحفظ.':'');
+  }catch {updateWorkingUI('تعذر استعادة ارتباط ملف العمل. اربطه مجدداً عند الحفظ.');}
+}
+
 const canReplace = () => !(project.routes.length || $('source').value || $('chain').value || $('note').value || $('narrationType').value) ||
-  confirm('استبدال المشروع المفتوح؟ احفظ نسخة منه أولاً إذا أردت الرجوع إليه.');
-$('example').onclick = ()=>{if(canReplace()){setProject(example);persist('فُتح مثال حديث الجبن.');}};
-$('newProject').onclick = ()=>{if(canReplace()){setProject({version:1,title:'',routes:[]});persist('فُتح مشروع فارغ.');}};
-$('openProject').onclick = ()=>$('projectFile').click();
+  confirm(tr('استبدال المشروع المفتوح؟ احفظ نسخة منه أولاً إذا أردت الرجوع إليه.'));
+$('example').onclick = ()=>{if(canReplace()){detachWorking();setProject(example);persist('فُتح مثال حديث الجبن.');}};
+$('newProject').onclick = ()=>{if(canReplace()){detachWorking();setProject({version:1,title:'',routes:[]});persist('فُتح مشروع فارغ.');}};
+$('openProject').onclick = ()=>{
+  if(!fileAccess){$('projectFile').click();return;}
+  return withFilePicker(async()=>{
+    const [handle]=await window.showOpenFilePicker({types:jsonPickerTypes,multiple:false});
+    if(working) await working.queue;
+    const file=await handle.getFile();
+    if(file.size>20_000_000) throw new Error('ملف المشروع كبير جداً.');
+    const data=validate(JSON.parse(await file.text()));
+    if(!canReplace()) return;
+    detachWorking();setProject(data);persist('فُتح المشروع.');
+    bindWorking(handle,fileStamp(file),false);
+  });
+};
 $('projectFile').onchange = async event=>{
   const file = event.target.files[0];
   event.target.value = '';
@@ -1196,7 +1409,7 @@ $('projectFile').onchange = async event=>{
   try {
     if (file.size > 20_000_000) throw new Error('ملف المشروع كبير جداً.');
     const data = validate(JSON.parse(await file.text()));
-    if (canReplace()) {setProject(data);persist('فُتح المشروع.');}
+    if (canReplace()) {detachWorking();setProject(data);persist('فُتح المشروع.');}
   } catch (error) {
     status(error instanceof SyntaxError?'تعذّرت قراءة ملف JSON.':error.message,true);
   }
@@ -1212,7 +1425,29 @@ function download(blob,extension) {
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 const svgBlob = drawing => new Blob([drawing.svg(true)],{type:'image/svg+xml;charset=utf-8'});
-$('saveProject').onclick = ()=>download(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),'json');
+$('saveCopy').onclick=()=>download(new Blob([projectJSON()],{type:'application/json'}),'json');
+$('saveProject').onclick=()=>withFilePicker(async()=>{
+  if(!working||working.blocked){await createWorking(false);return;}
+  if(await ensureWritePermission(working.handle)) await enqueueWorkingSave(working);
+  else updateWorkingUI('لم يُمنح إذن الكتابة.');
+});
+$('autosaveToggle').onclick=()=>withFilePicker(async()=>{
+  if(working?.autosave){working.autosave=false;rememberWorking();updateWorkingUI('');return;}
+  if(!working||working.blocked){await createWorking(true);return;}
+  if(!await ensureWritePermission(working.handle)){updateWorkingUI('لم يُمنح إذن الكتابة.');return;}
+  working.autosave=true;rememberWorking();await enqueueWorkingSave(working);
+});
+$('languageToggle').onclick=()=>{
+  english=!english;
+  try{localStorage.setItem(storageKey+'-language',english?'en':'ar');}catch{}
+  applyLanguage();updateWorkingUI();render();
+  $('formTitle').textContent=tr(editing===null?'إضافة طريق':'تعديل الطريق '+(editing+1));
+  $('submitRoute').textContent=tr(editing===null?'أضف الطريق':'حفظ الطريق');
+  $('zoom').textContent=tr($('graph').classList.contains('fit')?'الحجم الفعلي':'ملاءمة العرض');
+};
+$('colorblindToggle').onclick=()=>{
+  setColorblind(!colorblind);try{localStorage.setItem(colorblindKey,String(colorblind));}catch{}render();
+};
 $('svgExport').onclick = ()=>{if(drawing) download(svgBlob(drawing),'svg');};
 $('pngExport').onclick = async ()=>{
   if (!drawing) return;
@@ -1235,11 +1470,16 @@ $('pngExport').onclick = async ()=>{
   finally { URL.revokeObjectURL(url); }
 };
 try {
+  english=localStorage.getItem(storageKey+'-language')==='en';applyLanguage();
+  setColorblind(localStorage.getItem(colorblindKey)==='true');
   const saved = localStorage.getItem(storageKey);
   setProject(saved ? JSON.parse(saved) : example);
 } catch {
   setProject(example);
   status('تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.',true);
+  try{localStorage.removeItem(workingKey);}catch{}
 }
+updateWorkingUI();
+restoreWorking();
 </script>
 </html>
