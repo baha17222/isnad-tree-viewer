@@ -134,7 +134,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
   <div class="actions">
     <button id="languageToggle" lang="en">English</button><button id="helpButton" aria-controls="helpPage">كيفية الاستخدام</button><button id="example">مثال حديث الجبن</button><button id="newProject">مشروع فارغ</button>
     <button id="saveProject">حفظ نسخة العمل</button><button id="autosaveToggle" aria-pressed="false">الحفظ التلقائي: متوقف</button>
-    <button id="saveCopy">تنزيل نسخة JSON</button><button id="openProject">فتح مشروع</button>
+    <button id="shareTree">مشاركة الشجرة</button><button id="saveCopy">تنزيل نسخة JSON</button><button id="openProject">فتح مشروع</button>
     <small id="workingStatus" role="status" class="working-status"></small>
     <input id="projectFile" type="file" accept=".json,application/json" hidden>
   </div>
@@ -164,6 +164,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
         <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
+      <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
       <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="terminal-highlight">آخر راوٍ في الطريق</span></div>
@@ -179,6 +180,15 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
     <div class="pad"><div class="bar"><h2>الطرق والمصادر</h2><small id="counts"></small></div><div id="routes"></div></div>
   </section>
 </main>
+<dialog id="shareDialog" aria-labelledby="shareHeading">
+  <h2 id="shareHeading">مشاركة الشجرة</h2>
+  <p class="muted">يحتوي الرابط على نسخة من المشروع كاملاً، بما في ذلك الملاحظات والطرق غير المعروضة. يمكن لأي شخص يملك الرابط قراءة هذه البيانات.</p>
+  <label for="shareURL">رابط الشجرة</label>
+  <textarea id="shareURL" rows="3" dir="ltr" readonly spellcheck="false"></textarea>
+  <p id="shareWarning" class="muted" hidden>الرابط طويل وقد لا تقبله بعض تطبيقات المراسلة. يمكنك إرسال ملف JSON بدلاً منه.</p>
+  <div class="actions"><button id="copyShareURL" type="button" class="primary">نسخ الرابط</button><button id="downloadSharedJSON" type="button">تنزيل نسخة JSON</button><button id="closeShare" type="button">إغلاق</button></div>
+  <p id="shareStatus" class="message" role="status"></p>
+</dialog>
 <dialog id="nodeDialog" aria-labelledby="nodeHeading">
   <form id="nodeForm">
     <h2 id="nodeHeading">تعديل الراوي</h2>
@@ -332,6 +342,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <p>اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.</p>
 <p>يتطلب الحفظ المباشر متصفحاً يدعم الوصول للملفات مثل Chrome أو Edge وإذن الكتابة. قد تحتاج إلى إعادة منح الإذن بعد إعادة التحميل. إذا تغيّر ملف العمل خارج البرنامج فأعد فتحه أو احفظ ملفاً آخر لتجنب فقدان التعديلات.</p>
 <p>اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن التصدير الطرق والمصادر والملاحظات الخاصة بالعرض الحالي.</p>
+<p>اضغط مشاركة الشجرة لإنشاء رابط يحتوي على نسخة من المشروع والطرق المحددة وإعدادات العرض. انسخ الرابط وأرسله؛ يفتح المستلم الشجرة مباشرة. لا تُرفع البيانات إلى خادم، لكن أي شخص لديه الرابط يمكنه قراءة المشروع كاملاً. لا تغيّر الشجرة المشتركة مشروع المستلم المحلي، ويمكنه تنزيل نسخة JSON لحفظ تعديلاته. قد تكون الروابط الطويلة غير مناسبة لبعض تطبيقات المراسلة.</p>
 </section>
 <section class="help-section" id="help-troubleshooting"><h3 tabindex="-1">حل المشكلات والحدود</h3>
 <p>إذا ظهر راوٍ مرتين بسبب اختلاف الاسم أو الكنية فراجع هويته وادمج الاسمين عند التأكد. إذا ظهر خطأ حلقة في الإسناد فراجع ترتيب الرواة أو ميّز أسماء الأشخاص المختلفين.</p>
@@ -344,6 +355,19 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
+["مشاركة الشجرة", "Share Tree"],
+["نسخ الرابط", "Copy link"],
+["رابط الشجرة", "Tree link"],
+["يحتوي الرابط على نسخة من المشروع كاملاً، بما في ذلك الملاحظات والطرق غير المعروضة. يمكن لأي شخص يملك الرابط قراءة هذه البيانات.", "The link contains a snapshot of the entire project, including notes and hidden paths. Anyone with the link can read this data."],
+["الرابط طويل وقد لا تقبله بعض تطبيقات المراسلة. يمكنك إرسال ملف JSON بدلاً منه.", "This link is long and some messaging apps may not accept it. You can send the JSON file instead."],
+["نُسخ الرابط.", "Link copied."],
+["حدد الرابط وانسخه يدوياً.", "Select and copy the link manually."],
+["تعذّر إنشاء رابط المشاركة أو أن المشروع كبير جداً. نزّل نسخة JSON وأرسلها بدلاً منه.", "Could not create a share link, or the project is too large. Download and send a JSON copy instead."],
+["تعذّر فتح رابط المشاركة. قد يكون غير مكتمل أو غير مدعوم في هذا المتصفح.", "Could not open the shared link. It may be incomplete or unsupported in this browser."],
+["شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.", "Shared tree: you can edit it without changing your local project. Download a JSON copy to keep your edits."],
+["العودة إلى مشروعي", "Return to my project"],
+["تعديلات هذه الشجرة المشتركة لن تُحفظ في مشروعك المحلي. هل تريد العودة؟", "Changes to this shared tree will not be saved in your local project. Return anyway?"],
+["اضغط مشاركة الشجرة لإنشاء رابط يحتوي على نسخة من المشروع والطرق المحددة وإعدادات العرض. انسخ الرابط وأرسله؛ يفتح المستلم الشجرة مباشرة. لا تُرفع البيانات إلى خادم، لكن أي شخص لديه الرابط يمكنه قراءة المشروع كاملاً. لا تغيّر الشجرة المشتركة مشروع المستلم المحلي، ويمكنه تنزيل نسخة JSON لحفظ تعديلاته. قد تكون الروابط الطويلة غير مناسبة لبعض تطبيقات المراسلة.", "Click Share Tree to create a link containing a snapshot of the project, selected paths and display settings. Copy and send it; the recipient opens the tree directly. No data is uploaded to a server, but anyone with the link can read the entire project. A shared tree does not replace the recipient’s local project; they can download a JSON copy to keep edits. Long links may not work in some messaging apps."],
 ["إن وجدتم هذا العمل نافعًا، فادعوا لي وللأمة. 🤲🕋", "If you found this beneficial, please make dua for me and the ummah. 🤲🕋"],
 ["كيفية الاستخدام", "How to use"],
 ["إغلاق", "Close"],
@@ -685,6 +709,7 @@ let project = structuredClone(example), editing = null, selectedName = '';
 // null means all routes; a Set contains the explicitly selected route indices.
 let selectedRoutes = null;
 let drawing = null, timelineEnabled = true, madarEnabled = false;
+let sharedSession=false, sharedDirty=false;
 const datesOf=(name,dates=project.narratorDates)=>Object.hasOwn(dates??{},name)?dates[name]:null;
 const dateYear=d=>d ? (d.birth!==null && d.death!==null ? (d.birth+d.death)/2 : d.birth??d.death) : null;
 const yearLabel=y=>y<0 ? Math.abs(y)+(english?' BH':' ق.هـ') : y===0 ? (english?'Hijrah':'الهجرة') : y+(english?' AH':' هـ');
@@ -787,6 +812,11 @@ function status(message='', error=false) {
   $('status').classList.toggle('error',error);
 }
 function persist(message='') {
+  if(sharedSession) {
+    sharedDirty=true;status(message);
+    if(working?.autosave) enqueueWorkingSave(working);
+    return;
+  }
   try { localStorage.setItem(storageKey,JSON.stringify(project)); status(message); }
   catch { try{localStorage.removeItem(workingKey);}catch{} status([message,'تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.'].filter(Boolean).join(' '),true); }
   if(working?.autosave) enqueueWorkingSave(working);
@@ -1698,6 +1728,7 @@ async function handleStore(key,handle) {
   } finally {db.close();}
 }
 function rememberWorking() {
+  if(sharedSession) return;
   try {
     if(working) localStorage.setItem(workingKey,JSON.stringify({token:working.token,autosave:working.autosave,stamp:working.stamp}));
     else localStorage.removeItem(workingKey);
@@ -1715,6 +1746,7 @@ function updateWorkingUI(message) {
   $('newProject').disabled=$('example').disabled=filePickerBusy;
   $('saveProject').title=tr(fileAccess?'حفظ التعديلات في نفس ملف JSON':'استخدم حفظ نسخة JSON؛ متصفحك لا يدعم الكتابة إلى ملف العمل.');
   if(!fileAccess) $('workingStatus').textContent=tr('الحفظ في المتصفح متاح؛ الربط بملف JSON يتطلب متصفح Chrome أو Edge يدعم الوصول للملفات.');
+  if(sharedSession&&!working) $('workingStatus').textContent=tr('شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.');
 }
 function detachWorking() {
   const old=working;
@@ -1727,7 +1759,7 @@ function bindWorking(handle,stamp,autosave=false) {
   detachWorking();
   const token=typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
   working={handle,stamp,autosave,token,queue:Promise.resolve(),blocked:false};
-  try{localStorage.setItem(storageKey,JSON.stringify(project));}catch{}
+  if(!sharedSession) try{localStorage.setItem(storageKey,JSON.stringify(project));}catch{}
   rememberWorking();
   const binding=working;
   handleStore(token,handle).catch(()=>{if(working===binding) updateWorkingUI('نسخة العمل مرتبطة لهذه الجلسة؛ قد يلزم إعادة ربطها بعد إعادة التحميل.');});
@@ -1779,6 +1811,7 @@ async function withFilePicker(task) {
   finally {filePickerBusy=false;updateWorkingUI();}
 }
 async function restoreWorking() {
+  if(sharedSession) {updateWorkingUI();return;}
   if(!fileAccess) {updateWorkingUI();return;}
   try {
     const saved=JSON.parse(localStorage.getItem(workingKey)||'null');
@@ -1846,9 +1879,95 @@ $('autosaveToggle').onclick=()=>withFilePicker(async()=>{
   if(!await ensureWritePermission(working.handle)){updateWorkingUI('لم يُمنح إذن الكتابة.');return;}
   working.autosave=true;rememberWorking();await enqueueWorkingSave(working);
 });
+// Versioned, self-contained fragment. No project data is sent to the host.
+const SHARE_BASE='https://baha17222.github.io/isnad-tree-viewer/';
+const SHARE_MAX=60000, SHARE_RAW_MAX=6000000;
+function shareToken(hash=window.location.hash) {
+  return /^#share=([^&]+)(?:&help=1)?$/.exec(hash)?.[1]??null;
+}
+const initialShareToken=shareToken();
+function toBase64Url(bytes) {
+  let binary='';
+  for(let i=0;i<bytes.length;i+=8192) binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function fromBase64Url(encoded) {
+  if(!/^[A-Za-z0-9_-]+$/.test(encoded)) throw new Error('Invalid encoding');
+  return Uint8Array.from(atob(encoded.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+}
+async function collectShareBytes(stream,limit) {
+  const reader=stream.getReader(),parts=[];
+  let length=0;
+  try {
+    for(;;) {
+      const {value,done}=await reader.read();
+      if(done) break;
+      length+=value.byteLength;
+      if(length>limit) {await reader.cancel();throw new Error('Share exceeds size limit');}
+      parts.push(value);
+    }
+  } finally {reader.releaseLock();}
+  const result=new Uint8Array(length);let offset=0;
+  for(const part of parts){result.set(part,offset);offset+=part.byteLength;}
+  return result;
+}
+async function encodeShare(snapshot) {
+  let bytes=new TextEncoder().encode(JSON.stringify(snapshot)),type='j1';
+  if(bytes.length>SHARE_RAW_MAX) throw new Error('Project too large');
+  if(typeof CompressionStream==='function') {
+    bytes=await collectShareBytes(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip')),SHARE_MAX);
+    type='g1';
+  }
+  const token=type+'.'+toBase64Url(bytes);
+  if(SHARE_BASE.length+7+token.length>SHARE_MAX) throw new Error('Link too long');
+  return token;
+}
+async function decodeShare(token) {
+  if(!token||token.length>SHARE_MAX) throw new Error('Link too long');
+  const match=/^(g1|j1)\.([A-Za-z0-9_-]+)$/.exec(token);
+  if(!match) throw new Error('Invalid share version');
+  let bytes=fromBase64Url(match[2]);
+  if(match[1]==='g1') bytes=await collectShareBytes(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),SHARE_RAW_MAX);
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  if(data?.version!==1) throw new Error('Invalid snapshot');
+  const result=validate(data.project),view=data.view??{};
+  const selection=view.selected;
+  if(selection!==null&&(!Array.isArray(selection)||selection.length>result.routes.length||
+     selection.some(i=>!Number.isInteger(i)||i<0||i>=result.routes.length))) throw new Error('Invalid selection');
+  return {project:result,view:{selected:selection,timeline:view.timeline!==false,madar:view.madar===true,fit:view.fit!==false,colorblind:view.colorblind===true}};
+}
+function shareSnapshot() {
+  return {version:1,project,view:{selected:selectedRoutes===null?null:[...selectedRoutes],
+    timeline:timelineEnabled,madar:madarEnabled,fit:$('graph').classList.contains('fit'),colorblind}};
+}
+$('shareTree').onclick=async()=>{
+  const button=$('shareTree');button.disabled=true;
+  try {
+    const token=await encodeShare(shareSnapshot());
+    const url=SHARE_BASE+'#share='+token;
+    $('shareURL').value=url;
+    $('shareWarning').hidden=url.length<=8000;
+    $('shareStatus').textContent='';
+    $('shareDialog').showModal();
+    $('shareURL').focus();$('shareURL').select();
+  } catch {status('تعذّر إنشاء رابط المشاركة أو أن المشروع كبير جداً. نزّل نسخة JSON وأرسلها بدلاً منه.',true);}
+  finally {button.disabled=false;}
+};
+$('copyShareURL').onclick=async()=>{
+  const field=$('shareURL');
+  try {await navigator.clipboard.writeText(field.value);$('shareStatus').textContent=tr('نُسخ الرابط.');}
+  catch {field.focus();field.select();$('shareStatus').textContent=tr('حدد الرابط وانسخه يدوياً.');}
+};
+$('downloadSharedJSON').onclick=()=>download(new Blob([projectJSON()],{type:'application/json'}),'json');
+$('closeShare').onclick=()=>$('shareDialog').close();
+$('returnPersonal').onclick=()=>{
+  if(sharedDirty&&!confirm(tr('تعديلات هذه الشجرة المشتركة لن تُحفظ في مشروعك المحلي. هل تريد العودة؟'))) return;
+  window.history.replaceState(null,'',window.location.pathname+window.location.search);
+  window.location.reload();
+};
 let helpVisible=false,studioScroll=0;
 function syncHelpPage(focus=true) {
-  const show=window.location.hash==='#help';
+  const show=window.location.hash==='#help'||(!!shareToken()&&window.location.hash.endsWith('&help=1'));
   if(show===helpVisible) return;
   if(show) studioScroll=window.scrollY;
   helpVisible=show;
@@ -1860,19 +1979,23 @@ function syncHelpPage(focus=true) {
   else {window.scrollTo(0,studioScroll);if(focus)$('helpButton').focus({preventScroll:true});}
 }
 $('helpButton').onclick=()=>{
-  if(!helpVisible){window.history.pushState({isnadHelp:true},'','#help');syncHelpPage();}
+  if(!helpVisible){window.history.pushState({isnadHelp:true},'',initialShareToken?'#share='+initialShareToken+'&help=1':'#help');syncHelpPage();}
 };
 function backToProject(){
   if(window.history.state?.isnadHelp) window.history.back();
-  else {window.history.replaceState(null,'',window.location.pathname+window.location.search);syncHelpPage();}
+  else {window.history.replaceState(null,'',window.location.pathname+window.location.search+(initialShareToken?'#share='+initialShareToken:''));syncHelpPage();}
 }
 $('backToProject').onclick=$('backToProjectBottom').onclick=backToProject;
 for(const button of document.querySelectorAll('[data-help-target]')) button.onclick=()=>{
   const section=$(button.dataset.helpTarget);section.scrollIntoView({block:'start'});
   section.querySelector('h3').focus({preventScroll:true});
 };
-window.addEventListener('popstate',()=>syncHelpPage());
-window.addEventListener('hashchange',()=>syncHelpPage());
+function syncShareNavigation(){
+  if(shareToken()!==initialShareToken){window.location.reload();return;}
+  syncHelpPage();
+}
+window.addEventListener('popstate',syncShareNavigation);
+window.addEventListener('hashchange',syncShareNavigation);
 $('languageToggle').onclick=()=>{
   english=!english;
   try{localStorage.setItem(storageKey+'-language',english?'en':'ar');}catch{}
@@ -1905,19 +2028,48 @@ $('pngExport').onclick = async ()=>{
   } catch { status('تعذّر تصدير PNG. جرّب تصدير SVG أو عرض طريق واحد.',true); }
   finally { URL.revokeObjectURL(url); }
 };
-try {
-  english=localStorage.getItem(storageKey+'-language')==='en';applyLanguage();
-  setColorblind(localStorage.getItem(colorblindKey)==='true');
-  const saved = localStorage.getItem(storageKey);
-  setProject(saved ? JSON.parse(saved) : example);
-} catch {
-  setProject(example);
-  status('تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.',true);
-  try{localStorage.removeItem(workingKey);}catch{}
+async function initializeStudio(){
+  try {
+    english=localStorage.getItem(storageKey+'-language')==='en';applyLanguage();
+    setColorblind(localStorage.getItem(colorblindKey)==='true');
+  }catch{}
+  let shareFailed=false;
+  if(initialShareToken||window.location.hash.startsWith('#share=')){
+    const header=document.querySelector('header');
+    header.inert=$('studioView').inert=true;
+    try{
+      const snapshot=await decodeShare(initialShareToken);
+      sharedSession=true;
+      timelineEnabled=snapshot.view.timeline;madarEnabled=snapshot.view.madar;
+      setColorblind(snapshot.view.colorblind);
+      $('graph').classList.toggle('fit',snapshot.view.fit);
+      $('zoom').textContent=tr(snapshot.view.fit?'الحجم الفعلي':'ملاءمة العرض');
+      setProject(snapshot.project);
+      selectedRoutes=snapshot.view.selected===null?null:new Set(snapshot.view.selected);
+      normalizeSelection();render();
+      $('sharedNotice').hidden=false;
+    }catch{
+      sharedSession=false;
+      shareFailed=true;
+      // Invalid links must never replace any stored project.
+    }finally{header.inert=$('studioView').inert=false;}
+  }
+  if(!sharedSession){
+    try{
+      const saved=localStorage.getItem(storageKey);
+      setProject(saved?JSON.parse(saved):example);
+    }catch{
+      setProject(example);
+      status('تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.',true);
+      try{localStorage.removeItem(workingKey);}catch{}
+    }
+  }
+  if(shareFailed) status('تعذّر فتح رابط المشاركة. قد يكون غير مكتمل أو غير مدعوم في هذا المتصفح.',true);
+  updateWorkingUI();
+  if(!sharedSession) restoreWorking();
+  syncHelpPage(false);
 }
-updateWorkingUI();
-restoreWorking();
-syncHelpPage(false);
+initializeStudio();
 </script>
 </body>
 </html>
