@@ -2,7 +2,38 @@
 <html lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شجرة الإسناد · Isnad Studio</title>
+<title>Isnad Studio | Hadith Isnad Tree Viewer · شجرة الإسناد</title>
+<meta name="description" content="Isnad Studio is a free Arabic and English browser tool for building hadith isnad trees, comparing transmission chains, identifying madar narrators and visualizing narrator timelines. برنامج مجاني لرسم شجرة الإسناد ودراسة طرق الحديث والرواة والمدار.">
+<meta name="keywords" content="Isnad Studio, isnad tree viewer, hadith chain visualization, hadith isnad, sanad, isnad analysis, hadith research, narrator timeline, hadith transmission, madar, jarh wa tadil, شجرة الإسناد, رسم الأسانيد, تخريج الحديث, دراسة الأسانيد, طرق الحديث, علم الرجال, الجرح والتعديل, مدار الحديث">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://baha17222.github.io/isnad-tree-viewer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Isnad Studio">
+<meta property="og:title" content="Isnad Studio | Hadith Isnad Tree Viewer · شجرة الإسناد">
+<meta property="og:description" content="Build and compare hadith transmission trees, study narrator timelines and identify madar narrators in a free Arabic and English web app.">
+<meta property="og:url" content="https://baha17222.github.io/isnad-tree-viewer/">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Isnad Studio | Hadith Isnad Tree Viewer">
+<meta name="twitter:description" content="Free Arabic and English tool for visualizing hadith chains, narrator timelines and madar narrators.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Isnad Studio",
+  "alternateName": ["Isnad Tree Viewer", "شجرة الإسناد"],
+  "url": "https://baha17222.github.io/isnad-tree-viewer/",
+  "description": "Free bilingual web application for visualizing hadith transmission chains, comparing routes, recording narrator assessments and dates, and measuring narrator branching and coverage.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires a modern web browser with JavaScript enabled",
+  "inLanguage": ["ar", "en"],
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": ["Hadith isnad trees", "Transmission path comparison", "Narrator timelines", "Madar index", "Narrator assessments", "JSON import and export", "Colorblind mode", "Arabic and English interface"]
+}
+</script>
 <style>
 :root{color-scheme:light;--ink:#18362e;--muted:#52665b;--line:#d5dfd5;--paper:#f7f7ee;--green:#216755;--gold:#985315;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0} button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button,input,textarea,select{border:1px solid var(--line);border-radius:8px;background:white;padding:.58rem .75rem}button:hover{background:#edf4ed}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:#fff;border-color:var(--green)}button.primary:hover{background:#194f41}button.danger{color:#94392a}
@@ -526,7 +557,7 @@ function applyLanguage() {
  for(const option of $('assessmentChoice').options){
   if(option.value&&option.value!=='custom')option.textContent=tr(option.value);
  }
- document.title=tr('شجرة الإسناد · Isnad Studio');
+ document.title=english?'Isnad Studio — Hadith Isnad Tree Viewer':'Isnad Studio | Hadith Isnad Tree Viewer · شجرة الإسناد';
 }
 captureInterface();
 
