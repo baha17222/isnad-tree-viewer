@@ -187,6 +187,13 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
   <textarea id="shareURL" rows="3" dir="ltr" readonly spellcheck="false"></textarea>
   <p id="shareWarning" class="muted" hidden>الرابط طويل وقد لا تقبله بعض تطبيقات المراسلة. يمكنك إرسال ملف JSON بدلاً منه.</p>
   <div class="actions"><button id="copyShareURL" type="button" class="primary">نسخ الرابط</button><button id="downloadSharedJSON" type="button">تنزيل نسخة JSON</button><button id="closeShare" type="button">إغلاق</button></div>
+  <p class="muted">يُرسل الرابط الكامل إلى خدمة is.gd عند الضغط على إنشاء رابط قصير. يمكن للخدمة قراءة بيانات المشروع؛ استخدم الرابط الكامل إذا أردت عدم مشاركتها مع خدمة خارجية.</p>
+  <button id="makeShortLink" type="button">إنشاء رابط قصير</button>
+  <div id="shortLinkResult" hidden>
+    <label for="shortShareURL">الرابط القصير</label>
+    <input id="shortShareURL" dir="ltr" type="text" readonly spellcheck="false">
+    <button id="copyShortLink" type="button" class="primary">نسخ الرابط القصير</button>
+  </div>
   <p id="shareStatus" class="message" role="status"></p>
 </dialog>
 <dialog id="nodeDialog" aria-labelledby="nodeHeading">
@@ -343,6 +350,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <p>يتطلب الحفظ المباشر متصفحاً يدعم الوصول للملفات مثل Chrome أو Edge وإذن الكتابة. قد تحتاج إلى إعادة منح الإذن بعد إعادة التحميل. إذا تغيّر ملف العمل خارج البرنامج فأعد فتحه أو احفظ ملفاً آخر لتجنب فقدان التعديلات.</p>
 <p>اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن التصدير الطرق والمصادر والملاحظات الخاصة بالعرض الحالي.</p>
 <p>اضغط مشاركة الشجرة لإنشاء رابط يحتوي على نسخة من المشروع والطرق المحددة وإعدادات العرض. انسخ الرابط وأرسله؛ يفتح المستلم الشجرة مباشرة. لا تُرفع البيانات إلى خادم، لكن أي شخص لديه الرابط يمكنه قراءة المشروع كاملاً. لا تغيّر الشجرة المشتركة مشروع المستلم المحلي، ويمكنه تنزيل نسخة JSON لحفظ تعديلاته. قد تكون الروابط الطويلة غير مناسبة لبعض تطبيقات المراسلة.</p>
+<p>لإنشاء رابط أقصر، اضغط إنشاء رابط قصير. يستخدم هذا الخيار خدمة is.gd الخارجية ويرسل إليها الرابط الكامل بما فيه بيانات المشروع. يمكنك دائماً استخدام الرابط الكامل دون هذه الخدمة.</p>
 </section>
 <section class="help-section" id="help-troubleshooting"><h3 tabindex="-1">حل المشكلات والحدود</h3>
 <p>إذا ظهر راوٍ مرتين بسبب اختلاف الاسم أو الكنية فراجع هويته وادمج الاسمين عند التأكد. إذا ظهر خطأ حلقة في الإسناد فراجع ترتيب الرواة أو ميّز أسماء الأشخاص المختلفين.</p>
@@ -355,6 +363,15 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
+["إنشاء رابط قصير", "Create short link"],
+["الرابط القصير", "Short link"],
+["نسخ الرابط القصير", "Copy short link"],
+["يُرسل الرابط الكامل إلى خدمة is.gd عند الضغط على إنشاء رابط قصير. يمكن للخدمة قراءة بيانات المشروع؛ استخدم الرابط الكامل إذا أردت عدم مشاركتها مع خدمة خارجية.", "Creating a short link sends the full URL to is.gd. The service can read the project data; use the full link if you do not want to share it with a third party."],
+["جارٍ إنشاء الرابط القصير…", "Creating short link…"],
+["تم إنشاء الرابط القصير.", "Short link created."],
+["تعذّر إنشاء الرابط القصير. استخدم الرابط الكامل أو حاول مجدداً لاحقاً.", "Could not create a short link. Use the full link or try again later."],
+["بلغت الخدمة حد الطلبات. انتظر دقيقة ثم حاول مجدداً.", "The service rate limit was reached. Wait a minute before retrying."],
+["لإنشاء رابط أقصر، اضغط إنشاء رابط قصير. يستخدم هذا الخيار خدمة is.gd الخارجية ويرسل إليها الرابط الكامل بما فيه بيانات المشروع. يمكنك دائماً استخدام الرابط الكامل دون هذه الخدمة.", "To make the link shorter, click Create short link. This option sends the full URL, including project data, to the external service is.gd. You can always use the full link without this service."],
 ["مشاركة الشجرة", "Share Tree"],
 ["نسخ الرابط", "Copy link"],
 ["رابط الشجرة", "Tree link"],
@@ -1940,11 +1957,64 @@ function shareSnapshot() {
   return {version:1,project,view:{selected:selectedRoutes===null?null:[...selectedRoutes],
     timeline:timelineEnabled,madar:madarEnabled,fit:$('graph').classList.contains('fit'),colorblind}};
 }
+// Shortening is explicitly opt-in. Do not send project data when the dialog opens.
+const shortLinkCache=new Map();
+let shortLinkRetryAt=0, shortLinkRequest=null;
+async function shortenShareURL(fullURL,signal) {
+  if(shortLinkCache.has(fullURL)) return shortLinkCache.get(fullURL);
+  if(Date.now()<shortLinkRetryAt) throw new Error('rate-limit');
+  const parsed=new URL(fullURL);
+  if(!fullURL.startsWith(SHARE_BASE+'#share=')||!shareToken(parsed.hash)) throw new Error('Invalid share URL');
+  const response=await fetch('https://is.gd/create.php',{
+    method:'POST',body:new URLSearchParams({format:'json',url:fullURL}),
+    credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal
+  });
+  const data=await response.json().catch(()=>null);
+  if(response.status===429||response.status===502||data?.errorcode===3){
+    shortLinkRetryAt=Date.now()+60000;throw new Error('rate-limit');
+  }
+  if(!response.ok||typeof data?.shorturl!=='string'||!/^https:\/\/is\.gd\/[A-Za-z0-9_]{4,30}$/.test(data.shorturl)) throw new Error('Shortening failed');
+  if(shortLinkCache.size>=20) shortLinkCache.delete(shortLinkCache.keys().next().value);
+  shortLinkCache.set(fullURL,data.shorturl);
+  return data.shorturl;
+}
+function resetShortLink() {
+  if(shortLinkRequest) shortLinkRequest.abort();
+  shortLinkRequest=null;
+  $('shortLinkResult').hidden=true;$('shortShareURL').value='';
+  $('makeShortLink').disabled=false;
+}
+function showShortLink(url) {
+  $('shortShareURL').value=url;
+  $('shortLinkResult').hidden=false;
+  $('shareStatus').textContent=tr('تم إنشاء الرابط القصير.');
+}
+$('makeShortLink').onclick=async()=>{
+  if(shortLinkRequest) return;
+  const fullURL=$('shareURL').value;
+  const controller=new AbortController();shortLinkRequest=controller;
+  const button=$('makeShortLink');button.disabled=true;
+  $('shareStatus').textContent=tr('جارٍ إنشاء الرابط القصير…');
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try {
+    const shortURL=await shortenShareURL(fullURL,controller.signal);
+    if(shortLinkRequest!==controller||!$('shareDialog').open) return;
+    showShortLink(shortURL);
+    $('shortShareURL').focus();$('shortShareURL').select();
+  } catch(error) {
+    if(shortLinkRequest===controller&&$('shareDialog').open) $('shareStatus').textContent=tr(error.message==='rate-limit'?'بلغت الخدمة حد الطلبات. انتظر دقيقة ثم حاول مجدداً.':'تعذّر إنشاء الرابط القصير. استخدم الرابط الكامل أو حاول مجدداً لاحقاً.');
+  } finally {
+    clearTimeout(timeout);
+    if(shortLinkRequest===controller){shortLinkRequest=null;button.disabled=false;}
+  }
+};
+$('shareDialog').addEventListener('close',resetShortLink);
 $('shareTree').onclick=async()=>{
   const button=$('shareTree');button.disabled=true;
   try {
     const token=await encodeShare(shareSnapshot());
     const url=SHARE_BASE+'#share='+token;
+    resetShortLink();
     $('shareURL').value=url;
     $('shareWarning').hidden=url.length<=8000;
     $('shareStatus').textContent='';
@@ -1953,11 +2023,12 @@ $('shareTree').onclick=async()=>{
   } catch {status('تعذّر إنشاء رابط المشاركة أو أن المشروع كبير جداً. نزّل نسخة JSON وأرسلها بدلاً منه.',true);}
   finally {button.disabled=false;}
 };
-$('copyShareURL').onclick=async()=>{
-  const field=$('shareURL');
+async function copyShareField(field){
   try {await navigator.clipboard.writeText(field.value);$('shareStatus').textContent=tr('نُسخ الرابط.');}
   catch {field.focus();field.select();$('shareStatus').textContent=tr('حدد الرابط وانسخه يدوياً.');}
-};
+}
+$('copyShareURL').onclick=()=>copyShareField($('shareURL'));
+$('copyShortLink').onclick=()=>copyShareField($('shortShareURL'));
 $('downloadSharedJSON').onclick=()=>download(new Blob([projectJSON()],{type:'application/json'}),'json');
 $('closeShare').onclick=()=>$('shareDialog').close();
 $('returnPersonal').onclick=()=>{
