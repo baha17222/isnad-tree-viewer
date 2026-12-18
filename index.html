@@ -26,6 +26,13 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-line{display:inline-block;width:25px;vertical-align:middle;border-top:3px solid #216755;margin-inline-end:.35rem}
 .help-line.mawquf{border-color:#315c9b}.help-line.mursal{border-top:3px dashed #985315}.help-line.unknown{border-top:3px dotted #65736d}
 .help-swatch{display:inline-block;width:18px;height:14px;vertical-align:middle;border:1px solid #acbdb0;border-radius:3px;margin-inline-end:.4rem;background:white}
+.help-line.cb.connected{border-color:#005a9c}
+.help-line.cb.mawquf{height:3px;border:0;background:repeating-linear-gradient(to right,#9c5700 0 10px,transparent 10px 13px,#9c5700 13px 15px,transparent 15px 18px)}
+.help-line.cb.mursal{border-color:#5c357c}.help-line.cb.unknown{border-color:#343434}
+.help-swatch.cb.terminal{border:1px dashed #32678b}.help-swatch.cb.both{border:2px dashed #9a7448}
+.help-cb-strength{display:flex;align-items:center;gap:.7rem;max-width:430px;direction:ltr;font-size:.85rem;color:var(--muted)}
+.help-cb-bar{height:10px;border-radius:8px;background:linear-gradient(to right,#a04c00,#797979,#005a9c);flex:1;min-width:70px}
+.help-section h4{font-size:1rem;margin:1.15rem 0 .45rem;color:var(--ink)}
 .help-swatch.madar{background:#e5d2b5;border-color:#9a7448}.help-swatch.terminal{background:#dcefff;border-color:#699bc0}.help-swatch.both{background:#dcefff;border:2px solid #9a7448}
 .help-page-footer{display:flex;justify-content:flex-end;padding-top:1rem}
 @media(max-width:810px){#helpPage{grid-template-columns:1fr}.help-nav{position:static}.help-nav button{display:inline-block;width:auto}.help-article{padding:1rem}}
@@ -175,6 +182,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <button type="button" data-help-target="help-timeline">الخط الزمني وترتيب الروابط</button>
 <button type="button" data-help-target="help-madar">مؤشر المدار وتفسير الألوان</button>
 <button type="button" data-help-target="help-display">اللغة وإمكانية القراءة</button>
+<button type="button" data-help-target="help-colorblind">وضع عمى الألوان</button>
 <button type="button" data-help-target="help-saving">الحفظ ونسخة العمل والتصدير</button>
 <button type="button" data-help-target="help-troubleshooting">حل المشكلات والحدود</button>
 </nav>
@@ -232,6 +240,26 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
 <p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بالأزرق الفاتح مع إطار متقطع.</p>
 </section>
+<section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
+<p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
+<h4>أنماط روابط الروايات</h4><p>في هذا الوضع يحمل كل نوع من الروايات نمط خط مميزاً، بحيث يمكن التمييز بين الأنواع دون الاعتماد على اللون وحده.</p>
+<div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط في وضع عمى الألوان</th></tr></thead><tbody>
+<tr><td>موصول</td><td><span class="help-line cb connected" aria-hidden="true"></span> أزرق متصل</td></tr>
+<tr><td>موقوف</td><td><span class="help-line cb mawquf" aria-hidden="true"></span> بني ذهبي بشرطة ونقطة متناوبتين</td></tr>
+<tr><td>مرسل</td><td><span class="help-line cb mursal" aria-hidden="true"></span> بنفسجي متقطع</td></tr>
+<tr><td>غير محدد</td><td><span class="help-line cb unknown" aria-hidden="true"></span> رمادي داكن منقّط</td></tr>
+</tbody></table></div>
+<h4>ألوان بطاقات الرواة</h4>
+<div class="help-table-wrap"><table class="help-table"><thead><tr><th>لون البطاقة</th><th>المعنى</th></tr></thead><tbody>
+<tr><td><span class="help-swatch madar" aria-hidden="true"></span> برونزي</td><td>أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.</td></tr>
+<tr><td><span class="help-swatch terminal cb" aria-hidden="true"></span> أزرق فاتح بإطار متقطع</td><td>آخر راوٍ في أي طريق معروض. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.</td></tr>
+<tr><td><span class="help-swatch both cb" aria-hidden="true"></span> أزرق فاتح بإطار برونزي متقطع</td><td>راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.</td></tr>
+<tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td>سائر الرواة.</td></tr>
+</tbody></table></div>
+<h4>تدرّج تقدير الرواة</h4>
+<div class="help-cb-strength"><span>أضعف</span><span class="help-cb-bar" aria-hidden="true"></span><span>أقوى</span></div>
+<p>يتدرّج لون تقييم الراوي من البني البرتقالي عند الضعيف إلى الرمادي في الوسط ثم الأزرق عند الأقوى، بدلاً من تدرّج الأحمر والأخضر. تبقى عبارة التقييم المكتوبة ظاهرة، وهي المرجع الأساسي لفهم التقييم. لا يتغير تقدير الراوي عند تبديل الوضع.</p>
+<p>عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالأزرق الفاتح منفصلاً عن ألوان التقييم.</p></section>
 <section class="help-section" id="help-saving"><h3 tabindex="-1">الحفظ ونسخة العمل والتصدير</h3>
 <p>يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.</p>
 <p>اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.</p>
@@ -337,7 +365,37 @@ const en=new Map([
 ["إذا ظهر راوٍ مرتين بسبب اختلاف الاسم أو الكنية فراجع هويته وادمج الاسمين عند التأكد. إذا ظهر خطأ حلقة في الإسناد فراجع ترتيب الرواة أو ميّز أسماء الأشخاص المختلفين.", "If a narrator appears twice because of spelling or kunya variants, verify their identity before merging. If a chain-cycle error appears, check chain direction or distinguish namesakes."],
 ["يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في الطريق الواحد. للحفاظ على سهولة القراءة، اعرض مجموعة طرق أصغر عند ازدحام الشجرة.", "A project supports up to 200 paths, with 2–60 names per path. For readability in a crowded tree, show a smaller subset of paths."],
 ["البرنامج أداة لتنظيم الأسانيد وتحليلها بصرياً. تبقى مراجعة النصوص وتوثيق الرواة ودراسة العلل والحكم على الروايات من مسؤولية الباحث.", "The app organizes and visualizes isnads. Checking texts, identifying narrators, studying defects, and grading reports remain the researcher’s responsibility."],
-["العودة إلى المشروع", "Back to project"]
+["العودة إلى المشروع", "Back to project"],
+["وضع عمى الألوان", "Colorblind mode"],
+["لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.", "Enable Colorblind mode above the graph; click again to restore the normal palette. Only the presentation changes: report types, narrator assessments and Madar scores are unchanged. The alternative colors also appear in exported images."],
+["أنماط روابط الروايات", "Report link patterns"],
+["في هذا الوضع يحمل كل نوع من الروايات نمط خط مميزاً، بحيث يمكن التمييز بين الأنواع دون الاعتماد على اللون وحده.", "Each report type has a distinctive line pattern in this mode, so you can distinguish types without relying on color alone."],
+["نوع الرواية", "Report type"],
+["مظهر الرابط في وضع عمى الألوان", "Colorblind link appearance"],
+["موصول", "Mawsul (connected)"],
+["أزرق متصل", "Solid blue"],
+["موقوف", "Mawquf"],
+["بني ذهبي بشرطة ونقطة متناوبتين", "Golden brown dash-dot"],
+["مرسل", "Mursal"],
+["بنفسجي متقطع", "Dashed purple"],
+["غير محدد", "Unknown"],
+["رمادي داكن منقّط", "Dotted dark gray"],
+["ألوان بطاقات الرواة", "Narrator card colors"],
+["لون البطاقة", "Card color"],
+["المعنى", "Meaning"],
+["برونزي", "Bronze"],
+["أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.", "Top quarter of positive Madar scores; darker bronze means a higher score."],
+["أزرق فاتح بإطار متقطع", "Light blue with dashed outline"],
+["آخر راوٍ في أي طريق معروض. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.", "Final narrator of any displayed path. The dashed card outline marks an endpoint, not a weak or disconnected report."],
+["أزرق فاتح بإطار برونزي متقطع", "Light blue with dashed bronze outline"],
+["راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.", "Narrator is both an endpoint and a high-scoring Madar."],
+["أبيض", "White"],
+["سائر الرواة.", "Other narrators."],
+["تدرّج تقدير الرواة", "Narrator assessment scale"],
+["أضعف", "Weaker"],
+["أقوى", "Stronger"],
+["يتدرّج لون تقييم الراوي من البني البرتقالي عند الضعيف إلى الرمادي في الوسط ثم الأزرق عند الأقوى، بدلاً من تدرّج الأحمر والأخضر. تبقى عبارة التقييم المكتوبة ظاهرة، وهي المرجع الأساسي لفهم التقييم. لا يتغير تقدير الراوي عند تبديل الوضع.", "Narrator assessment colors run from orange-brown for weaker assessments through gray in the middle to blue for stronger assessments, instead of red to green. The written assessment remains visible and is the primary way to interpret it. Switching modes does not change the assessment."],
+["عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالأزرق الفاتح منفصلاً عن ألوان التقييم.", "Hovering highlights the narrator’s paths using the accessible palette while unrelated paths fade. Bronze Madar and light-blue terminal card highlights remain separate from assessment colors."]
 ]);
 function tr(text) {
  if(!english||typeof text!=='string')return text;
