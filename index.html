@@ -50,7 +50,7 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة حساب الروابط</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
@@ -389,26 +389,26 @@ function timelineRanks(nodes, order) {
   return {origin,step};
 }
 
-function compactRows(rows, edges, gap, rowStep, halfHeight=21) {
-  const points=rows.flat();
-  for (const p of points) p.neighbors=[];
+function compactRows(rows, edges, gap, rowStep, halfHeight=21, previous=null) {
+  const points=rows.flat(), originalRows=rows.map(row=>row.slice());
+  const segments=rows.map(()=>[]);
+  for (const p of points) { p.neighbors=[]; p.above=[]; p.below=[]; }
   for (const edge of edges.values()) {
     for (let i=1;i<edge.points.length;i++) {
       const a=edge.points[i-1], b=edge.points[i];
       a.neighbors.push(b); b.neighbors.push(a);
+      a.below.push(b); b.above.push(a);
+      segments[a.rank].push({a,b,weight:edge.types.size});
     }
   }
-  // Start with compact centered rows in the existing right-to-left order.
-  for (const row of rows) {
-    row.reverse();
+  function center(row) {
     const total=row.reduce((s,p)=>s+p.width+gap,-gap);
     let left=-total/2;
     for (const p of row) { p.x=left+p.width/2; left+=p.width+gap; }
   }
-  const target=p=>p.neighbors.length
-    ? p.neighbors.reduce((s,n)=>s+n.x,0)/p.neighbors.length : p.x;
-  // Weighted isotonic regression: fit positions to neighbors while enforcing
-  // each pair's minimum separation. Allows rows to shift instead of recentering.
+  const target=(p,neighbors=p.neighbors)=>neighbors.length
+    ? neighbors.reduce((s,n)=>s+n.x,0)/neighbors.length : p.x;
+  // Weighted isotonic regression fits each row without overlapping boxes.
   function fit(row) {
     const offsets=[], blocks=[];
     for (let i=0;i<row.length;i++) {
@@ -424,42 +424,129 @@ function compactRows(rows, edges, gap, rowStep, halfHeight=21) {
     }
     for (const b of blocks) for(let i=b.first;i<=b.last;i++) row[i].x=b.mean+offsets[i];
   }
-  const score=()=>{
-    let cost=0;
-    for (const edge of edges.values()) {
-      for (let i=1;i<edge.points.length;i++) {
-        const a=edge.points[i-1], b=edge.points[i];
-        const dy=rowStep-(a.name?halfHeight:0)-(b.name?halfHeight+1:0);
-        cost+=Math.hypot(a.x-b.x,dy)*edge.types.size;
-      }
+  // Count true crossings between consecutive ranks as inversions. Edges
+  // sharing a source or destination are not crossings.
+  function boundary(k) {
+    const links=segments[k];
+    if (!links?.length) return {length:0,crossings:0};
+    let length=0;
+    const linksByOrder=links.slice().sort((a,b)=>a.a.x-b.a.x||a.b.x-b.b.x);
+    const right=rows[k+1].slice().sort((a,b)=>a.x-b.x);
+    const index=new Map(right.map((p,i)=>[p,i+1]));
+    const tree=new Float64Array(right.length+1);
+    let seen=0,crossings=0;
+    for (const {a,b,weight} of linksByOrder) {
+      const dy=rowStep-(a.name?halfHeight:0)-(b.name?halfHeight+1:0);
+      length+=Math.hypot(a.x-b.x,dy)*weight;
+      const j=index.get(b);
+      let prefix=0;
+      for(let i=j;i>0;i-=i&-i) prefix+=tree[i];
+      crossings+=seen-prefix;
+      for(let i=j;i<tree.length;i+=i&-i) tree[i]++;
+      seen++;
     }
-    return cost;
-  };
-  let best=score(), bestX=points.map(p=>p.x);
-  const iterations=points.length>2500?8:24;
-  for (let pass=0;pass<iterations;pass++) {
-    const sweep=pass%2 ? rows.slice().reverse() : rows;
-    for (const row of sweep) {
-      // Periodically try a neighbor-based ordering to keep related branches close.
-      // Subsequent fixed-order sweeps refine the actual horizontal positions.
-      if (pass<8 || pass%6===0) {
-        const desired=new Map(row.map(p=>[p,target(p)]));
-        row.sort((a,b)=>desired.get(a)-desired.get(b)||a.x-b.x);
+    return {length,crossings};
+  }
+  const crossingPenalty=3*rowStep;
+  const cost=s=>s.length+crossingPenalty*s.crossings;
+  function score() {
+    let length=0,crossings=0;
+    for(let k=0;k<rows.length-1;k++) {
+      const b=boundary(k);length+=b.length;crossings+=b.crossings;
+    }
+    return {length,crossings};
+  }
+  const localCost=k=>cost(boundary(k-1))+cost(boundary(k));
+  let best=null,bestX=null;
+  function remember() {
+    const current=score();
+    if (!best||cost(current)<cost(best)-0.01) {
+      best=current;bestX=points.map(p=>p.x);
+    }
+  }
+  function restore(xs) {
+    points.forEach((p,i)=>p.x=xs[i]);
+    for(const row of rows) row.sort((a,b)=>a.x-b.x);
+  }
+  function initialize(mode) {
+    for(let k=0;k<rows.length;k++) {
+      const row=rows[k]; row.splice(0,row.length,...originalRows[k]);
+      if(mode===0) row.reverse();
+      if(mode>=2) {
+        for(let i=row.length-1;i>0;i--) {
+          const j=Math.floor(random()*(i+1)); [row[i],row[j]]=[row[j],row[i]];
+        }
+      }
+      center(row);
+    }
+  }
+  let seed=(previous?.seed??0)+1, randomState=(seed*2654435761)>>>0;
+  function random() {
+    randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;
+    return randomState/4294967296;
+  }
+  // Directional sweeps keep whole branches together rather than averaging
+  // away the parent/child order, which can trap a layout in crossed diagonals.
+  function sweep(pass,mode) {
+    const topDown=pass%2===0;
+    const order=topDown?rows:rows.slice().reverse();
+    for(const row of order) {
+      if(mode!==null) {
+        const key=new Map(row.map(p=>{
+          const ns=mode==='both'?p.neighbors:topDown?p.above:p.below;
+          return [p,target(p,ns.length?ns:p.neighbors)];
+        }));
+        row.sort((a,b)=>key.get(a)-key.get(b)||a.x-b.x);
       }
       fit(row);
     }
-    const current=score();
-    if (current<best-0.01) { best=current; bestX=points.map(p=>p.x); }
+    remember();
   }
-  points.forEach((p,i)=>p.x=bestX[i]);
+  // Adjacent transpositions test whether switching two cards (including
+  // routing waypoints) actually improves the nearby crossings and lengths.
+  function transpose(pass) {
+    const reverse=pass%2!==0;
+    for(let r=0;r<rows.length;r++) {
+      const k=reverse?rows.length-1-r:r,row=rows[k];
+      for(let j=0;j<row.length-1;j++) {
+        const i=reverse?row.length-2-j:j;
+        const oldCost=localCost(k), oldX=row.map(p=>p.x);
+        [row[i],row[i+1]]=[row[i+1],row[i]];
+        fit(row);
+        if(localCost(k)>=oldCost-0.01) {
+          [row[i],row[i+1]]=[row[i+1],row[i]];
+          row.forEach((p,h)=>p.x=oldX[h]);
+        }
+      }
+    }
+    remember();
+  }
+  const large=points.length>1800, small=points.length<=450;
+  if(previous?.xs.length===points.length) { restore(previous.xs); remember(); }
+  // Keep the incumbent; extra recalculations search additional arrangements
+  // without discarding an already better result.
+  const attempts=large?1:previous?(small?5:3):2;
+  for(let attempt=0;attempt<attempts;attempt++) {
+    if(attempt===0&&previous&&bestX) restore(bestX);
+    else initialize(previous?attempt+2:attempt);
+    remember();
+    const passes=large?8:previous?18:12;
+    for(let pass=0;pass<passes;pass++) {
+      sweep(pass,pass%4===3?null:pass%4===2?'both':'direction');
+      if(small&&(pass%3===2)) transpose(pass);
+    }
+    restore(bestX);
+    for(let pass=0;pass<(large?4:8);pass++) sweep(pass,null);
+  }
+  restore(bestX);
   let left=Infinity,right=-Infinity;
   for (const p of points) {
     left=Math.min(left,p.x-p.width/2); right=Math.max(right,p.x+p.width/2);
   }
-  return {left,right};
+  return {left,right,layout:{xs:bestX,seed, ...best}};
 }
 
-function makeDrawing(entries) {
+function makeDrawing(entries,previousLayout=null) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   if (!nodes.size) return null;
   for(const n of nodes.values()) {
@@ -490,7 +577,7 @@ function makeDrawing(entries) {
     edge.points.push(edge.to);
   }
   const gap = 18, padding = 30, halfHeight=hasDates?32:21, rowStep=hasDates?88:68, axisSpace=timeline?108:0;
-  const {left,right:layoutRight} = compactRows(rows,edges,gap,rowStep,halfHeight);
+  const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout);
   const heading = entries.length===1 ? entries[0][1].source : project.title || 'شجرة الإسناد';
   const sources = entries.map(([i,r]) => ({
     heading:`${i+1}. ${r.source} · ${routeLabel(r)}`,
@@ -591,7 +678,7 @@ function makeDrawing(entries) {
     const h = includeSources ? height : graphHeight;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}${includeSources?bibliography:''}</svg>`;
   }
-  return {svg,width,height,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
+  return {svg,width,height,layout,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
 }
 
 function element(tag,text,className) {
@@ -661,10 +748,10 @@ function routeKindSelect(index,route) {
   select.addEventListener('change',()=>changeRouteKind(index,select.value));
   return select;
 }
-function render() {
+function render(refineLayout=false) {
   const entries = [...project.routes.entries()];
   const visible = entries.filter(([index])=>routeIncluded(index));
-  drawing = makeDrawing(visible);
+  drawing = makeDrawing(visible,refineLayout?drawing?.layout:null);
   $('allRoutes').hidden = selectedRoutes===null;
   $('treeTitle').textContent = visible.length===1 ? 'عرض الطريق' : selectedRoutes===null ? 'الشجرة' : 'الطرق المختارة';
   const summary = $('viewSelection');
@@ -678,7 +765,7 @@ function render() {
       summary.append(source);
     }
   }
-  $('zoom').disabled = !drawing;
+  $('zoom').disabled = $('recalculateLayout').disabled = !drawing;
   $('timelineToggle').hidden=!drawing?.hasDates;
   $('timelineToggle').textContent=drawing?.timeline?'عرض مضغوط':'عرض زمني';
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
@@ -848,6 +935,15 @@ $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
 $('allRoutes').onclick = ()=>{selectedRoutes=null;render();};
 $('timelineToggle').onclick=()=>{timelineEnabled=!timelineEnabled;render();};
+$('recalculateLayout').onclick=()=>{
+  if(!drawing) return;
+  const before=drawing.layout;
+  render(true);
+  const after=drawing.layout;
+  status(after.crossings<before.crossings || after.length<before.length-.01
+    ? 'أُعيد ترتيب الشجرة لتقليل طول الروابط وتقاطعها.'
+    : 'أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.');
+};
 $('zoom').onclick = ()=>{
   const fit = $('graph').classList.toggle('fit');
   $('zoom').textContent = fit?'الحجم الفعلي':'ملاءمة العرض';
