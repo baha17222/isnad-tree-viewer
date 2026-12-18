@@ -35,6 +35,14 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-swatch.assessment-normal.weak{background:hsl(0,66%,39%)}.help-swatch.assessment-normal.middle{background:hsl(72.5,66%,39%)}.help-swatch.assessment-normal.strong{background:hsl(145,66%,39%)}
 .help-swatch.assessment-cb.weak{background:hsl(29,100%,31%)}.help-swatch.assessment-cb.middle{background:hsl(29,0%,31%)}.help-swatch.assessment-cb.strong{background:hsl(207,100%,31%)}
 .help-cb-strength{display:flex;align-items:center;gap:.7rem;max-width:430px;direction:ltr;font-size:.85rem;color:var(--muted)}
+.help-strength-figure{margin:1rem 0 0;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:9px;background:#fafbf7;max-width:590px}
+.help-strength-figure figcaption{font-weight:bold;font-size:.98rem;margin:0 0 .8rem}
+.help-strength-demo{padding:.55rem 0}.help-strength-demo strong{font-size:.85rem;color:var(--muted)}
+.help-strength-preview{display:flex;align-items:center;gap:.85rem;margin:.7rem 0;font-size:.82rem;color:var(--muted)}
+.help-strength-track{position:relative;height:.55rem;flex:1;min-width:45px;border-radius:99px;background:linear-gradient(to right,hsl(0,66%,39%),hsl(36.25,66%,39%),hsl(72.5,66%,39%),hsl(108.75,66%,39%),hsl(145,66%,39%))}
+.help-strength-track.cb{background:linear-gradient(to right,#a04c00,#797979,#005a9c)}
+.help-strength-track i{position:absolute;left:85%;top:50%;transform:translate(-50%,-50%);width:1rem;height:1rem;border:2px solid #18362e;border-radius:50%;background:#fff}
+.help-strength-figure small{display:block;margin-top:.35rem}
 .help-cb-bar{height:10px;border-radius:8px;background:linear-gradient(to right,#a04c00,#797979,#005a9c);flex:1;min-width:70px}
 .help-section h4{font-size:1rem;margin:1.15rem 0 .45rem;color:var(--ink)}
 .help-swatch.madar{background:#e5d2b5;border-color:#9a7448}.help-swatch.terminal{background:#dcefff;border-color:#699bc0}.help-swatch.both{background:#dcefff;border:2px solid #9a7448}
@@ -224,6 +232,18 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <p>انقر على بطاقة راوٍ لفتح نافذة التعديل. غيّر اسمه في كل الطرق، أو حدّد طبقته (صحابي، تابعي، غير محددة). تعرض القائمة الطرق التي ورد فيها اسمه، ويمكنك عزل طريق منها أو إضافته إلى العرض.</p>
 <p>يُدمج تطابق الأسماء حرفياً عند رسم الشجرة، وليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة فقط بعد التحقق من أنها للشخص نفسه؛ ميّز بين المتشابهين. عند تغيير اسم إلى اسم موجود، فعّل خيار الدمج إذا تحققت من التطابق.</p>
 <p>اختر تقييماً مثل ثقة أو صدوق أو ضعيف، أو أدخل تقييماً مخصّصاً. اضبط لون التقدير من شريط أضعف إلى أقوى. تُعرض العبارة ولونها في البطاقة، ولا يحسب البرنامج صحة الحديث تلقائياً.</p>
+<figure class="help-strength-figure" aria-labelledby="helpStrengthCaption">
+  <figcaption id="helpStrengthCaption">شريط لون التقدير</figcaption>
+  <div class="help-strength-demo">
+    <strong>الوضع العادي</strong>
+    <div class="help-strength-preview" dir="ltr"><span>أضعف</span><div class="help-strength-track" aria-hidden="true"><i></i></div><span>أقوى</span></div>
+  </div>
+  <div class="help-strength-demo">
+    <strong>وضع عمى الألوان</strong>
+    <div class="help-strength-preview" dir="ltr"><span>أضعف</span><div class="help-strength-track cb" aria-hidden="true"><i></i></div><span>أقوى</span></div>
+  </div>
+  <small>مثال توضيحي لشريط التقدير في بطاقة الراوي؛ يُستخدم الشريط الفعلي لضبط لون التقييم.</small>
+</figure>
 </section>
 <section class="help-section" id="help-timeline"><h3 tabindex="-1">الخط الزمني وترتيب الروابط</h3>
 <p>افتح بطاقة الراوي وأدخل سنة الميلاد أو الوفاة بالهجري عند معرفتها. استخدم السالب لما قبل الهجرة (مثلاً -20)، واترك المجهول خالياً. لا تخمّن تاريخاً لراوٍ مبهم.</p>
@@ -460,7 +480,10 @@ const en=new Map([
 ["أقوى", "Stronger"],
 ["أخضر", "Green"],
 ["أزرق", "Blue"],
-["نهاية المقياس الأقوى.", "Stronger end of the assessment scale."]
+["نهاية المقياس الأقوى.", "Stronger end of the assessment scale."],
+["شريط لون التقدير", "Assessment color bar"],
+["الوضع العادي", "Normal mode"],
+["مثال توضيحي لشريط التقدير في بطاقة الراوي؛ يُستخدم الشريط الفعلي لضبط لون التقييم.", "Illustration of the narrator-card slider; use the actual slider to adjust the assessment color."]
 ]);
 function tr(text) {
  if(!english||typeof text!=='string')return text;
