@@ -26,7 +26,7 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-line{display:inline-block;width:25px;vertical-align:middle;border-top:3px solid #216755;margin-inline-end:.35rem}
 .help-line.mawquf{border-color:#315c9b}.help-line.mursal{border-top:3px dashed #985315}.help-line.unknown{border-top:3px dotted #65736d}
 .help-swatch{display:inline-block;width:18px;height:14px;vertical-align:middle;border:1px solid #acbdb0;border-radius:3px;margin-inline-end:.4rem;background:white}
-.help-swatch.madar{background:#d9c4ef;border-color:#9671c3}.help-swatch.terminal{background:#dcefff;border-color:#699bc0}.help-swatch.both{background:#dcefff;border:2px solid #9671c3}
+.help-swatch.madar{background:#e5d2b5;border-color:#9a7448}.help-swatch.terminal{background:#dcefff;border-color:#699bc0}.help-swatch.both{background:#dcefff;border:2px solid #9a7448}
 .help-page-footer{display:flex;justify-content:flex-end;padding-top:1rem}
 @media(max-width:810px){#helpPage{grid-template-columns:1fr}.help-nav{position:static}.help-nav button{display:inline-block;width:auto}.help-article{padding:1rem}}
 .working-status{color:#e1eee7;flex-basis:100%;text-align:end;overflow-wrap:anywhere}
@@ -35,22 +35,22 @@ body.colorblind .legend span:not(.mawquf):not(.mursal):not(.unknown):not(.madar-
 body.colorblind .legend .mawquf::before{border:0;height:3px;background:repeating-linear-gradient(to right,#9c5700 0 10px,transparent 10px 13px,#9c5700 13px 15px,transparent 15px 18px)}
 body.colorblind .legend .mursal::before{border-color:#5c357c}
 body.colorblind .legend .unknown::before{border-color:#343434}
-body.colorblind .legend .terminal-highlight::before{background:#fff0bd;border:1px dashed #8b6500}
+body.colorblind .legend .terminal-highlight::before{background:#dcefff;border:1px dashed #32678b}
 body.colorblind .route-kind-select.connected{color:#005a9c}body.colorblind .route-kind-select.mawquf{color:#9c5700}body.colorblind .route-kind-select.mursal{color:#5c357c}body.colorblind .route-kind-select.unknown{color:#343434}
 body.colorblind .strength-scale input{background:linear-gradient(to right,#a04c00,#797979,#005a9c)}
 body.colorblind .graph [data-node].path-related:not([data-highlight])>rect{fill:#e5efff;stroke:#005a9c}
 body.colorblind .graph [data-node].path-active:not([data-highlight])>rect{fill:#c7dfff;stroke:#003867}
 body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #005a9c}
-.madar-panel{margin:.8rem 0 0;border:1px solid var(--line);border-radius:9px;padding:.75rem;background:#faf9fd}
-.madar-panel h3{margin:0;font-size:.95rem;color:#574584}.madar-panel p{margin:.35rem 0}
+.madar-panel{margin:.8rem 0 0;border:1px solid var(--line);border-radius:9px;padding:.75rem;background:#fcfaf5}
+.madar-panel h3{margin:0;font-size:.95rem;color:#6b4a2b}.madar-panel p{margin:.35rem 0}
 .madar-table-wrap{max-height:260px;overflow:auto;margin-top:.5rem}
 .madar-table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:right}
 .madar-table th,.madar-table td{padding:.46rem .5rem;border-bottom:1px solid var(--line)}
-.madar-table th{position:sticky;top:0;background:#f0edf7;white-space:nowrap}
+.madar-table th{position:sticky;top:0;background:#f4ebdc;white-space:nowrap}
 .madar-table button{padding:.2rem .35rem;text-align:right;border:0;background:transparent;text-decoration:underline}
-.madar-table td:last-child{font-weight:bold;color:#574584}
-.madar-node-stats{margin:.65rem 0;padding:.6rem .7rem;border-radius:8px;background:#f0edf7;color:#574584;font-size:.85rem;line-height:1.7}
-#madarToggle[aria-pressed="true"]{background:#f0edf7;color:#574584;border-color:#9b8cb9}
+.madar-table td:last-child{font-weight:bold;color:#6b4a2b}
+.madar-node-stats{margin:.65rem 0;padding:.6rem .7rem;border-radius:8px;background:#f4ebdc;color:#6b4a2b;font-size:.85rem;line-height:1.7}
+#madarToggle[aria-pressed="true"]{background:#f4ebdc;color:#6b4a2b;border-color:#b49a75}
 .graph [data-routes]{transition:opacity .12s ease}
 .graph [data-routes].path-muted{opacity:.17}
 .graph path[data-routes].path-related{stroke-width:3.7}
@@ -59,7 +59,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 .graph [data-node][data-highlight]>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke)}
 .graph [data-node][data-highlight].path-related>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:2.7}
 .graph [data-node][data-highlight].path-active>rect,.graph [data-node][data-highlight]:hover>rect,.graph [data-node][data-highlight]:focus>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:3.5}
-.legend .madar-highlight::before,.legend .terminal-highlight::before{height:12px;width:17px;border-radius:4px;vertical-align:middle;border:1px solid #9671c3;background:#d9c4ef}
+.legend .madar-highlight::before,.legend .terminal-highlight::before{height:12px;width:17px;border-radius:4px;vertical-align:middle;border:1px solid #9a7448;background:#e5d2b5}
 .legend .terminal-highlight::before{border-color:#699bc0;background:#dcefff}
 .route.path-related{background:#eaf4ec;border-radius:7px;box-shadow:inset 3px 0 var(--green);padding-inline:.5rem}
 @media(prefers-reduced-motion:reduce){.graph [data-routes]{transition:none}}
@@ -223,14 +223,14 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <p>المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)، ويكون صفراً لمن ليس له تلميذ أو له تلميذ واحد. مثال: راوٍ تمر به نصف الأسانيد وله تلميذان يحصل على 25.</p>
 <p>فعّل مؤشر المدار لترى الدرجات على البطاقات وجدول ترتيب الرواة. عند تغيير الطرق المختارة يعاد حساب الدرجات والألوان. الدرجة إحصاء وصفي، لا إثبات لاستقلال الطرق أو حكم على ثقة الراوي أو صحة الحديث.</p>
 <div class="help-table-wrap"><table class="help-table"><thead><tr><th>لون البطاقة</th><th>المعنى</th></tr></thead><tbody>
-<tr><td><span class="help-swatch madar" aria-hidden="true"></span> بنفسجي</td><td>أعلى 25٪ من الدرجات الموجبة، وتشمل المتعادلين عند الحد؛ الدرجة الأعلى أغمق.</td></tr>
+<tr><td><span class="help-swatch madar" aria-hidden="true"></span> برونزي</td><td>أعلى 25٪ من الدرجات الموجبة، وتشمل المتعادلين عند الحد؛ الدرجة الأعلى أغمق.</td></tr>
 <tr><td><span class="help-swatch terminal" aria-hidden="true"></span> أزرق فاتح</td><td>آخر راوٍ في أي طريق معروض.</td></tr>
-<tr><td><span class="help-swatch both" aria-hidden="true"></span> أزرق بإطار بنفسجي</td><td>الراوي يجمع بين الصفتين.</td></tr>
+<tr><td><span class="help-swatch both" aria-hidden="true"></span> أزرق بإطار برونزي</td><td>الراوي يجمع بين الصفتين.</td></tr>
 <tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td>بقية الرواة.</td></tr>
 </tbody></table></div>
 </section>
 <section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
-<p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بلون أصفر فاتح وإطار متقطع بدلاً من الأزرق.</p>
+<p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بالأزرق الفاتح مع إطار متقطع.</p>
 </section>
 <section class="help-section" id="help-saving"><h3 tabindex="-1">الحفظ ونسخة العمل والتصدير</h3>
 <p>يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.</p>
@@ -258,7 +258,7 @@ const en=new Map([
 ["٣. تعديل الرواة والروايات", "3. Edit narrators and reports"],
 ["انقر على بطاقة الراوي لتعديل الاسم أو الطبقة أو التقدير أو الميلاد والوفاة. ادمج الأسماء التي تشير إلى الشخص نفسه عند الحاجة. غيّر نوع الرواية من القائمة بجانب المصدر: موصول، موقوف، مرسل أو غير محدد.", "Click a narrator card to edit the name, generation, assessment, or birth and death dates. Merge names referring to the same person when needed. Change the report type in the source list: connected, mawquf, mursal, or unknown."],
 ["٤. الزمن والمدار", "4. Timeline and madar"],
-["أدخل التواريخ الهجرية لعرض الرواة على محور زمني تقريبي. فعّل مؤشر المدار لعرض ترتيب الرواة بحسب نسبة الأسانيد المميزة المارة بهم وعدد تلاميذهم المباشرين. أعلى ربع من المدارات الموجبة بالبنفسجي، وآخر راوٍ في كل طريق بالأزرق الفاتح. المؤشر ليس حكماً على صحة الحديث.", "Enter Hijri dates to position narrators on an approximate timeline. Turn on the Madar index to rank narrators by distinct-chain coverage and direct students. The top quarter of positive madar scores is purple; the final narrator of each path is light blue. The index is not an authenticity grade."],
+["أدخل التواريخ الهجرية لعرض الرواة على محور زمني تقريبي. فعّل مؤشر المدار لعرض ترتيب الرواة بحسب نسبة الأسانيد المميزة المارة بهم وعدد تلاميذهم المباشرين. أعلى ربع من المدارات الموجبة بالبرونزي، وآخر راوٍ في كل طريق بالأزرق الفاتح. المؤشر ليس حكماً على صحة الحديث.", "Enter Hijri dates to position narrators on an approximate timeline. Turn on the Madar index to rank narrators by distinct-chain coverage and direct students. The top quarter of positive madar scores is bronze; the final narrator of each path is light blue. The index is not an authenticity grade."],
 ["٥. إعدادات العرض", "5. Display settings"],
 ["بدّل بين الحجم الفعلي وملاءمة العرض، أو بين العرض المضغوط والزمني. فعّل وضع عمى الألوان لألوان وأنماط روابط أوضح. بدّل لغة الواجهة دون تغيير نصوص الأسانيد.", "Switch between actual size and fit view, or compact and timeline layouts. Enable colorblind mode for more distinguishable colors and link patterns. Switch interface language without changing your isnad text."],
 ["٦. الحفظ والتصدير", "6. Save and export"],
@@ -318,16 +318,16 @@ const en=new Map([
 ["فعّل مؤشر المدار لترى الدرجات على البطاقات وجدول ترتيب الرواة. عند تغيير الطرق المختارة يعاد حساب الدرجات والألوان. الدرجة إحصاء وصفي، لا إثبات لاستقلال الطرق أو حكم على ثقة الراوي أو صحة الحديث.", "Enable Madar index to display scores on cards and a ranked table. Changing the selected paths recalculates scores and colors. The score is descriptive, not proof of independent transmission, narrator reliability, or hadith authenticity."],
 ["لون البطاقة", "Card color"],
 ["المعنى", "Meaning"],
-["بنفسجي", "Purple"],
+["برونزي", "Bronze"],
 ["أعلى 25٪ من الدرجات الموجبة، وتشمل المتعادلين عند الحد؛ الدرجة الأعلى أغمق.", "Top 25% of positive scores, including cutoff ties; higher scores are darker."],
 ["أزرق فاتح", "Light blue"],
 ["آخر راوٍ في أي طريق معروض.", "Final narrator of any displayed path."],
-["أزرق بإطار بنفسجي", "Blue with purple outline"],
+["أزرق بإطار برونزي", "Blue with bronze outline"],
 ["الراوي يجمع بين الصفتين.", "Narrator satisfies both conditions."],
 ["أبيض", "White"],
 ["بقية الرواة.", "Other narrators."],
 ["اللغة وإمكانية القراءة", "Language and accessibility"],
-["بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بلون أصفر فاتح وإطار متقطع بدلاً من الأزرق.", "Switch between Arabic and English at the top of the page; narrator names, sources and entered text remain unchanged. Enable Colorblind mode for alternative link colors and patterns, with a pale-yellow dashed terminal card rather than light blue."],
+["بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بالأزرق الفاتح مع إطار متقطع.", "Switch between Arabic and English at the top of the page; narrator names, sources and entered text remain unchanged. Enable Colorblind mode for alternative link colors and patterns, with a dashed outline around light-blue terminal cards."],
 ["الحفظ ونسخة العمل والتصدير", "Saving, working copies and export"],
 ["يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.", "The app keeps a browser-local copy after committed edits. This copy stays on the same device; clearing browser data or switching devices may lose it, so download a JSON backup."],
 ["اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.", "Click Open project to choose an existing JSON file. Click Save working copy to select a file if none is linked, or update the same file if one is linked. Turn on Autosave to write committed edits to that file without new downloads. Turn it off to save manually."],
@@ -862,14 +862,14 @@ function calculateMadar(entries,metadata={}) {
 }
 const madarScore=stat=>stat.score.toFixed(1).replace(/\.0$/,'');
 // The top quartile is drawn from positive scores only, retaining all ties
-// at the cutoff. Purple intensity increases with score relative to the maximum.
+// at the cutoff. Bronze intensity increases with score relative to the maximum.
 function madarHighlights(madar) {
   const ranked=[...madar.stats.values()].filter(s=>s.score>0).sort((a,b)=>b.score-a.score);
   if(!ranked.length) return new Map();
   const cutoff=ranked[Math.ceil(ranked.length/4)-1].score, max=ranked[0].score;
   return new Map(ranked.filter(s=>s.score>=cutoff-1e-9).map(s=>{
     const t=s.score/max;
-    return [s.name,{fill:`hsl(271, 54%, ${94-21*t}%)`,stroke:`hsl(271, 38%, ${62-17*t}%)`}];
+    return [s.name,{fill:`hsl(37, 45%, ${95-17*t}%)`,stroke:`hsl(33, 40%, ${58-15*t}%)`}];
   }));
 }
 function terminalNames(entries,metadata) {
@@ -977,12 +977,12 @@ function makeDrawing(entries,previousLayout=null) {
         + svgText(tr(assessment.label),x+8,badgeY,12,{bold:true,color:strengthColor(assessment.tone)})
       : '';
     const dates=hasDate?svgText(node.dateText,x,assessment?contentY+23:contentY+14,12,{color:'#52665b'}):'';
-    const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7,12,{bold:true,color:'#574584'}):'';
+    const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7,12,{bold:true,color:'#6b4a2b'}):'';
     const high=highlights.get(node.name), terminal=terminals.has(node.name);
     // A node can be the last narrator of one path and a branching point in
-    // another: keep the blue fill and show its purple rank on the outline.
-    const fill=terminal?(colorblind?'#fff0bd':'#dcefff'):high?.fill??'#fff';
-    const stroke=high?.stroke??(terminal?(colorblind?'#8b6500':'#699bc0'):'#acbdb0');
+    // another: keep the blue fill and show its bronze rank on the outline.
+    const fill=terminal?'#dcefff':high?.fill??'#fff';
+    const stroke=high?.stroke??(terminal?(colorblind?'#32678b':'#699bc0'):'#acbdb0');
     const marked=terminal||high;
     const highlightAttrs=marked?` data-highlight="${terminal&&high?'both':terminal?'terminal':'madar'}" style="--highlight-fill:${fill};--highlight-stroke:${stroke}"`:'';
     return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${terminal&&high?2.8:1.6}"`:''}/>`
