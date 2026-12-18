@@ -24,6 +24,11 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
 .graph path[data-routes].path-related{stroke-width:3.7}
 .graph [data-node].path-related>rect{fill:#e1f0e5;stroke:#216755;stroke-width:1.8}
 .graph [data-node].path-active>rect{fill:#c9e5d6;stroke:#153a30;stroke-width:3}
+.graph [data-node][data-highlight]>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke)}
+.graph [data-node][data-highlight].path-related>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:2.7}
+.graph [data-node][data-highlight].path-active>rect,.graph [data-node][data-highlight]:hover>rect,.graph [data-node][data-highlight]:focus>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:3.5}
+.legend .madar-highlight::before,.legend .terminal-highlight::before{height:12px;width:17px;border-radius:4px;vertical-align:middle;border:1px solid #9671c3;background:#d9c4ef}
+.legend .terminal-highlight::before{border-color:#699bc0;background:#dcefff}
 .route.path-related{background:#eaf4ec;border-radius:7px;box-shadow:inset 3px 0 var(--green);padding-inline:.5rem}
 @media(prefers-reduced-motion:reduce){.graph [data-routes]{transition:none}}
 .route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
@@ -71,7 +76,7 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
       </div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
-      <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span></div>
+      <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="terminal-highlight">آخر راوٍ في الطريق</span></div>
       <section id="madarPanel" class="madar-panel" hidden aria-labelledby="madarHeading">
         <h3 id="madarHeading">مؤشر المدار</h3>
         <p id="madarSummary" class="muted"></p>
@@ -597,10 +602,26 @@ function calculateMadar(entries,metadata={}) {
   return {total,stats};
 }
 const madarScore=stat=>stat.score.toFixed(1).replace(/\.0$/,'');
+// The top quartile is drawn from positive scores only, retaining all ties
+// at the cutoff. Purple intensity increases with score relative to the maximum.
+function madarHighlights(madar) {
+  const ranked=[...madar.stats.values()].filter(s=>s.score>0).sort((a,b)=>b.score-a.score);
+  if(!ranked.length) return new Map();
+  const cutoff=ranked[Math.ceil(ranked.length/4)-1].score, max=ranked[0].score;
+  return new Map(ranked.filter(s=>s.score>=cutoff-1e-9).map(s=>{
+    const t=s.score/max;
+    return [s.name,{fill:`hsl(271, 54%, ${94-21*t}%)`,stroke:`hsl(271, 38%, ${62-17*t}%)`}];
+  }));
+}
+function terminalNames(entries,metadata) {
+  return new Set(entries.map(([,route])=>sourceOrder(route.chain,metadata)[0]));
+}
 function makeDrawing(entries,previousLayout=null) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   if (!nodes.size) return null;
   const madar=calculateMadar(entries,project.narratorRoles);
+  const highlights=madarHighlights(madar);
+  const terminals=terminalNames(entries,project.narratorRoles);
   for(const n of nodes.values()) {
     n.dates=n.divine?null:datesOf(n.name);
     n.year=dateYear(n.dates);
@@ -698,7 +719,14 @@ function makeDrawing(entries,previousLayout=null) {
       : '';
     const dates=hasDate?svgText(node.dateText,x,assessment?contentY+23:contentY+14,12,{color:'#52665b'}):'';
     const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7,12,{bold:true,color:'#574584'}):'';
-    return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="#fff" stroke="#acbdb0"/>`
+    const high=highlights.get(node.name), terminal=terminals.has(node.name);
+    // A node can be the last narrator of one path and a branching point in
+    // another: keep the blue fill and show its purple rank on the outline.
+    const fill=terminal?'#dcefff':high?.fill??'#fff';
+    const stroke=high?.stroke??(terminal?'#699bc0':'#acbdb0');
+    const marked=terminal||high;
+    const highlightAttrs=marked?` data-highlight="${terminal&&high?'both':terminal?'terminal':'madar'}" style="--highlight-fill:${fill};--highlight-stroke:${stroke}"`:'';
+    return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${marked?` stroke-width="${terminal&&high?2.8:1.6}"`:''}/>`
       + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + madarBadge + '</g>';
   }).join('');
   const graphHeight = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
