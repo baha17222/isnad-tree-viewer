@@ -10,7 +10,7 @@ header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;displa
 main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
 .route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
-.node-route-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
+.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.date-fields input{direction:ltr;text-align:center}.date-details{margin-top:.8rem}.date-details summary{cursor:pointer;font-weight:bold;font-size:.9rem}.node-route-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
 .legend .unknown::before{border-top:3px dotted #65736d}.tag.unknown{color:#65736d}
 .legend .mawquf::before{border-top:3px solid #315c9b}.tag.mawquf{color:#315c9b}
 .strength-scale{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.8rem;color:var(--muted)}
@@ -49,7 +49,7 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى، ويظهر اسم الله فوق النبي ﷺ إذا ورد في السند. انقر على اسم الراوي لتعديله أو لعرض أحد طرقه منفرداً.</p>
       <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span></div>
@@ -87,6 +87,14 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
       <label for="assessmentTone">لون التقدير</label>
       <div class="strength-scale" dir="ltr"><span>أضعف</span><input id="assessmentTone" type="range" min="0" max="100" aria-valuetext="وسط التدرج"><span>أقوى</span></div>
     </div>
+    <details id="nodeDates" class="date-details">
+      <summary>تاريخ الميلاد والوفاة (اختياري)</summary>
+      <div class="date-fields">
+        <div><label for="birthYear">سنة الميلاد (هـ)</label><input id="birthYear" type="text" inputmode="text" maxlength="8" placeholder="مثال: 35"></div>
+        <div><label for="deathYear">سنة الوفاة (هـ)</label><input id="deathYear" type="text" inputmode="text" maxlength="8" placeholder="مثال: 110"></div>
+      </div>
+      <small>أدخل السنة الهجرية؛ استخدم السالب لما قبل الهجرة (مثال: -20). اترك المجهول فارغاً.</small>
+    </details>
     <label class="check"><input type="checkbox" id="mergeNode">ادمج مع الراوي الموجود إذا تطابق الاسمان</label>
     <p id="nodeError" class="message error" role="alert"></p>
     <div class="actions"><button class="primary">حفظ الراوي</button><button type="button" id="cancelNode">إلغاء</button></div>
@@ -199,7 +207,17 @@ const font = 'Tahoma, Arial, sans-serif';
 const measure = document.createElement('canvas').getContext('2d');
 let project = structuredClone(example), editing = null, focusedRoute = null, selectedName = '';
 let hiddenRoutes = new Set();
-let drawing = null;
+let drawing = null, timelineEnabled = true;
+const datesOf=(name,dates=project.narratorDates)=>Object.hasOwn(dates??{},name)?dates[name]:null;
+const dateYear=d=>d ? (d.birth!==null && d.death!==null ? (d.birth+d.death)/2 : d.birth??d.death) : null;
+const yearLabel=y=>y<0 ? Math.abs(y)+' ق.هـ' : y===0 ? 'الهجرة' : y+' هـ';
+const dateLabel=d=>d ? [d.birth!==null?'م: '+yearLabel(d.birth):'',d.death!==null?'و: '+yearLabel(d.death):''].filter(Boolean).join(' · ') : '';
+function parseYear(value) {
+  const raw=value.trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/−/g,'-');
+  if (!raw) return null;
+  if (!/^-?\d{1,4}$/.test(raw) || Math.abs(Number(raw))>3000 || Number(raw)===0) throw new Error('أدخل سنة هجرية صحيحة (السالب قبل الهجرة)، أو اتركها فارغة.');
+  return Number(raw);
+}
 
 function buildGraph(routes, metadata={}) {
   const nodes = new Map(), edges = new Map();
@@ -238,7 +256,7 @@ function buildGraph(routes, metadata={}) {
     }
   }
   if (queue.length !== nodes.size) throw new Error('تؤدي هذه الأسماء وترتيبها إلى حلقة في الإسناد. راجع ترتيب الرواة أو ميّز بين الأسماء المتشابهة.');
-  return {nodes, edges};
+  return {nodes, edges, order:queue};
 }
 
 function validate(data) {
@@ -260,6 +278,14 @@ function validate(data) {
         !Number.isInteger(entry.tone) || entry.tone<0 || entry.tone>100)) {
     throw new Error('تعذّر قراءة تقديرات الرواة من ملف المشروع.');
   }
+  const narratorDates=data.narratorDates??{};
+  const validYear=y=>y===null || Number.isInteger(y)&&y!==0&&Math.abs(y)<=3000;
+  if (typeof narratorDates!=='object'||Array.isArray(narratorDates)||
+      Object.entries(narratorDates).some(([name,d])=>!limited(name,160)||!clean(name)||!d||
+        !validYear(d.birth)||!validYear(d.death)||(d.birth===null&&d.death===null)||
+        (d.birth!==null&&d.death!==null&&d.birth>d.death))) {
+    throw new Error('تعذّرت قراءة تواريخ الرواة؛ تأكد من ترتيب الميلاد والوفاة.');
+  }
   const routes = data.routes.map(route => {
     if (!route || !limited(route.source,180) || !clean(route.source) ||
         !limited(route.note,240) ||
@@ -274,7 +300,7 @@ function validate(data) {
       kind:typedKind(narrationType) ?? classify(chain,narratorRoles),chain,note:clean(route.note)};
   });
   buildGraph(routes.entries(),narratorRoles);
-  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments};
+  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments,narratorDates};
 }
 
 function status(message='', error=false) {
@@ -329,7 +355,38 @@ function compactRanks(nodes, edges) {
   }
 }
 
-function compactRows(rows, edges, gap, rowStep) {
+// Discrete, uniformly spaced Hijri-year levels. Dates are anchors, not inferred
+// transmission dates; topology and the minimum row gap take priority.
+function timelineRanks(nodes, order) {
+  const all=[...nodes.values()], dated=all.filter(n=>!n.divine && n.year!==null);
+  if (!dated.length) return null;
+  const min=Math.min(...dated.map(n=>n.year)), max=Math.max(...dated.map(n=>n.year));
+  const step=[5,10,15,20,25,50,100,200,500].find(x=>x>=Math.max(5,(max-min)/36))??500;
+  const prophetNode=dated.find(n=>n.prophetic);
+  const offset=prophetNode ? prophetNode.minRank :
+    Math.max(0,...dated.map(n=>n.rank-Math.round((n.year-min)/step)));
+  const origin=(prophetNode?.year??min)-offset*step;
+  const preferred=new Map(dated.map(n=>[n,Math.round((n.year-origin)/step)]));
+  const nextLimit=new Map();
+  for(const n of order.slice().reverse()) {
+    const own=preferred.get(n);
+    nextLimit.set(n,own??n.next.reduce((v,c)=>Math.min(v,(nextLimit.get(c)??Infinity)-1),Infinity));
+  }
+  const parents=new Map(all.map(n=>[n,[]]));
+  for(const n of all) for(const child of n.next) parents.get(child).push(n);
+  for(const n of order) {
+    const low=parents.get(n).reduce((v,p)=>Math.max(v,p.rank+1),n.minRank);
+    if(n.divine||n.prophetic) n.rank=low;
+    else if(preferred.has(n)) n.rank=Math.max(low,preferred.get(n));
+    else {
+      const limit=nextLimit.get(n);
+      n.rank=Number.isFinite(limit)&&limit>low ? Math.round((low+limit)/2) : low;
+    }
+  }
+  return {origin,step};
+}
+
+function compactRows(rows, edges, gap, rowStep, halfHeight=21) {
   const points=rows.flat();
   for (const p of points) p.neighbors=[];
   for (const edge of edges.values()) {
@@ -369,7 +426,7 @@ function compactRows(rows, edges, gap, rowStep) {
     for (const edge of edges.values()) {
       for (let i=1;i<edge.points.length;i++) {
         const a=edge.points[i-1], b=edge.points[i];
-        const dy=rowStep-(a.name?21:0)-(b.name?22:0);
+        const dy=rowStep-(a.name?halfHeight:0)-(b.name?halfHeight+1:0);
         cost+=Math.hypot(a.x-b.x,dy)*edge.types.size;
       }
     }
@@ -400,17 +457,24 @@ function compactRows(rows, edges, gap, rowStep) {
 }
 
 function makeDrawing(entries) {
-  const {nodes,edges} = buildGraph(entries,project.narratorRoles);
+  const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   if (!nodes.size) return null;
-  compactRanks(nodes,edges);
-  const rows = [];
+  for(const n of nodes.values()) {
+    n.dates=n.divine?null:datesOf(n.name);
+    n.year=dateYear(n.dates);
+  }
+  const hasDates=[...nodes.values()].some(n=>n.year!==null);
+  const timeline=timelineEnabled && hasDates ? timelineRanks(nodes,order) : null;
+  if(!timeline) compactRanks(nodes,edges);
+  const rows = Array.from({length:Math.max(...[...nodes.values()].map(n=>n.rank))+1},()=>[]);
   let hasStrengths = false;
   const add = point => (rows[point.rank] ??= []).push(point);
   for (const node of nodes.values()) {
     node.assessment = displayedAssessment(node.name);
     hasStrengths ||= node.assessment!==null;
     const assessmentWidth = node.assessment ? textWidth(node.assessment.label,12,true)+54 : 0;
-    node.width = Math.ceil(Math.max(112,textWidth(node.name,17,true)+30,assessmentWidth));
+    node.dateText=dateLabel(node.dates);
+    node.width = Math.ceil(Math.max(112,textWidth(node.name,17,true)+30,assessmentWidth,node.dateText?textWidth(node.dateText,12)+30:0));
     add(node);
   }
   for (const edge of edges.values()) {
@@ -422,16 +486,16 @@ function makeDrawing(entries) {
     }
     edge.points.push(edge.to);
   }
-  const gap = 18, padding = 30, rowStep = 68;
-  const {left,right:layoutRight} = compactRows(rows,edges,gap,rowStep);
+  const gap = 18, padding = 30, halfHeight=hasDates?32:21, rowStep=hasDates?88:68, axisSpace=timeline?108:0;
+  const {left,right:layoutRight} = compactRows(rows,edges,gap,rowStep,halfHeight);
   const heading = project.title || 'شجرة الإسناد';
   const sources = entries.map(([i,r]) => ({
     heading:`${i+1}. ${r.source} · ${routeLabel(r)}`,
     chain:r.chain, note:r.note, kind:r.kind
   }));
-  const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding));
-  const firstRowY = hasStrengths ? 158 : 130;
-  const shift = (width-left-layoutRight)/2;
+  const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding+axisSpace));
+  const firstRowY = (hasStrengths ? 158 : 130)+(timeline?30:hasDates?12:0);
+  const shift = (width-left-layoutRight+axisSpace)/2;
   rows.forEach((row,rank) => {
     row.forEach(node => {
       node.x = Math.round((node.x+shift)*100)/100;
@@ -448,10 +512,10 @@ function makeDrawing(entries) {
   const links = [...edges.values()].map(edge => [...edge.types].map((kind,index) => {
     const offset = (index-(edge.types.size-1)/2)*8;
     const points = edge.points;
-    let path = `M${points[0].x+offset} ${points[0].y+21}`;
+    let path = `M${points[0].x+offset} ${points[0].y+halfHeight}`;
     for (let i=1;i<points.length;i++) {
       const b = points[i];
-      const by = b.y-(b.name?22:0);
+      const by = b.y-(b.name?halfHeight+1:0);
       // A straight segment is the shortest route between successive levels.
       // Intermediate waypoints keep long links clear of other narrator boxes.
       path += ` L${b.x+offset} ${by}`;
@@ -465,17 +529,32 @@ function makeDrawing(entries) {
       + svgText('أضعف',width/2-112,111,12) + svgText('أقوى',width/2+61,111,12)
       + `<rect x="${width/2-89}" y="103" width="129" height="8" rx="4" fill="url(#strength-gradient)"/>`
     : '';
+  const axis=timeline ? (() => {
+    const x=90, end=firstRowY+(rows.length-1)*rowStep;
+    let result=svgText('السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة',width/2,hasStrengths?140:112,13,{color:'#52665b'})
+      +`<path d="M${x} ${firstRowY} V${end}" stroke="#a6b8af" stroke-width="1.5"/>`;
+    for(let i=0;i<rows.length;i++) {
+      const y=firstRowY+i*rowStep, year=Math.round(timeline.origin+i*timeline.step);
+      result+=`<path d="M${x-6} ${y} H${x+6}" stroke="#a6b8af"/><path d="M${x+12} ${y} H${width-padding}" stroke="#dce4dc" stroke-dasharray="3 5"/>`
+        +svgText(yearLabel(year),x-10,y+4,12,{anchor:'start',color:'#52665b'});
+    }
+    return result;
+  })() : '';
   const orderedNodes = rows.flat().filter(point=>point.name);
   const boxes = orderedNodes.map((node,index) => {
     const {x,y,assessment} = node;
+    const hasDate=!!node.dateText;
+    const nameY=hasDates?(assessment||hasDate?y-10:y+6):y+(assessment?0:6);
+    const badgeY=hasDates?(hasDate?y+6:y+14):y+16;
     const strengthBadge = assessment
-      ? `<path d="M${x-node.width/2+12} ${y+12} h9" stroke="${strengthColor(assessment.tone)}" stroke-width="5" stroke-linecap="round"/>`
-        + svgText(assessment.label,x+8,y+16,12,{bold:true,color:strengthColor(assessment.tone)})
+      ? `<path d="M${x-node.width/2+12} ${badgeY-4} h9" stroke="${strengthColor(assessment.tone)}" stroke-width="5" stroke-linecap="round"/>`
+        + svgText(assessment.label,x+8,badgeY,12,{bold:true,color:strengthColor(assessment.tone)})
       : '';
-    return `<g data-node="${index}"><rect x="${x-node.width/2}" y="${y-21}" width="${node.width}" height="42" rx="9" fill="#fff" stroke="#acbdb0"/>`
-      + svgText(node.name,x,y+(assessment?0:6),17,{bold:true}) + strengthBadge + '</g>';
+    const dates=hasDate?svgText(node.dateText,x,assessment?y+23:y+14,12,{color:'#52665b'}):'';
+    return `<g data-node="${index}"><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="#fff" stroke="#acbdb0"/>`
+      + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + '</g>';
   }).join('');
-  const graphHeight = firstRowY+(rows.length-1)*rowStep+53;
+  const graphHeight = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
   let y = graphHeight+34;
   const right = width-padding;
   let bibliography = `<path d="M${padding} ${graphHeight} H${right}" stroke="#bdccbc"/>`
@@ -504,12 +583,12 @@ function makeDrawing(entries) {
   }
   const height = y+30;
   const base = `<defs>${markers}<linearGradient id="strength-gradient">${strengthStops}</linearGradient></defs>`
-    + svgText(heading,width/2,47,26,{bold:true}) + legend + strengthLegend + links + boxes;
+    + svgText(heading,width/2,47,26,{bold:true}) + legend + strengthLegend + axis + links + boxes;
   function svg(includeSources) {
     const h = includeSources ? height : graphHeight;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}${includeSources?bibliography:''}</svg>`;
   }
-  return {svg,width,height,names:orderedNodes.map(node => node.name)};
+  return {svg,width,height,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
 }
 
 function element(tag,text,className) {
@@ -562,6 +641,8 @@ function render() {
   drawing = makeDrawing(visible);
   $('allRoutes').hidden = focusedRoute===null && hiddenRoutes.size===0;
   $('zoom').disabled = !drawing;
+  $('timelineToggle').hidden=!drawing?.hasDates;
+  $('timelineToggle').textContent=drawing?.timeline?'عرض مضغوط':'عرض زمني';
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
   $('graph').innerHTML = drawing?.svg(false) ?? '';
   if (drawing) {
@@ -652,6 +733,7 @@ function updateNodeFields() {
   if (isProphet) sourceChoice.checked = true;
   sourceChoice.disabled = isProphet;
   $('propheticSourceChoice').hidden = isAllah;
+  $('nodeDates').hidden=isAllah;
   $('nodeGeneration').hidden = $('nodeAssessmentFields').hidden = isAllah || sourceChoice.checked;
 }
 function openNode(name) {
@@ -672,6 +754,10 @@ function openNode(name) {
   assessmentChoice.value = isCustom ? 'custom' : label;
   $('customAssessment').hidden = !isCustom;
   $('nodeAssessment').value = isCustom ? label : '';
+  const dates=datesOf(name);
+  $('birthYear').value=dates?.birth??'';
+  $('deathYear').value=dates?.death??'';
+  $('nodeDates').open=!!dates;
   $('assessmentTone').value = assessment?.tone ?? 50;
   updateToneLabel();
   $('mergeNode').checked = false;
@@ -712,6 +798,7 @@ $('cancelNode').onclick = ()=>$('nodeDialog').close();
 $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
 $('allRoutes').onclick = ()=>{focusedRoute=null;hiddenRoutes.clear();render();};
+$('timelineToggle').onclick=()=>{timelineEnabled=!timelineEnabled;render();};
 $('zoom').onclick = ()=>{
   const fit = $('graph').classList.toggle('fit');
   $('zoom').textContent = fit?'الحجم الفعلي':'ملاءمة العرض';
@@ -764,7 +851,18 @@ $('nodeForm').onsubmit = event => {
     const assessment = isAllah || isProphet ? previousAssessment ?? targetAssessment :
       label ? {label,tone:$('assessmentTone').valueAsNumber} : (merging ? targetAssessment : null);
     if (assessment) Object.defineProperty(narratorAssessments,name,{value:assessment,enumerable:true});
-    project = validate({...project,routes,narratorRoles,narratorAssessments});
+    const narratorDates={...project.narratorDates};
+    const targetDates=datesOf(name,narratorDates);
+    delete narratorDates[selectedName];
+    let birth=isAllah?null:parseYear($('birthYear').value), death=isAllah?null:parseYear($('deathYear').value);
+    if(merging&&!isAllah&&targetDates) {
+      if((birth!==null&&targetDates.birth!==null&&birth!==targetDates.birth)||(death!==null&&targetDates.death!==null&&death!==targetDates.death)) throw new Error('تواريخ الراويين مختلفة. وحّد التواريخ قبل الدمج.');
+      birth??=targetDates.birth; death??=targetDates.death;
+    }
+    if(birth!==null&&death!==null&&birth>death) throw new Error('لا يمكن أن تسبق الوفاة الميلاد.');
+    if(!isAllah&&(birth!==null||death!==null)) Object.defineProperty(narratorDates,name,{value:{birth,death},enumerable:true,configurable:true});
+    else delete narratorDates[name];
+    project = validate({...project,routes,narratorRoles,narratorAssessments,narratorDates});
     if (editing!==null) {
       $('chain').value = $('chain').value.split(/\r?\n/u).map(old=>clean(old)===selectedName?name:old).join('\n');
     }
