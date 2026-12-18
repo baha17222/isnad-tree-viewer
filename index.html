@@ -30,6 +30,10 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-line.cb.mawquf{height:3px;border:0;background:repeating-linear-gradient(to right,#9c5700 0 10px,transparent 10px 13px,#9c5700 13px 15px,transparent 15px 18px)}
 .help-line.cb.mursal{border-color:#5c357c}.help-line.cb.unknown{border-color:#343434}
 .help-swatch.cb.terminal{border:1px dashed #32678b}.help-swatch.cb.both{border:2px dashed #9a7448}
+.help-comparison td{vertical-align:top;min-width:105px}.help-comparison td:last-child{min-width:170px}
+.help-swatch.hover-normal{background:#e1f0e5;border-color:#216755}.help-swatch.hover-cb{background:#e5efff;border-color:#005a9c}
+.help-swatch.assessment-normal.weak{background:hsl(0,66%,39%)}.help-swatch.assessment-normal.middle{background:hsl(72.5,66%,39%)}.help-swatch.assessment-normal.strong{background:hsl(145,66%,39%)}
+.help-swatch.assessment-cb.weak{background:hsl(29,100%,31%)}.help-swatch.assessment-cb.middle{background:hsl(29,0%,31%)}.help-swatch.assessment-cb.strong{background:hsl(207,100%,31%)}
 .help-cb-strength{display:flex;align-items:center;gap:.7rem;max-width:430px;direction:ltr;font-size:.85rem;color:var(--muted)}
 .help-cb-bar{height:10px;border-radius:8px;background:linear-gradient(to right,#a04c00,#797979,#005a9c);flex:1;min-width:70px}
 .help-section h4{font-size:1rem;margin:1.15rem 0 .45rem;color:var(--ink)}
@@ -243,21 +247,26 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
 <p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
 <h4>أنماط روابط الروايات</h4><p>في هذا الوضع يحمل كل نوع من الروايات نمط خط مميزاً، بحيث يمكن التمييز بين الأنواع دون الاعتماد على اللون وحده.</p>
-<div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط في وضع عمى الألوان</th></tr></thead><tbody>
-<tr><td>موصول</td><td><span class="help-line cb connected" aria-hidden="true"></span> أزرق متصل</td></tr>
-<tr><td>موقوف</td><td><span class="help-line cb mawquf" aria-hidden="true"></span> بني ذهبي بشرطة ونقطة متناوبتين</td></tr>
-<tr><td>مرسل</td><td><span class="help-line cb mursal" aria-hidden="true"></span> بنفسجي متقطع</td></tr>
-<tr><td>غير محدد</td><td><span class="help-line cb unknown" aria-hidden="true"></span> رمادي داكن منقّط</td></tr>
+<div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>نوع الرواية</th><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
+<tr><td>موصول</td><td><span class="help-line connected" aria-hidden="true"></span> أخضر متصل</td><td><span class="help-line cb connected" aria-hidden="true"></span> أزرق متصل</td><td>سند متصل ظاهراً بحسب المعلومات المدخلة</td></tr>
+<tr><td>موقوف</td><td><span class="help-line mawquf" aria-hidden="true"></span> أزرق متصل</td><td><span class="help-line cb mawquf" aria-hidden="true"></span> بني ذهبي بشرطة ونقطة متناوبتين</td><td>خبر منسوب إلى غير النبي ﷺ</td></tr>
+<tr><td>مرسل</td><td><span class="help-line mursal" aria-hidden="true"></span> برتقالي متقطع</td><td><span class="help-line cb mursal" aria-hidden="true"></span> بنفسجي متقطع</td><td>رواية تابعي عن النبي ﷺ دون ذكر الصحابي</td></tr>
+<tr><td>غير محدد</td><td><span class="help-line unknown" aria-hidden="true"></span> رمادي منقّط</td><td><span class="help-line cb unknown" aria-hidden="true"></span> رمادي داكن منقّط</td><td>النوع لم يُحدّد بعد</td></tr>
 </tbody></table></div>
 <h4>ألوان بطاقات الرواة</h4>
-<div class="help-table-wrap"><table class="help-table"><thead><tr><th>لون البطاقة</th><th>المعنى</th></tr></thead><tbody>
-<tr><td><span class="help-swatch madar" aria-hidden="true"></span> برونزي</td><td>أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.</td></tr>
-<tr><td><span class="help-swatch terminal cb" aria-hidden="true"></span> أزرق فاتح بإطار متقطع</td><td>آخر راوٍ في أي طريق معروض. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.</td></tr>
-<tr><td><span class="help-swatch both cb" aria-hidden="true"></span> أزرق فاتح بإطار برونزي متقطع</td><td>راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.</td></tr>
-<tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td>سائر الرواة.</td></tr>
+<div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
+<tr><td><span class="help-swatch madar" aria-hidden="true"></span> برونزي</td><td><span class="help-swatch madar cb" aria-hidden="true"></span> برونزي</td><td>أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.</td></tr>
+<tr><td><span class="help-swatch terminal" aria-hidden="true"></span> أزرق فاتح بإطار متصل</td><td><span class="help-swatch terminal cb" aria-hidden="true"></span> أزرق فاتح بإطار متقطع</td><td>آخر راوٍ في أي طريق معروض. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.</td></tr>
+<tr><td><span class="help-swatch both" aria-hidden="true"></span> أزرق فاتح بإطار برونزي متصل</td><td><span class="help-swatch both cb" aria-hidden="true"></span> أزرق فاتح بإطار برونزي متقطع</td><td>راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.</td></tr>
+<tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td><span class="help-swatch plain cb" aria-hidden="true"></span> أبيض</td><td>سائر الرواة.</td></tr>
+<tr><td><span class="help-swatch hover-normal" aria-hidden="true"></span> أخضر فاتح</td><td><span class="help-swatch hover-cb" aria-hidden="true"></span> أزرق فاتح</td><td>إبراز البطاقات العادية في الطرق المارة بالراوي عند المرور عليه.</td></tr>
 </tbody></table></div>
 <h4>تدرّج تقدير الرواة</h4>
-<div class="help-cb-strength"><span>أضعف</span><span class="help-cb-bar" aria-hidden="true"></span><span>أقوى</span></div>
+<div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>درجة التقييم</th><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
+<tr><td>أضعف</td><td><span class="help-swatch assessment-normal weak" aria-hidden="true"></span> أحمر</td><td><span class="help-swatch assessment-cb weak" aria-hidden="true"></span> بني برتقالي</td><td>نهاية المقياس الأضعف.</td></tr>
+<tr><td>وسط التدرج</td><td><span class="help-swatch assessment-normal middle" aria-hidden="true"></span> أصفر مخضر</td><td><span class="help-swatch assessment-cb middle" aria-hidden="true"></span> رمادي</td><td>وسط مقياس التقييم.</td></tr>
+<tr><td>أقوى</td><td><span class="help-swatch assessment-normal strong" aria-hidden="true"></span> أخضر</td><td><span class="help-swatch assessment-cb strong" aria-hidden="true"></span> أزرق</td><td>نهاية المقياس الأقوى.</td></tr>
+</tbody></table></div>
 <p>يتدرّج لون تقييم الراوي من البني البرتقالي عند الضعيف إلى الرمادي في الوسط ثم الأزرق عند الأقوى، بدلاً من تدرّج الأحمر والأخضر. تبقى عبارة التقييم المكتوبة ظاهرة، وهي المرجع الأساسي لفهم التقييم. لا يتغير تقدير الراوي عند تبديل الوضع.</p>
 <p>عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالأزرق الفاتح منفصلاً عن ألوان التقييم.</p></section>
 <section class="help-section" id="help-saving"><h3 tabindex="-1">الحفظ ونسخة العمل والتصدير</h3>
@@ -395,7 +404,63 @@ const en=new Map([
 ["أضعف", "Weaker"],
 ["أقوى", "Stronger"],
 ["يتدرّج لون تقييم الراوي من البني البرتقالي عند الضعيف إلى الرمادي في الوسط ثم الأزرق عند الأقوى، بدلاً من تدرّج الأحمر والأخضر. تبقى عبارة التقييم المكتوبة ظاهرة، وهي المرجع الأساسي لفهم التقييم. لا يتغير تقدير الراوي عند تبديل الوضع.", "Narrator assessment colors run from orange-brown for weaker assessments through gray in the middle to blue for stronger assessments, instead of red to green. The written assessment remains visible and is the primary way to interpret it. Switching modes does not change the assessment."],
-["عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالأزرق الفاتح منفصلاً عن ألوان التقييم.", "Hovering highlights the narrator’s paths using the accessible palette while unrelated paths fade. Bronze Madar and light-blue terminal card highlights remain separate from assessment colors."]
+["عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالأزرق الفاتح منفصلاً عن ألوان التقييم.", "Hovering highlights the narrator’s paths using the accessible palette while unrelated paths fade. Bronze Madar and light-blue terminal card highlights remain separate from assessment colors."],
+["نوع الرواية", "Report type"],
+["قبل (الوضع العادي)", "Before (normal)"],
+["بعد (وضع عمى الألوان)", "After (colorblind)"],
+["المعنى", "Meaning"],
+["موصول", "Mawsul (connected)"],
+["أخضر متصل", "Solid green"],
+["أزرق متصل", "Solid blue"],
+["سند متصل ظاهراً بحسب المعلومات المدخلة", "Apparently connected based on entered information"],
+["موقوف", "Mawquf"],
+["أزرق متصل", "Solid blue"],
+["بني ذهبي بشرطة ونقطة متناوبتين", "Golden brown dash-dot"],
+["خبر منسوب إلى غير النبي ﷺ", "Report attributed to someone other than the Prophet ﷺ"],
+["مرسل", "Mursal"],
+["برتقالي متقطع", "Dashed orange"],
+["بنفسجي متقطع", "Dashed purple"],
+["رواية تابعي عن النبي ﷺ دون ذكر الصحابي", "Successor reporting directly from the Prophet ﷺ without a named Companion"],
+["غير محدد", "Unknown"],
+["رمادي منقّط", "Dotted gray"],
+["رمادي داكن منقّط", "Dotted dark gray"],
+["النوع لم يُحدّد بعد", "Type not determined"],
+["ألوان بطاقات الرواة", "Narrator card colors"],
+["قبل (الوضع العادي)", "Before (normal)"],
+["بعد (وضع عمى الألوان)", "After (colorblind)"],
+["المعنى", "Meaning"],
+["برونزي", "Bronze"],
+["برونزي", "Bronze"],
+["أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.", "Top quarter of positive Madar scores; darker bronze means a higher score."],
+["أزرق فاتح بإطار متصل", "Light blue with solid outline"],
+["أزرق فاتح بإطار متقطع", "Light blue with dashed outline"],
+["آخر راوٍ في أي طريق معروض. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.", "Final narrator of any displayed path. The dashed card outline marks an endpoint, not a weak or disconnected report."],
+["أزرق فاتح بإطار برونزي متصل", "Light blue with solid bronze outline"],
+["أزرق فاتح بإطار برونزي متقطع", "Light blue with dashed bronze outline"],
+["راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.", "Narrator is both an endpoint and a high-scoring Madar."],
+["أبيض", "White"],
+["أبيض", "White"],
+["سائر الرواة.", "Other narrators."],
+["أخضر فاتح", "Light green"],
+["أزرق فاتح", "Light blue"],
+["إبراز البطاقات العادية في الطرق المارة بالراوي عند المرور عليه.", "Highlight ordinary cards in the narrator’s related paths when hovering."],
+["تدرّج تقدير الرواة", "Narrator assessment scale"],
+["درجة التقييم", "Assessment level"],
+["قبل (الوضع العادي)", "Before (normal)"],
+["بعد (وضع عمى الألوان)", "After (colorblind)"],
+["المعنى", "Meaning"],
+["أضعف", "Weaker"],
+["أحمر", "Red"],
+["بني برتقالي", "Orange-brown"],
+["نهاية المقياس الأضعف.", "Weaker end of the assessment scale."],
+["وسط التدرج", "Middle of scale"],
+["أصفر مخضر", "Yellow-green"],
+["رمادي", "Gray"],
+["وسط مقياس التقييم.", "Middle of the assessment scale."],
+["أقوى", "Stronger"],
+["أخضر", "Green"],
+["أزرق", "Blue"],
+["نهاية المقياس الأقوى.", "Stronger end of the assessment scale."]
 ]);
 function tr(text) {
  if(!english||typeof text!=='string')return text;
