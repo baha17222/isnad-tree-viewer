@@ -63,7 +63,7 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-line.cb.connected{border-color:#005a9c}
 .help-line.cb.mawquf{height:3px;border:0;background:repeating-linear-gradient(to right,#9c5700 0 10px,transparent 10px 13px,#9c5700 13px 15px,transparent 15px 18px)}
 .help-line.cb.mursal{border-color:#5c357c}.help-line.cb.unknown{border-color:#343434}
-.help-swatch.cb.terminal{border:1px dashed #32678b}.help-swatch.cb.both{border:2px dashed #9a7448}
+.help-swatch.cb.terminal{border:1px dashed #32678b}.help-swatch.cb.both{border:2px dashed #9a7448}.help-swatch.cb.terminal,.help-swatch.cb.both{background:linear-gradient(90deg,hsl(214,52%,97%),hsl(214,52%,74%))!important}
 .help-comparison td{vertical-align:top;min-width:105px}.help-comparison td:last-child{min-width:170px}
 .help-swatch.hover-normal{background:#e1f0e5;border-color:#216755}.help-swatch.hover-cb{background:#e5efff;border-color:#005a9c}
 .help-swatch.assessment-normal.weak{background:hsl(0,66%,39%)}.help-swatch.assessment-normal.middle{background:hsl(72.5,66%,39%)}.help-swatch.assessment-normal.strong{background:hsl(145,66%,39%)}
@@ -79,7 +79,7 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-strength-figure small{display:block;margin-top:.35rem}
 .help-cb-bar{height:10px;border-radius:8px;background:linear-gradient(to right,#a04c00,#797979,#005a9c);flex:1;min-width:70px}
 .help-section h4{font-size:1rem;margin:1.15rem 0 .45rem;color:var(--ink)}
-.help-swatch.madar{background:#e5d2b5;border-color:#9a7448}.help-swatch.terminal{background:#dcefff;border-color:#699bc0}.help-swatch.both{background:#dcefff;border:2px solid #9a7448}
+.help-swatch.madar{background:#e5d2b5;border-color:#9a7448}.help-swatch.terminal{background:linear-gradient(90deg,hsl(207,65%,96%),hsl(207,65%,73%));border-color:#699bc0}.help-swatch.both{background:linear-gradient(90deg,hsl(207,65%,96%),hsl(207,65%,73%));border:2px solid #9a7448}
 .help-page-footer{display:flex;justify-content:flex-end;padding-top:1rem}
 @media(max-width:810px){#helpPage{grid-template-columns:1fr}.help-nav{position:static}.help-nav button{display:inline-block;width:auto}.help-article{padding:1rem}}
 .working-status{color:#e1eee7;flex-basis:100%;text-align:end;overflow-wrap:anywhere}
@@ -88,7 +88,7 @@ body.colorblind .legend span:not(.mawquf):not(.mursal):not(.unknown):not(.madar-
 body.colorblind .legend .mawquf::before{border:0;height:3px;background:repeating-linear-gradient(to right,#9c5700 0 10px,transparent 10px 13px,#9c5700 13px 15px,transparent 15px 18px)}
 body.colorblind .legend .mursal::before{border-color:#5c357c}
 body.colorblind .legend .unknown::before{border-color:#343434}
-body.colorblind .legend .terminal-highlight::before{background:#dcefff;border:1px dashed #32678b}
+body.colorblind .legend .terminal-highlight::before{background:linear-gradient(90deg,hsl(214,52%,97%),hsl(214,52%,74%));border:1px dashed #32678b}
 body.colorblind .route-kind-select.connected{color:#005a9c}body.colorblind .route-kind-select.mawquf{color:#9c5700}body.colorblind .route-kind-select.mursal{color:#5c357c}body.colorblind .route-kind-select.unknown{color:#343434}
 body.colorblind .strength-scale input{background:linear-gradient(to right,#a04c00,#797979,#005a9c)}
 body.colorblind .graph [data-node].path-related:not([data-highlight])>rect{fill:#e5efff;stroke:#005a9c}
@@ -113,7 +113,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 .graph [data-node][data-highlight].path-related>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:2.7}
 .graph [data-node][data-highlight].path-active>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:3.5}
 .legend .madar-highlight::before,.legend .terminal-highlight::before{height:12px;width:17px;border-radius:4px;vertical-align:middle;border:1px solid #9a7448;background:#e5d2b5}
-.legend .terminal-highlight::before{border-color:#699bc0;background:#dcefff}
+.legend .terminal-highlight::before{border-color:#699bc0;background:linear-gradient(90deg,hsl(207,65%,96%),hsl(207,65%,73%))}
 .route.path-related{background:#eaf4ec;border-radius:7px;box-shadow:inset 3px 0 var(--green);padding-inline:.5rem}
 @media(prefers-reduced-motion:reduce){.graph [data-routes]{transition:none}}
 .route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
@@ -167,7 +167,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
       <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
-      <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="terminal-highlight">آخر راوٍ في الطريق</span></div>
+      <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="terminal-highlight">آخر راوٍ · تدرّج العلو والنزول</span></div>
       <section id="madarPanel" class="madar-panel" hidden aria-labelledby="madarHeading">
         <h3 id="madarHeading">مؤشر المدار</h3>
         <p id="madarSummary" class="muted"></p>
@@ -308,16 +308,17 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <section class="help-section" id="help-madar"><h3 tabindex="-1">مؤشر المدار وتفسير الألوان</h3>
 <p>يقيس مؤشر المدار انتشار الحديث في الطرق المعروضة، اعتماداً على نسبة الأسانيد المختلفة التي تمر بالراوي وعدد تلاميذه المباشرين في هذه الطرق. يُعدّ السند المتطابق مرة واحدة، ولا يُحسب النبي ﷺ أو لفظ الجلالة في ترتيب المدارات.</p>
 <p>المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)، ويكون صفراً لمن ليس له تلميذ أو له تلميذ واحد. مثال: راوٍ تمر به نصف الأسانيد وله تلميذان يحصل على 25.</p>
+<h4>تدرّج العلو والنزول</h4><p>يتدرّج لون آخر راوٍ من الأزرق الفاتح للعلو (عدد روابط أقل) إلى الأزرق الأغمق للنزول (عدد روابط أكثر)، نسبةً إلى أقصر وأطول نهاية في الطرق المعروضة. إذا انتهت عدة طرق بالراوي نفسه، تُعرض قيمة أطول طريق إليه. يُحسب عدد الانتقالات بين الأسماء المدخلة دون لفظ الجلالة؛ لا يُفترض وجود رواة محذوفين. إذا تساوت الأطوال ظهر لون فاتح موحّد. لا يدل اللون على صحة الحديث.</p>
 <p>فعّل مؤشر المدار لترى الدرجات على البطاقات وجدول ترتيب الرواة. عند تغيير الطرق المختارة يعاد حساب الدرجات والألوان. الدرجة إحصاء وصفي، لا إثبات لاستقلال الطرق أو حكم على ثقة الراوي أو صحة الحديث.</p>
 <div class="help-table-wrap"><table class="help-table"><thead><tr><th>لون البطاقة</th><th>المعنى</th></tr></thead><tbody>
 <tr><td><span class="help-swatch madar" aria-hidden="true"></span> برونزي</td><td>أعلى 25٪ من الدرجات الموجبة، وتشمل المتعادلين عند الحد؛ الدرجة الأعلى أغمق.</td></tr>
-<tr><td><span class="help-swatch terminal" aria-hidden="true"></span> أزرق فاتح</td><td>آخر راوٍ في أي طريق معروض.</td></tr>
+<tr><td><span class="help-swatch terminal" aria-hidden="true"></span> تدرّج أزرق</td><td>آخر راوٍ في كل طريق؛ الأفتح أقصر سنداً والأغمق أطول سنداً.</td></tr>
 <tr><td><span class="help-swatch both" aria-hidden="true"></span> أزرق بإطار برونزي</td><td>الراوي يجمع بين الصفتين.</td></tr>
 <tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td>بقية الرواة.</td></tr>
 </tbody></table></div>
 </section>
 <section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
-<p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بالأزرق الفاتح مع إطار متقطع.</p>
+<p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار تدرّج بطاقات نهايات الطرق مع إطار متقطع وعدد الروابط المكتوب.</p>
 </section>
 <section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
 <p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
@@ -331,8 +332,8 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <h4>ألوان بطاقات الرواة</h4>
 <div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
 <tr><td><span class="help-swatch madar" aria-hidden="true"></span> برونزي</td><td><span class="help-swatch madar cb" aria-hidden="true"></span> برونزي</td><td>أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.</td></tr>
-<tr><td><span class="help-swatch terminal" aria-hidden="true"></span> أزرق فاتح بإطار متصل</td><td><span class="help-swatch terminal cb" aria-hidden="true"></span> أزرق فاتح بإطار متقطع</td><td>آخر راوٍ في أي طريق معروض. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.</td></tr>
-<tr><td><span class="help-swatch both" aria-hidden="true"></span> أزرق فاتح بإطار برونزي متصل</td><td><span class="help-swatch both cb" aria-hidden="true"></span> أزرق فاتح بإطار برونزي متقطع</td><td>راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.</td></tr>
+<tr><td><span class="help-swatch terminal" aria-hidden="true"></span> تدرّج أزرق بإطار متصل</td><td><span class="help-swatch terminal cb" aria-hidden="true"></span> تدرّج أزرق بإطار متقطع</td><td>الأفتح أقصر سنداً والأغمق أطول سنداً؛ عدد الروابط مكتوب على البطاقة. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.</td></tr>
+<tr><td><span class="help-swatch both" aria-hidden="true"></span> تدرّج أزرق بإطار برونزي متصل</td><td><span class="help-swatch both cb" aria-hidden="true"></span> تدرّج أزرق بإطار برونزي متقطع</td><td>راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.</td></tr>
 <tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td><span class="help-swatch plain cb" aria-hidden="true"></span> أبيض</td><td>سائر الرواة.</td></tr>
 <tr><td><span class="help-swatch hover-normal" aria-hidden="true"></span> أخضر فاتح</td><td><span class="help-swatch hover-cb" aria-hidden="true"></span> أزرق فاتح</td><td>إبراز البطاقات العادية في الطرق المارة بالراوي عند المرور عليه.</td></tr>
 </tbody></table></div>
@@ -343,7 +344,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <tr><td>أقوى</td><td><span class="help-swatch assessment-normal strong" aria-hidden="true"></span> أخضر</td><td><span class="help-swatch assessment-cb strong" aria-hidden="true"></span> أزرق</td><td>نهاية المقياس الأقوى.</td></tr>
 </tbody></table></div>
 <p>يتدرّج لون تقييم الراوي من البني البرتقالي عند الضعيف إلى الرمادي في الوسط ثم الأزرق عند الأقوى، بدلاً من تدرّج الأحمر والأخضر. تبقى عبارة التقييم المكتوبة ظاهرة، وهي المرجع الأساسي لفهم التقييم. لا يتغير تقدير الراوي عند تبديل الوضع.</p>
-<p>عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالأزرق الفاتح منفصلاً عن ألوان التقييم.</p></section>
+<p>عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالتدرّج الأزرق منفصلاً عن ألوان التقييم.</p></section>
 <section class="help-section" id="help-saving"><h3 tabindex="-1">الحفظ ونسخة العمل والتصدير</h3>
 <p>يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.</p>
 <p>اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.</p>
@@ -395,12 +396,12 @@ const en=new Map([
 ["٣. تعديل الرواة والروايات", "3. Edit narrators and reports"],
 ["انقر على بطاقة الراوي لتعديل الاسم أو الطبقة أو التقدير أو الميلاد والوفاة. ادمج الأسماء التي تشير إلى الشخص نفسه عند الحاجة. غيّر نوع الرواية من القائمة بجانب المصدر: موصول، موقوف، مرسل أو غير محدد.", "Click a narrator card to edit the name, generation, assessment, or birth and death dates. Merge names referring to the same person when needed. Change the report type in the source list: connected, mawquf, mursal, or unknown."],
 ["٤. الزمن والمدار", "4. Timeline and madar"],
-["أدخل التواريخ الهجرية لعرض الرواة على محور زمني تقريبي. فعّل مؤشر المدار لعرض ترتيب الرواة بحسب نسبة الأسانيد المميزة المارة بهم وعدد تلاميذهم المباشرين. أعلى ربع من المدارات الموجبة بالبرونزي، وآخر راوٍ في كل طريق بالأزرق الفاتح. المؤشر ليس حكماً على صحة الحديث.", "Enter Hijri dates to position narrators on an approximate timeline. Turn on the Madar index to rank narrators by distinct-chain coverage and direct students. The top quarter of positive madar scores is bronze; the final narrator of each path is light blue. The index is not an authenticity grade."],
+["أدخل التواريخ الهجرية لعرض الرواة على محور زمني تقريبي. فعّل مؤشر المدار لعرض ترتيب الرواة بحسب نسبة الأسانيد المميزة المارة بهم وعدد تلاميذهم المباشرين. أعلى ربع من المدارات الموجبة بالبرونزي، وآخر راوٍ في كل طريق بتدرّج أزرق حسب طول السند. المؤشر ليس حكماً على صحة الحديث.", "Enter Hijri dates to position narrators on an approximate timeline. Turn on the Madar index to rank narrators by distinct-chain coverage and direct students. The top quarter of positive madar scores is bronze; the final narrator of each path is shaded blue by chain length. The index is not an authenticity grade."],
 ["٥. إعدادات العرض", "5. Display settings"],
 ["بدّل بين الحجم الفعلي وملاءمة العرض، أو بين العرض المضغوط والزمني. فعّل وضع عمى الألوان لألوان وأنماط روابط أوضح. بدّل لغة الواجهة دون تغيير نصوص الأسانيد.", "Switch between actual size and fit view, or compact and timeline layouts. Enable colorblind mode for more distinguishable colors and link patterns. Switch interface language without changing your isnad text."],
 ["٦. الحفظ والتصدير", "6. Save and export"],
 ["اربط ملف JSON كنسخة عمل وفعّل الحفظ التلقائي لكتابة التعديلات في الملف نفسه (يتطلب متصفحاً يدعم الوصول للملفات). يحتفظ المتصفح أيضاً بنسخة محلية. نزّل نسخة JSON احتياطية أو افتح مشروعاً سابقاً، وصدّر الشجرة بصيغة SVG أو PNG.", "Link a JSON working file and turn on Autosave to write changes to that same file (requires a browser with file access support). The browser also keeps a local copy. Download a JSON backup or reopen a project, and export the graph as SVG or PNG."],
-['شجرة الإسناد · Isnad Studio','Isnad Studio — Isnad Tree'],['شجرة الإسناد','Isnad Tree'],['مثال حديث الجبن','Cheese hadith example'],['مشروع فارغ','New project'],['حفظ نسخة العمل','Save working copy'],['الحفظ التلقائي: متوقف','Autosave: Off'],['الحفظ التلقائي: مفعّل','Autosave: On'],['تنزيل نسخة JSON','Download JSON copy'],['فتح مشروع','Open project'],['المشروع','Project'],['عنوان الشجرة','Tree title'],['إضافة طريق','Add a path'],['المصدر والموضع','Source and reference'],['نوع الرواية','Report type'],['موصول، موقوف، مرسل، غير محدد','mawsul, mawquf, mursal, unknown'],['اترك الحقل فارغاً للتصنيف التلقائي.','Leave blank for automatic classification.'],['الرواة بالترتيب','Narrators in order'],['اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.','Enter one name per line. Prophetic reports may start or end with the Prophet ﷺ, who is placed at the top automatically. For mawquf reports, start with the compiler and end with the person credited with the report. Classification uses narrator generation; click a narrator to set it.'],['ملاحظة','Note'],['أضف الطريق','Add path'],['إلغاء','Cancel'],['الشجرة','Tree'],['عرض جميع الطرق','Show all paths'],['عرض مضغوط','Compact view'],['عرض زمني','Timeline view'],['تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة','Reduce link crossings and lengths while preserving narrator order'],['إعادة ترتيب الروابط','Reorder links'],['مؤشر المدار','Madar index'],['وضع عمى الألوان','Colorblind mode'],['الحجم الفعلي','Actual size'],['ملاءمة العرض','Fit view'],['تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.','The source of the report appears at the top. Select paths in the source list, or click a narrator to edit or view their paths.'],['موصول','Mawsul (connected)'],['موقوف','Mawquf'],['مرسل','Mursal'],['غير محدد','Unknown'],['موصول ظاهراً','Apparently connected'],['أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد','Top quarter of positive madar scores, including ties'],['أعلى المدارات (25٪)','Top madars (25%)'],['آخر راوٍ في الطريق','Final narrator'],['المؤشر = 100 × نسبة الأسانيد المميزة المارة بالراوي × (1 − 1 ÷ عدد تلاميذه المباشرين). من له تلميذ واحد أو لا تلميذ له يحصل على صفر. تُستبعد الأسانيد المتطابقة من العد. هذا مقياس وصفي للطرق المعروضة، وليس حكما على صحة الرواية أو استقلال الطرق تاريخيا.','Index = 100 × fraction of distinct chains through the narrator × (1 − 1 ÷ direct students). Zero or one student gives a score of zero. Identical chains are counted once. This describes displayed paths, not authenticity or historical independence.'],['الطرق والمصادر','Paths and sources'],['تعديل الراوي','Edit narrator'],['الطرق التي يرد فيها هذا الاسم','Paths containing this narrator'],['عرض الطريق فقط','Show only this path'],['إضافة إلى العرض','Add to view'],['الاسم في جميع الطرق','Name across all paths'],['هذا الاسم للنبي ﷺ، صاحب الخبر','This name refers to the Prophet ﷺ, the source of the report'],['طبقة الراوي','Narrator generation'],['غير محددة','Unknown'],['صحابي','Companion'],['تابعي','Successor'],['تقدير الراوي','Narrator assessment'],['بلا تقدير','No assessment'],['تقدير مخصّص…','Custom assessment…'],['وصف التقدير المخصّص','Custom assessment'],['اختر تقديراً من القائمة واضبط لونه حسب تقديرك.','Choose an assessment and adjust its color.'],['لون التقدير','Assessment color'],['أضعف','Weaker'],['وسط التدرج','Middle of scale'],['أقوى','Stronger'],['تاريخ الميلاد والوفاة (اختياري)','Birth and death dates (optional)'],['سنة الميلاد (هـ)','Birth year (AH)'],['مثال: 35','Example: 35'],['سنة الوفاة (هـ)','Death year (AH)'],['مثال: 110','Example: 110'],['أدخل السنة الهجرية؛ استخدم السالب لما قبل الهجرة (مثال: -20). اترك المجهول فارغاً.','Enter Hijri years; use negative numbers before Hijrah (e.g. -20). Leave unknown dates blank.'],['ادمج مع الراوي الموجود إذا تطابق الاسمان','Merge with an existing narrator if names match'],['حفظ الراوي','Save narrator'],['عرض الطريق','Viewing path'],['الطرق المختارة','Selected paths'],['في العرض','In view'],['عرض هذا الطريق فقط','Show only this path'],['تعديل','Edit'],['حذف','Delete'],['حفظ الطريق','Save path'],['الراوي','Narrator'],['الأسانيد','Chains'],['التلاميذ','Students'],['المؤشر','Index'],['لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.','No narrator branches to more than one direct student in the displayed paths.'],['لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.','No paths selected. Check a path in the list or show all paths.'],['أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.','Add a path or open the cheese hadith example.'],['السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة','Hijri years · approximate positions based on birth and death'],['تغيير نوع الرواية','Change report type'],['حُدِّث نوع الرواية.','Report type updated.'],['حُذف الطريق.','Path deleted.'],['حُفظ الطريق.','Path saved.'],['حُفظ الراوي وحُدِّث تصنيف الطرق.','Narrator saved and paths reclassified.'],['حذف الطريق من المشروع؟','Delete this path from the project?'],['استبدال المشروع المفتوح؟ احفظ نسخة منه أولاً إذا أردت الرجوع إليه.','Replace the open project? Save a copy first if you want to return to it.'],['فُتح مثال حديث الجبن.','Cheese hadith example opened.'],['فُتح مشروع فارغ.','New project opened.'],['فُتح المشروع.','Project opened.'],['أُعيد ترتيب الشجرة لتقليل طول الروابط وتقاطعها.','Tree rearranged to reduce link length and crossings.'],['أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.','Recalculated; the current arrangement is the best one tested.'],['ملف المشروع كبير جداً.','Project file is too large.'],['تعذّرت قراءة ملف JSON.','Could not read the JSON file.'],['لا توجد نسخة عمل مرتبطة. يُحفظ المشروع في المتصفح.','No working file linked. Your project is saved in the browser.'],['حفظ التعديلات في نفس ملف JSON','Save changes to the same JSON file'],['استخدم حفظ نسخة JSON؛ متصفحك لا يدعم الكتابة إلى ملف العمل.','Use Download JSON copy; this browser cannot write to a working file.'],['الحفظ في المتصفح متاح؛ الربط بملف JSON يتطلب متصفح Chrome أو Edge يدعم الوصول للملفات.','Browser saving is available; linking a JSON file requires Chrome or Edge with file access support.'],['نسخة العمل مرتبطة لهذه الجلسة؛ قد يلزم إعادة ربطها بعد إعادة التحميل.','Working file linked for this session; you may need to reconnect after reload.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً أو احفظ نسخة أخرى لتجنب الكتابة فوقه.','Working file changed externally. Reopen it or save another copy to avoid overwriting it.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً قبل الحفظ.','Working file changed externally. Reopen it before saving.'],['تعذر استعادة ارتباط ملف العمل. اربطه مجدداً عند الحفظ.','Could not restore the working file link. Reconnect it when saving.'],['لم يُمنح إذن الكتابة.','Write permission was not granted.'],['تحقق من إذن الكتابة؛ النسخة في المتصفح محفوظة.','Check write permission; the browser copy is saved.'],['تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.','Browser save failed. Save a project copy.'],['تعذّر تصدير PNG. جرّب تصدير SVG أو عرض طريق واحد.','PNG export failed. Try SVG or display one path.'],['تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.','Local copy could not be opened; the example was loaded.'],['أدخل اسم الراوي.','Enter a narrator name.'],['هذا الاسم موجود. فعّل خيار الدمج أو اختر اسماً مميزاً.','This name already exists. Enable merging or choose a distinct name.'],['طبقتا الراويين مختلفتان. اختر طبقة الراوي الذي تريد الدمج معه.','The generations differ. Select the generation of the narrator you want to merge with.'],['تواريخ الراويين مختلفة. وحّد التواريخ قبل الدمج.','The dates differ. Reconcile the dates before merging.'],['لا يمكن أن تسبق الوفاة الميلاد.','Death cannot precede birth.'],['أدخل سنة هجرية صحيحة (السالب قبل الهجرة)، أو اتركها فارغة.','Enter a valid Hijri year (negative before Hijrah), or leave blank.'],['يجب أن يكون النبي ﷺ في أول السند أو آخره.','The Prophet ﷺ must be at the beginning or end of the chain.'],['تؤدي هذه الأسماء وترتيبها إلى حلقة في الإسناد. راجع ترتيب الرواة أو ميّز بين الأسماء المتشابهة.','These names and their order create a cycle. Check the order or distinguish similar names.'],['تعذّر فتح المشروع. اختر ملف JSON من شجرة الإسناد، بحد أقصى 200 طريق.','Cannot open project. Choose an Isnad Studio JSON file with up to 200 paths.'],['تعذّرت قراءة طبقات الرواة من ملف المشروع.','Could not read narrator generations.'],['تعذّر قراءة تقديرات الرواة من ملف المشروع.','Could not read narrator assessments.'],['تعذّرت قراءة تواريخ الرواة؛ تأكد من ترتيب الميلاد والوفاة.','Could not read narrator dates; check birth and death order.'],['أدخل مصدراً واسمين إلى 60 اسماً في كل طريق. الحد الأقصى للاسم 160 حرفاً.','Enter a source and 2–60 names per path. Names may contain up to 160 characters.'],['اكتب موصول أو موقوف أو مرسل أو غير محدد، أو اترك الحقل فارغاً.','Enter mawsul, mawquf, mursal, unknown, or leave blank.'],['متروك','Abandoned (matruk)'],['ضعيف جدا','Very weak'],['ضعيف','Weak'],['سيئ الحفظ','Poor memory'],['يخطئ','Makes errors'],['صدوق يهم','Truthful, makes mistakes'],['مقبول','Acceptable'],['صدوق','Truthful'],['جيد الحفظ','Good memory'],['ثقة','Reliable (thiqah)'],['ثقة ثبت','Highly reliable'],['ناحية الأحمر','Weaker end'],['ناحية الأخضر','Stronger end'],
+['شجرة الإسناد · Isnad Studio','Isnad Studio — Isnad Tree'],['شجرة الإسناد','Isnad Tree'],['مثال حديث الجبن','Cheese hadith example'],['مشروع فارغ','New project'],['حفظ نسخة العمل','Save working copy'],['الحفظ التلقائي: متوقف','Autosave: Off'],['الحفظ التلقائي: مفعّل','Autosave: On'],['تنزيل نسخة JSON','Download JSON copy'],['فتح مشروع','Open project'],['المشروع','Project'],['عنوان الشجرة','Tree title'],['إضافة طريق','Add a path'],['المصدر والموضع','Source and reference'],['نوع الرواية','Report type'],['موصول، موقوف، مرسل، غير محدد','mawsul, mawquf, mursal, unknown'],['اترك الحقل فارغاً للتصنيف التلقائي.','Leave blank for automatic classification.'],['الرواة بالترتيب','Narrators in order'],['اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.','Enter one name per line. Prophetic reports may start or end with the Prophet ﷺ, who is placed at the top automatically. For mawquf reports, start with the compiler and end with the person credited with the report. Classification uses narrator generation; click a narrator to set it.'],['ملاحظة','Note'],['أضف الطريق','Add path'],['إلغاء','Cancel'],['الشجرة','Tree'],['عرض جميع الطرق','Show all paths'],['عرض مضغوط','Compact view'],['عرض زمني','Timeline view'],['تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة','Reduce link crossings and lengths while preserving narrator order'],['إعادة ترتيب الروابط','Reorder links'],['مؤشر المدار','Madar index'],['وضع عمى الألوان','Colorblind mode'],['الحجم الفعلي','Actual size'],['ملاءمة العرض','Fit view'],['تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.','The source of the report appears at the top. Select paths in the source list, or click a narrator to edit or view their paths.'],['موصول','Mawsul (connected)'],['موقوف','Mawquf'],['مرسل','Mursal'],['غير محدد','Unknown'],['موصول ظاهراً','Apparently connected'],['أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد','Top quarter of positive madar scores, including ties'],['أعلى المدارات (25٪)','Top madars (25%)'],['آخر راوٍ · تدرّج العلو والنزول','Final narrator · ʿuluww / nuzūl'],['المؤشر = 100 × نسبة الأسانيد المميزة المارة بالراوي × (1 − 1 ÷ عدد تلاميذه المباشرين). من له تلميذ واحد أو لا تلميذ له يحصل على صفر. تُستبعد الأسانيد المتطابقة من العد. هذا مقياس وصفي للطرق المعروضة، وليس حكما على صحة الرواية أو استقلال الطرق تاريخيا.','Index = 100 × fraction of distinct chains through the narrator × (1 − 1 ÷ direct students). Zero or one student gives a score of zero. Identical chains are counted once. This describes displayed paths, not authenticity or historical independence.'],['الطرق والمصادر','Paths and sources'],['تعديل الراوي','Edit narrator'],['الطرق التي يرد فيها هذا الاسم','Paths containing this narrator'],['عرض الطريق فقط','Show only this path'],['إضافة إلى العرض','Add to view'],['الاسم في جميع الطرق','Name across all paths'],['هذا الاسم للنبي ﷺ، صاحب الخبر','This name refers to the Prophet ﷺ, the source of the report'],['طبقة الراوي','Narrator generation'],['غير محددة','Unknown'],['صحابي','Companion'],['تابعي','Successor'],['تقدير الراوي','Narrator assessment'],['بلا تقدير','No assessment'],['تقدير مخصّص…','Custom assessment…'],['وصف التقدير المخصّص','Custom assessment'],['اختر تقديراً من القائمة واضبط لونه حسب تقديرك.','Choose an assessment and adjust its color.'],['لون التقدير','Assessment color'],['أضعف','Weaker'],['وسط التدرج','Middle of scale'],['أقوى','Stronger'],['تاريخ الميلاد والوفاة (اختياري)','Birth and death dates (optional)'],['سنة الميلاد (هـ)','Birth year (AH)'],['مثال: 35','Example: 35'],['سنة الوفاة (هـ)','Death year (AH)'],['مثال: 110','Example: 110'],['أدخل السنة الهجرية؛ استخدم السالب لما قبل الهجرة (مثال: -20). اترك المجهول فارغاً.','Enter Hijri years; use negative numbers before Hijrah (e.g. -20). Leave unknown dates blank.'],['ادمج مع الراوي الموجود إذا تطابق الاسمان','Merge with an existing narrator if names match'],['حفظ الراوي','Save narrator'],['عرض الطريق','Viewing path'],['الطرق المختارة','Selected paths'],['في العرض','In view'],['عرض هذا الطريق فقط','Show only this path'],['تعديل','Edit'],['حذف','Delete'],['حفظ الطريق','Save path'],['الراوي','Narrator'],['الأسانيد','Chains'],['التلاميذ','Students'],['المؤشر','Index'],['لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.','No narrator branches to more than one direct student in the displayed paths.'],['لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.','No paths selected. Check a path in the list or show all paths.'],['أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.','Add a path or open the cheese hadith example.'],['السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة','Hijri years · approximate positions based on birth and death'],['تغيير نوع الرواية','Change report type'],['حُدِّث نوع الرواية.','Report type updated.'],['حُذف الطريق.','Path deleted.'],['حُفظ الطريق.','Path saved.'],['حُفظ الراوي وحُدِّث تصنيف الطرق.','Narrator saved and paths reclassified.'],['حذف الطريق من المشروع؟','Delete this path from the project?'],['استبدال المشروع المفتوح؟ احفظ نسخة منه أولاً إذا أردت الرجوع إليه.','Replace the open project? Save a copy first if you want to return to it.'],['فُتح مثال حديث الجبن.','Cheese hadith example opened.'],['فُتح مشروع فارغ.','New project opened.'],['فُتح المشروع.','Project opened.'],['أُعيد ترتيب الشجرة لتقليل طول الروابط وتقاطعها.','Tree rearranged to reduce link length and crossings.'],['أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.','Recalculated; the current arrangement is the best one tested.'],['ملف المشروع كبير جداً.','Project file is too large.'],['تعذّرت قراءة ملف JSON.','Could not read the JSON file.'],['لا توجد نسخة عمل مرتبطة. يُحفظ المشروع في المتصفح.','No working file linked. Your project is saved in the browser.'],['حفظ التعديلات في نفس ملف JSON','Save changes to the same JSON file'],['استخدم حفظ نسخة JSON؛ متصفحك لا يدعم الكتابة إلى ملف العمل.','Use Download JSON copy; this browser cannot write to a working file.'],['الحفظ في المتصفح متاح؛ الربط بملف JSON يتطلب متصفح Chrome أو Edge يدعم الوصول للملفات.','Browser saving is available; linking a JSON file requires Chrome or Edge with file access support.'],['نسخة العمل مرتبطة لهذه الجلسة؛ قد يلزم إعادة ربطها بعد إعادة التحميل.','Working file linked for this session; you may need to reconnect after reload.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً أو احفظ نسخة أخرى لتجنب الكتابة فوقه.','Working file changed externally. Reopen it or save another copy to avoid overwriting it.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً قبل الحفظ.','Working file changed externally. Reopen it before saving.'],['تعذر استعادة ارتباط ملف العمل. اربطه مجدداً عند الحفظ.','Could not restore the working file link. Reconnect it when saving.'],['لم يُمنح إذن الكتابة.','Write permission was not granted.'],['تحقق من إذن الكتابة؛ النسخة في المتصفح محفوظة.','Check write permission; the browser copy is saved.'],['تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.','Browser save failed. Save a project copy.'],['تعذّر تصدير PNG. جرّب تصدير SVG أو عرض طريق واحد.','PNG export failed. Try SVG or display one path.'],['تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.','Local copy could not be opened; the example was loaded.'],['أدخل اسم الراوي.','Enter a narrator name.'],['هذا الاسم موجود. فعّل خيار الدمج أو اختر اسماً مميزاً.','This name already exists. Enable merging or choose a distinct name.'],['طبقتا الراويين مختلفتان. اختر طبقة الراوي الذي تريد الدمج معه.','The generations differ. Select the generation of the narrator you want to merge with.'],['تواريخ الراويين مختلفة. وحّد التواريخ قبل الدمج.','The dates differ. Reconcile the dates before merging.'],['لا يمكن أن تسبق الوفاة الميلاد.','Death cannot precede birth.'],['أدخل سنة هجرية صحيحة (السالب قبل الهجرة)، أو اتركها فارغة.','Enter a valid Hijri year (negative before Hijrah), or leave blank.'],['يجب أن يكون النبي ﷺ في أول السند أو آخره.','The Prophet ﷺ must be at the beginning or end of the chain.'],['تؤدي هذه الأسماء وترتيبها إلى حلقة في الإسناد. راجع ترتيب الرواة أو ميّز بين الأسماء المتشابهة.','These names and their order create a cycle. Check the order or distinguish similar names.'],['تعذّر فتح المشروع. اختر ملف JSON من شجرة الإسناد، بحد أقصى 200 طريق.','Cannot open project. Choose an Isnad Studio JSON file with up to 200 paths.'],['تعذّرت قراءة طبقات الرواة من ملف المشروع.','Could not read narrator generations.'],['تعذّر قراءة تقديرات الرواة من ملف المشروع.','Could not read narrator assessments.'],['تعذّرت قراءة تواريخ الرواة؛ تأكد من ترتيب الميلاد والوفاة.','Could not read narrator dates; check birth and death order.'],['أدخل مصدراً واسمين إلى 60 اسماً في كل طريق. الحد الأقصى للاسم 160 حرفاً.','Enter a source and 2–60 names per path. Names may contain up to 160 characters.'],['اكتب موصول أو موقوف أو مرسل أو غير محدد، أو اترك الحقل فارغاً.','Enter mawsul, mawquf, mursal, unknown, or leave blank.'],['متروك','Abandoned (matruk)'],['ضعيف جدا','Very weak'],['ضعيف','Weak'],['سيئ الحفظ','Poor memory'],['يخطئ','Makes errors'],['صدوق يهم','Truthful, makes mistakes'],['مقبول','Acceptable'],['صدوق','Truthful'],['جيد الحفظ','Good memory'],['ثقة','Reliable (thiqah)'],['ثقة ثبت','Highly reliable'],['ناحية الأحمر','Weaker end'],['ناحية الأخضر','Stronger end'],
 ["محتويات الدليل", "Guide contents"],
 ["محتويات الدليل", "Guide contents"],
 ["البدء وإنشاء مشروع", "Getting started"],
@@ -454,18 +455,24 @@ const en=new Map([
 ["يقيس مؤشر المدار انتشار الحديث في الطرق المعروضة، اعتماداً على نسبة الأسانيد المختلفة التي تمر بالراوي وعدد تلاميذه المباشرين في هذه الطرق. يُعدّ السند المتطابق مرة واحدة، ولا يُحسب النبي ﷺ أو لفظ الجلالة في ترتيب المدارات.", "The Madar index describes dissemination in the displayed paths using the fraction of distinct chains passing through a narrator and the number of direct students in those paths. Identical chains count once; the Prophet ﷺ and divine source are excluded from the ranking."],
 ["المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)، ويكون صفراً لمن ليس له تلميذ أو له تلميذ واحد. مثال: راوٍ تمر به نصف الأسانيد وله تلميذان يحصل على 25.", "Index = 100 × distinct-chain fraction × (1 − 1 ÷ direct students). A narrator with zero or one student scores zero. Example: a narrator in half the chains with two direct students scores 25."],
 ["فعّل مؤشر المدار لترى الدرجات على البطاقات وجدول ترتيب الرواة. عند تغيير الطرق المختارة يعاد حساب الدرجات والألوان. الدرجة إحصاء وصفي، لا إثبات لاستقلال الطرق أو حكم على ثقة الراوي أو صحة الحديث.", "Enable Madar index to display scores on cards and a ranked table. Changing the selected paths recalculates scores and colors. The score is descriptive, not proof of independent transmission, narrator reliability, or hadith authenticity."],
+["تدرّج العلو والنزول", "ʿUluww and nuzūl gradient"],
+["تدرّج أزرق", "Blue gradient"],
+["آخر راوٍ في كل طريق؛ الأفتح أقصر سنداً والأغمق أطول سنداً.", "Final narrator of each path; lighter means shorter, darker means longer."],
+["العلو", "ʿUluww"],
+["النزول", "Nuzūl"],
+["يتدرّج لون آخر راوٍ من الأزرق الفاتح للعلو (عدد روابط أقل) إلى الأزرق الأغمق للنزول (عدد روابط أكثر)، نسبةً إلى أقصر وأطول نهاية في الطرق المعروضة. إذا انتهت عدة طرق بالراوي نفسه، تُعرض قيمة أطول طريق إليه. يُحسب عدد الانتقالات بين الأسماء المدخلة دون لفظ الجلالة؛ لا يُفترض وجود رواة محذوفين. إذا تساوت الأطوال ظهر لون فاتح موحّد. لا يدل اللون على صحة الحديث.", "Terminal cards range from pale blue for ʿuluww (fewer links) to deeper blue for nuzūl (more links), relative to the shortest and longest displayed endpoints. If several paths end at the same narrator, the longest path to that narrator determines the shade and count. Links are counted between entered names, excluding the divine source; missing narrators are not inferred. Equal lengths use the same pale blue. This is not an authenticity grade."],
 ["لون البطاقة", "Card color"],
 ["المعنى", "Meaning"],
 ["برونزي", "Bronze"],
 ["أعلى 25٪ من الدرجات الموجبة، وتشمل المتعادلين عند الحد؛ الدرجة الأعلى أغمق.", "Top 25% of positive scores, including cutoff ties; higher scores are darker."],
 ["أزرق فاتح", "Light blue"],
-["آخر راوٍ في أي طريق معروض.", "Final narrator of any displayed path."],
+
 ["أزرق بإطار برونزي", "Blue with bronze outline"],
 ["الراوي يجمع بين الصفتين.", "Narrator satisfies both conditions."],
 ["أبيض", "White"],
 ["بقية الرواة.", "Other narrators."],
 ["اللغة وإمكانية القراءة", "Language and accessibility"],
-["بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بالأزرق الفاتح مع إطار متقطع.", "Switch between Arabic and English at the top of the page; narrator names, sources and entered text remain unchanged. Enable Colorblind mode for alternative link colors and patterns, with a dashed outline around light-blue terminal cards."],
+["بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار تدرّج بطاقات نهايات الطرق مع إطار متقطع وعدد الروابط المكتوب.", "Switch between Arabic and English at the top of the page; narrator names, sources and entered text remain unchanged. Enable Colorblind mode for alternative link colors and patterns, with dashed outlines and written link counts on terminal cards."],
 ["الحفظ ونسخة العمل والتصدير", "Saving, working copies and export"],
 ["يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.", "The app keeps a browser-local copy after committed edits. This copy stays on the same device; clearing browser data or switching devices may lose it, so download a JSON backup."],
 ["اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.", "Click Open project to choose an existing JSON file. Click Save working copy to select a file if none is linked, or update the same file if one is linked. Turn on Autosave to write committed edits to that file without new downloads. Turn it off to save manually."],
@@ -491,13 +498,19 @@ const en=new Map([
 ["غير محدد", "Unknown"],
 ["رمادي داكن منقّط", "Dotted dark gray"],
 ["ألوان بطاقات الرواة", "Narrator card colors"],
+["تدرّج العلو والنزول", "ʿUluww and nuzūl gradient"],
+["تدرّج أزرق", "Blue gradient"],
+["آخر راوٍ في كل طريق؛ الأفتح أقصر سنداً والأغمق أطول سنداً.", "Final narrator of each path; lighter means shorter, darker means longer."],
+["العلو", "ʿUluww"],
+["النزول", "Nuzūl"],
+["يتدرّج لون آخر راوٍ من الأزرق الفاتح للعلو (عدد روابط أقل) إلى الأزرق الأغمق للنزول (عدد روابط أكثر)، نسبةً إلى أقصر وأطول نهاية في الطرق المعروضة. إذا انتهت عدة طرق بالراوي نفسه، تُعرض قيمة أطول طريق إليه. يُحسب عدد الانتقالات بين الأسماء المدخلة دون لفظ الجلالة؛ لا يُفترض وجود رواة محذوفين. إذا تساوت الأطوال ظهر لون فاتح موحّد. لا يدل اللون على صحة الحديث.", "Terminal cards range from pale blue for ʿuluww (fewer links) to deeper blue for nuzūl (more links), relative to the shortest and longest displayed endpoints. If several paths end at the same narrator, the longest path to that narrator determines the shade and count. Links are counted between entered names, excluding the divine source; missing narrators are not inferred. Equal lengths use the same pale blue. This is not an authenticity grade."],
 ["لون البطاقة", "Card color"],
 ["المعنى", "Meaning"],
 ["برونزي", "Bronze"],
 ["أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.", "Top quarter of positive Madar scores; darker bronze means a higher score."],
-["أزرق فاتح بإطار متقطع", "Light blue with dashed outline"],
-["آخر راوٍ في أي طريق معروض. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.", "Final narrator of any displayed path. The dashed card outline marks an endpoint, not a weak or disconnected report."],
-["أزرق فاتح بإطار برونزي متقطع", "Light blue with dashed bronze outline"],
+["تدرّج أزرق بإطار متقطع", "Blue gradient with dashed outline"],
+["الأفتح أقصر سنداً والأغمق أطول سنداً؛ عدد الروابط مكتوب على البطاقة. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.", "Lighter blue means fewer links; darker blue means more. Each card shows the link count. The dashed outline marks an endpoint, not a weak or disconnected report."],
+["تدرّج أزرق بإطار برونزي متقطع", "Blue gradient with dashed bronze outline"],
 ["راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.", "Narrator is both an endpoint and a high-scoring Madar."],
 ["أبيض", "White"],
 ["سائر الرواة.", "Other narrators."],
@@ -505,7 +518,7 @@ const en=new Map([
 ["أضعف", "Weaker"],
 ["أقوى", "Stronger"],
 ["يتدرّج لون تقييم الراوي من البني البرتقالي عند الضعيف إلى الرمادي في الوسط ثم الأزرق عند الأقوى، بدلاً من تدرّج الأحمر والأخضر. تبقى عبارة التقييم المكتوبة ظاهرة، وهي المرجع الأساسي لفهم التقييم. لا يتغير تقدير الراوي عند تبديل الوضع.", "Narrator assessment colors run from orange-brown for weaker assessments through gray in the middle to blue for stronger assessments, instead of red to green. The written assessment remains visible and is the primary way to interpret it. Switching modes does not change the assessment."],
-["عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالأزرق الفاتح منفصلاً عن ألوان التقييم.", "Hovering highlights the narrator’s paths using the accessible palette while unrelated paths fade. Bronze Madar and light-blue terminal card highlights remain separate from assessment colors."],
+["عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالتدرّج الأزرق منفصلاً عن ألوان التقييم.", "Hovering highlights the narrator’s paths using the accessible palette while unrelated paths fade. Bronze Madar and blue-gradient terminal card highlights remain separate from assessment colors."],
 ["نوع الرواية", "Report type"],
 ["قبل (الوضع العادي)", "Before (normal)"],
 ["بعد (وضع عمى الألوان)", "After (colorblind)"],
@@ -533,11 +546,11 @@ const en=new Map([
 ["برونزي", "Bronze"],
 ["برونزي", "Bronze"],
 ["أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.", "Top quarter of positive Madar scores; darker bronze means a higher score."],
-["أزرق فاتح بإطار متصل", "Light blue with solid outline"],
-["أزرق فاتح بإطار متقطع", "Light blue with dashed outline"],
-["آخر راوٍ في أي طريق معروض. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.", "Final narrator of any displayed path. The dashed card outline marks an endpoint, not a weak or disconnected report."],
-["أزرق فاتح بإطار برونزي متصل", "Light blue with solid bronze outline"],
-["أزرق فاتح بإطار برونزي متقطع", "Light blue with dashed bronze outline"],
+["تدرّج أزرق بإطار متصل", "Blue gradient with solid outline"],
+["تدرّج أزرق بإطار متقطع", "Blue gradient with dashed outline"],
+["الأفتح أقصر سنداً والأغمق أطول سنداً؛ عدد الروابط مكتوب على البطاقة. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.", "Lighter blue means fewer links; darker blue means more. Each card shows the link count. The dashed outline marks an endpoint, not a weak or disconnected report."],
+["تدرّج أزرق بإطار برونزي متصل", "Blue gradient with solid bronze outline"],
+["تدرّج أزرق بإطار برونزي متقطع", "Blue gradient with dashed bronze outline"],
 ["راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.", "Narrator is both an endpoint and a high-scoring Madar."],
 ["أبيض", "White"],
 ["أبيض", "White"],
@@ -1105,15 +1118,33 @@ function madarHighlights(madar) {
     return [s.name,{fill:`hsl(37, 45%, ${95-17*t}%)`,stroke:`hsl(33, 40%, ${58-15*t}%)`}];
   }));
 }
-function terminalNames(entries,metadata) {
-  return new Set(entries.map(([,route])=>sourceOrder(route.chain,metadata)[0]));
+// Nuzul measures recorded transmission links, not graph depth or dates.
+function terminalLengths(entries,metadata) {
+  const lengths=new Map();
+  for(const [,route] of entries) {
+    const chain=sourceOrder(route.chain,metadata).filter(name=>!isAllahName(name));
+    if(!chain.length) continue;
+    const name=chain[0], count=chain.length-1;
+    lengths.set(name,Math.max(lengths.get(name)??0,count));
+  }
+  const counts=[...lengths.values()];
+  const min=counts.length?Math.min(...counts):0, max=counts.length?Math.max(...counts):0;
+  return {lengths,min,max};
 }
+function terminalColor(count,min,max) {
+  const t=max===min?0:(count-min)/(max-min);
+  // A sequential blue palette with increasing darkness, readable dark text.
+  return colorblind
+    ? `hsl(214, 52%, ${97-23*t}%)`
+    : `hsl(207, 65%, ${96-23*t}%)`;
+}
+const terminalCountLabel=count=>english?`Links: ${count}`:`عدد الروابط: ${count}`;
 function makeDrawing(entries,previousLayout=null) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   if (!nodes.size) return null;
   const madar=calculateMadar(entries,project.narratorRoles);
   const highlights=madarHighlights(madar);
-  const terminals=terminalNames(entries,project.narratorRoles);
+  const {lengths:terminals,min:shortest,max:longest}=terminalLengths(entries,project.narratorRoles);
   for(const n of nodes.values()) {
     n.dates=n.divine?null:datesOf(n.name);
     n.year=dateYear(n.dates);
@@ -1131,7 +1162,8 @@ function makeDrawing(entries,previousLayout=null) {
     node.dateText=dateLabel(node.dates);
     const stat=madar.stats.get(node.name);
     node.madarText=madarEnabled&&stat?(english?'Madar: ':'مدار: ')+madarScore(stat):'';
-    node.width = Math.ceil(Math.max(112,textWidth(node.name,17,true)+30,assessmentWidth,node.dateText?textWidth(node.dateText,12)+30:0,node.madarText?textWidth(node.madarText,12,true)+30:0));
+    node.terminalText=terminals.has(node.name)?terminalCountLabel(terminals.get(node.name)):'';
+    node.width = Math.ceil(Math.max(112,node.terminalText?textWidth(node.terminalText,12,true)+30:0,textWidth(node.name,17,true)+30,assessmentWidth,node.dateText?textWidth(node.dateText,12)+30:0,node.madarText?textWidth(node.madarText,12,true)+30:0));
     add(node);
   }
   for (const edge of edges.values()) {
@@ -1143,7 +1175,7 @@ function makeDrawing(entries,previousLayout=null) {
     }
     edge.points.push(edge.to);
   }
-  const gap = 18, padding = 30, halfHeight=(hasDates?32:21)+(madarEnabled?11:0), rowStep=(hasDates?88:68)+(madarEnabled?22:0), axisSpace=timeline?108:0;
+  const gap = 18, padding = 30, halfHeight=(hasDates?32:21)+(madarEnabled?11:0)+(terminals.size?10:0), rowStep=(hasDates?88:68)+(madarEnabled?22:0)+(terminals.size?20:0), axisSpace=timeline?108:0;
   const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout);
   const heading = entries.length===1 ? entries[0][1].source : project.title || tr('شجرة الإسناد');
   const sources = entries.map(([i,r]) => ({
@@ -1151,7 +1183,8 @@ function makeDrawing(entries,previousLayout=null) {
     chain:r.chain, note:r.note, kind:r.kind
   }));
   const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding+axisSpace));
-  const firstRowY = (hasStrengths ? 158 : 130)+(timeline?30:hasDates?12:0);
+  const terminalSpace=terminals.size?27:0;
+  const firstRowY = (hasStrengths ? 158 : 130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0);
   const shift = (width-left-layoutRight+axisSpace)/2;
   rows.forEach((row,rank) => {
     row.forEach(node => {
@@ -1164,6 +1197,12 @@ function makeDrawing(entries,previousLayout=null) {
     return svgText(tr(labels[kind]),x-12,82,english?11:15)
       + `<path d="M${x+43} 77 h32" stroke="${colors[kind]}" stroke-width="3"${dashes[kind]}/>`;
   }).join('');
+  const terminalLegend=terminals.size?(
+    svgText(tr('العلو'),width/2-125,111,12)+svgText(tr('النزول'),width/2+125,111,12)
+    +svgText(String(shortest),width/2-81,111,12)+svgText(String(longest),width/2+81,111,12)
+    +`<rect x="${width/2-63}" y="99" width="126" height="13" rx="4" fill="url(#terminal-gradient)" stroke="#32678b"${colorblind?' stroke-dasharray="5 3"':''}/>`
+  ):'';
+  const terminalStops=[shortest,longest].map((n,i)=>`<stop offset="${100*i}%" stop-color="${terminalColor(n,shortest,longest)}"/>`).join('');
   const markers = Object.entries(colors).map(([kind,color]) =>
     `<marker id="arrow-${kind}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`).join('');
   const links = [...edges.values()].map(edge => [...edge.types].map((kind,index) => {
@@ -1183,13 +1222,13 @@ function makeDrawing(entries,previousLayout=null) {
   const strengthStops = [0,25,50,75,100].map(score =>
     `<stop offset="${score}%" stop-color="${strengthColor(score)}"/>`).join('');
   const strengthLegend = hasStrengths
-    ? svgText(tr('تقدير الراوي'),width/2+120,111,14)
-      + svgText(tr('أضعف'),width/2-112,111,12) + svgText(tr('أقوى'),width/2+61,111,12)
-      + `<rect x="${width/2-89}" y="103" width="129" height="8" rx="4" fill="url(#strength-gradient)"/>`
+    ? svgText(tr('تقدير الراوي'),width/2+120,111+terminalSpace,14)
+      + svgText(tr('أضعف'),width/2-112,111+terminalSpace,12) + svgText(tr('أقوى'),width/2+61,111+terminalSpace,12)
+      + `<rect x="${width/2-89}" y="${103+terminalSpace}" width="129" height="8" rx="4" fill="url(#strength-gradient)"/>`
     : '';
   const axis=timeline ? (() => {
     const x=90, end=firstRowY+(rows.length-1)*rowStep;
-    let result=svgText(tr('السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة'),width/2,hasStrengths?140:112,13,{color:'#52665b'})
+    let result=svgText(tr('السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة'),width/2,(hasStrengths?140:112)+terminalSpace,13,{color:'#52665b'})
       +`<path d="M${x} ${firstRowY} V${end}" stroke="#a6b8af" stroke-width="1.5"/>`;
     for(let i=0;i<rows.length;i++) {
       const y=firstRowY+i*rowStep, year=Math.round(timeline.origin+i*timeline.step);
@@ -1202,7 +1241,7 @@ function makeDrawing(entries,previousLayout=null) {
   const boxes = orderedNodes.map((node,index) => {
     const {x,y,assessment} = node;
     const hasDate=!!node.dateText;
-    const contentY=y-(node.madarText?11:0);
+    const contentY=y-(node.madarText?11:0)-(node.terminalText?10:0);
     const nameY=hasDates?(assessment||hasDate?contentY-10:contentY+6):contentY+(assessment?0:6);
     const badgeY=hasDates?(hasDate?contentY+6:contentY+14):contentY+16;
     const strengthBadge = assessment
@@ -1210,16 +1249,17 @@ function makeDrawing(entries,previousLayout=null) {
         + svgText(tr(assessment.label),x+8,badgeY,12,{bold:true,color:strengthColor(assessment.tone)})
       : '';
     const dates=hasDate?svgText(node.dateText,x,assessment?contentY+23:contentY+14,12,{color:'#52665b'}):'';
-    const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7,12,{bold:true,color:'#6b4a2b'}):'';
+    const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7-(node.terminalText?20:0),12,{bold:true,color:'#6b4a2b'}):'';
     const high=highlights.get(node.name), terminal=terminals.has(node.name);
     // A node can be the last narrator of one path and a branching point in
     // another: keep the blue fill and show its bronze rank on the outline.
-    const fill=terminal?'#dcefff':high?.fill??'#fff';
+    const fill=terminal?terminalColor(terminals.get(node.name),shortest,longest):high?.fill??'#fff';
     const stroke=high?.stroke??(terminal?(colorblind?'#32678b':'#699bc0'):'#acbdb0');
     const marked=terminal||high;
     const highlightAttrs=marked?` data-highlight="${terminal&&high?'both':terminal?'terminal':'madar'}" style="--highlight-fill:${fill};--highlight-stroke:${stroke}"`:'';
+    const terminalBadge=terminal?svgText(node.terminalText,x,y+halfHeight-7,12,{bold:true,color:'#18362e'}):'';
     return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${terminal&&high?2.8:1.6}"`:''}/>`
-      + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + madarBadge + '</g>';
+      + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + madarBadge + terminalBadge + '</g>';
   }).join('');
   const graphHeight = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
   let y = graphHeight+34;
@@ -1249,13 +1289,13 @@ function makeDrawing(entries,previousLayout=null) {
     if (source.note) addWrapped(source.note.split(' '),14,'#52665b');
   }
   const height = y+30;
-  const base = `<defs>${markers}<linearGradient id="strength-gradient">${strengthStops}</linearGradient></defs>`
-    + svgText(heading,width/2,47,26,{bold:true}) + legend + strengthLegend + axis + links + boxes;
+  const base = `<defs>${markers}<linearGradient id="strength-gradient">${strengthStops}</linearGradient><linearGradient id="terminal-gradient">${terminalStops}</linearGradient></defs>`
+    + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + axis + links + boxes;
   function svg(includeSources) {
     const h = includeSources ? height : graphHeight;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}${includeSources?bibliography:''}</svg>`;
   }
-  return {svg,width,height,layout,madar,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
+  return {svg,width,height,layout,madar,terminals,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
 }
 
 function element(tag,text,className) {
@@ -1443,7 +1483,7 @@ function render(refineLayout=false) {
       node.setAttribute('tabindex','0');
       node.setAttribute('role','button');
       const assessment = displayedAssessment(name);
-      node.setAttribute('aria-label',tr('بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:'')));
+      node.setAttribute('aria-label',tr('بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:''))+(drawing.terminals.has(name)?'. '+terminalCountLabel(drawing.terminals.get(name)):''));
       node.addEventListener('click',()=>openNode(name));
       node.addEventListener('keydown',event=>{
         if (event.key==='Enter' || event.key===' ') {event.preventDefault(); openNode(name);}
