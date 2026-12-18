@@ -9,14 +9,26 @@
 header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header h1{margin:0;font-size:1.65rem}header p{margin:.35rem 0 0;color:#c9ded1;font-size:.85rem}header button{color:var(--ink)}
 main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
-.help-dialog{max-width:min(94vw,660px);max-height:88vh;padding:0;overflow:hidden}
-.help-header,.help-footer{padding:.9rem 1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-.help-header{border-bottom:1px solid var(--line)}.help-footer{border-top:1px solid var(--line);justify-content:flex-end}
-.help-header button{font-size:1.2rem;padding:.1rem .6rem;line-height:1.4}
-.help-content{padding:.5rem 1.15rem;max-height:calc(88vh - 126px);overflow:auto;overscroll-behavior:contain}
-.help-content section{border-bottom:1px solid var(--line);padding:.7rem 0}
-.help-content section:last-child{border-bottom:0}.help-content h3{font-size:.94rem;margin:0 0 .3rem;color:var(--green)}
-.help-content p{font-size:.88rem;line-height:1.65;margin:0;color:var(--ink)}
+body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:none}
+#helpPage{max-width:1280px;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:1.1rem;margin:auto}
+.help-nav{padding:1rem;position:sticky;top:1rem}
+.help-nav h2{margin-bottom:.6rem}.help-nav button{display:block;text-align:start;width:100%;margin:.15rem 0;border:0;background:transparent;padding:.55rem .65rem;font-size:.88rem}
+.help-nav button:hover,.help-nav button:focus-visible{background:#edf4ed}
+.help-article{padding:clamp(1rem,3vw,2.2rem);min-width:0}
+.help-page-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+.help-page-header h2{font-size:1.6rem}.help-page-header p{margin:.45rem 0 0;color:var(--muted)}
+.help-section{padding:1.25rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.help-section h3{font-size:1.18rem;color:var(--green);margin:0 0 .7rem}
+.help-section p{line-height:1.8;margin:.65rem 0;font-size:.97rem}
+.help-example{background:#f3f5ec;border:1px solid var(--line);border-radius:8px;padding:1rem;line-height:1.8;font:inherit;white-space:pre-wrap}
+.help-table-wrap{overflow-x:auto;margin:1rem 0}.help-table{width:100%;border-collapse:collapse;text-align:start;font-size:.88rem;line-height:1.6}
+.help-table th,.help-table td{padding:.65rem .7rem;border-bottom:1px solid var(--line);text-align:start}.help-table th{background:#edf4ed}
+.help-line{display:inline-block;width:25px;vertical-align:middle;border-top:3px solid #216755;margin-inline-end:.35rem}
+.help-line.mawquf{border-color:#315c9b}.help-line.mursal{border-top:3px dashed #985315}.help-line.unknown{border-top:3px dotted #65736d}
+.help-swatch{display:inline-block;width:18px;height:14px;vertical-align:middle;border:1px solid #acbdb0;border-radius:3px;margin-inline-end:.4rem;background:white}
+.help-swatch.madar{background:#d9c4ef;border-color:#9671c3}.help-swatch.terminal{background:#dcefff;border-color:#699bc0}.help-swatch.both{background:#dcefff;border:2px solid #9671c3}
+.help-page-footer{display:flex;justify-content:flex-end;padding-top:1rem}
+@media(max-width:810px){#helpPage{grid-template-columns:1fr}.help-nav{position:static}.help-nav button{display:inline-block;width:auto}.help-article{padding:1rem}}
 .working-status{color:#e1eee7;flex-basis:100%;text-align:end;overflow-wrap:anywhere}
 #autosaveToggle[aria-pressed="true"],#colorblindToggle[aria-pressed="true"]{background:#dcefff;color:#163e63;border-color:#699bc0}
 body.colorblind .legend span:not(.mawquf):not(.mursal):not(.unknown):not(.madar-highlight):not(.terminal-highlight)::before{border-color:#005a9c}
@@ -65,14 +77,14 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <header>
   <div><h1>شجرة الإسناد</h1><p lang="en" dir="ltr">Isnad Studio</p></div>
   <div class="actions">
-    <button id="languageToggle" lang="en">English</button><button id="helpButton" aria-haspopup="dialog" aria-controls="helpDialog">كيفية الاستخدام</button><button id="example">مثال حديث الجبن</button><button id="newProject">مشروع فارغ</button>
+    <button id="languageToggle" lang="en">English</button><button id="helpButton" aria-controls="helpPage">كيفية الاستخدام</button><button id="example">مثال حديث الجبن</button><button id="newProject">مشروع فارغ</button>
     <button id="saveProject">حفظ نسخة العمل</button><button id="autosaveToggle" aria-pressed="false">الحفظ التلقائي: متوقف</button>
     <button id="saveCopy">تنزيل نسخة JSON</button><button id="openProject">فتح مشروع</button>
     <small id="workingStatus" role="status" class="working-status"></small>
     <input id="projectFile" type="file" accept=".json,application/json" hidden>
   </div>
 </header>
-<main>
+<main id="studioView">
   <aside class="panel">
     <div class="pad">
       <h2>المشروع</h2>
@@ -154,18 +166,84 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
     <div class="actions"><button class="primary">حفظ الراوي</button><button type="button" id="cancelNode">إلغاء</button></div>
   </form>
 </dialog>
-<dialog id="helpDialog" class="help-dialog" aria-labelledby="helpHeading">
-  <div class="help-header"><h2 id="helpHeading">كيفية الاستخدام</h2><button type="button" id="closeHelpTop" aria-label="إغلاق">×</button></div>
-  <div class="help-content">
-    <section><h3>١. إنشاء الشجرة</h3><p>ابدأ بمشروع فارغ أو جرّب المثال. اكتب عنوان الحديث، ثم أضف المصدر ورقم الحديث وأسماء الرواة (اسم واحد في كل سطر). تُدمج الأسماء المتطابقة تلقائياً، ويظهر النبي ﷺ في الأعلى.</p></section>
-    <section><h3>٢. استعراض الطرق</h3><p>حدّد مربعات الاختيار في قائمة الطرق لعرض ما تريد. اعرض طريقاً منفرداً أو أضف طرقاً أخرى. مرّر المؤشر على راوٍ لإبراز جميع أسانيده المعروضة. استخدم إعادة ترتيب الروابط لتقليل التقاطعات والأطوال.</p></section>
-    <section><h3>٣. تعديل الرواة والروايات</h3><p>انقر على بطاقة الراوي لتعديل الاسم أو الطبقة أو التقدير أو الميلاد والوفاة. ادمج الأسماء التي تشير إلى الشخص نفسه عند الحاجة. غيّر نوع الرواية من القائمة بجانب المصدر: موصول، موقوف، مرسل أو غير محدد.</p></section>
-    <section><h3>٤. الزمن والمدار</h3><p>أدخل التواريخ الهجرية لعرض الرواة على محور زمني تقريبي. فعّل مؤشر المدار لعرض ترتيب الرواة بحسب نسبة الأسانيد المميزة المارة بهم وعدد تلاميذهم المباشرين. أعلى ربع من المدارات الموجبة بالبنفسجي، وآخر راوٍ في كل طريق بالأزرق الفاتح. المؤشر ليس حكماً على صحة الحديث.</p></section>
-    <section><h3>٥. إعدادات العرض</h3><p>بدّل بين الحجم الفعلي وملاءمة العرض، أو بين العرض المضغوط والزمني. فعّل وضع عمى الألوان لألوان وأنماط روابط أوضح. بدّل لغة الواجهة دون تغيير نصوص الأسانيد.</p></section>
-    <section><h3>٦. الحفظ والتصدير</h3><p>اربط ملف JSON كنسخة عمل وفعّل الحفظ التلقائي لكتابة التعديلات في الملف نفسه (يتطلب متصفحاً يدعم الوصول للملفات). يحتفظ المتصفح أيضاً بنسخة محلية. نزّل نسخة JSON احتياطية أو افتح مشروعاً سابقاً، وصدّر الشجرة بصيغة SVG أو PNG.</p></section>
-  </div>
-  <div class="help-footer"><button type="button" id="closeHelp" class="primary">إغلاق</button></div>
-</dialog>
+<main id="helpPage" class="help-page" aria-labelledby="helpHeading" hidden>
+<nav class="help-nav panel" aria-label="محتويات الدليل"><h2>محتويات الدليل</h2>
+<button type="button" data-help-target="help-start">البدء وإنشاء مشروع</button>
+<button type="button" data-help-target="help-paths">الطرق والمصادر</button>
+<button type="button" data-help-target="help-types">أنواع الرواية والروابط</button>
+<button type="button" data-help-target="help-narrators">بطاقات الرواة والجرح والتعديل</button>
+<button type="button" data-help-target="help-timeline">الخط الزمني وترتيب الروابط</button>
+<button type="button" data-help-target="help-madar">مؤشر المدار وتفسير الألوان</button>
+<button type="button" data-help-target="help-display">اللغة وإمكانية القراءة</button>
+<button type="button" data-help-target="help-saving">الحفظ ونسخة العمل والتصدير</button>
+<button type="button" data-help-target="help-troubleshooting">حل المشكلات والحدود</button>
+</nav>
+<article class="help-article panel">
+<div class="help-page-header"><div><h2 id="helpHeading" tabindex="-1">كيفية الاستخدام</h2><p>دليل شجرة الإسناد</p></div><button class="primary" id="backToProject">العودة إلى المشروع</button></div>
+<section class="help-section" id="help-start"><h3 tabindex="-1">البدء وإنشاء مشروع</h3>
+<p>اختر مشروعاً فارغاً لتحليل حديث جديد، أو افتح مثال حديث الجبن للتدرّب. اكتب عنوان الحديث في حقل عنوان الشجرة.</p>
+<p>أضف طريقاً لكل سند ورد في مصدر. أدخل عنوان المصدر ورقم الحديث أو الجزء والصفحة، ثم اكتب أسماء الرواة بالترتيب. سجّل اختلاف الألفاظ أو العلل أو أي تنبيه في خانة الملاحظة.</p>
+<p>ضع اسماً واحداً في كل سطر، دون عبارات التحديث مثل حدثنا وعن. يمكن إدخال الحديث المرفوع من النبي ﷺ إلى المخرّج أو بالعكس؛ يضعه البرنامج في الأعلى تلقائياً. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.</p>
+<p>مثال على تنسيق الإدخال (أسماء من سند في مسند أحمد):</p>
+<pre class="help-example" dir="rtl" lang="ar">رسول الله ﷺ
+أبو الدرداء
+جبير بن نفير
+زيد بن أرطاة
+عبد الرحمن بن يزيد بن جابر
+يحيى بن حمزة
+إسحاق بن عيسى
+أحمد بن حنبل</pre>
+</section>
+<section class="help-section" id="help-paths"><h3 tabindex="-1">الطرق والمصادر</h3>
+<p>بعد الضغط على أضف الطريق، تظهر الشجرة وقائمة الطرق. يمكنك تعديل المصدر أو السند أو نوع الرواية أو الملاحظة، أو حذف الطريق بعد التأكيد.</p>
+<p>لعرض طريق واحد اضغط عرض هذا الطريق فقط. حدّد مربعات في العرض للطرق الأخرى لإضافتها إلى الشجرة نفسها. اضغط عرض جميع الطرق لاستعادتها. عنوان المصدر يظهر عند عرض طريق واحد، وتظهر أسماء الطرق المختارة فوق الشجرة.</p>
+<p>مرّر مؤشر الفأرة على بطاقة راوٍ لتظهر جميع الأسانيد المعروضة التي تمر به، وتخفت العقد والروابط غير المرتبطة. يؤدي الانتقال بالتركيز من لوحة المفاتيح إلى إبراز مماثل.</p>
+</section>
+<section class="help-section" id="help-types"><h3 tabindex="-1">أنواع الرواية والروابط</h3>
+<p>اختر نوع الرواية عند إدخال الطريق أو من القائمة بجانب المصدر. اترك النوع فارغاً لاستخدام التصنيف التلقائي حسب طبقة الراوي المتصل بالنبي ﷺ؛ صحّح النوع يدوياً عند الحاجة. هذا التصنيف وصف للسند وليس حكماً بصحته.</p>
+<div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط العادي</th><th>المعنى</th></tr></thead><tbody>
+<tr><td>موصول</td><td><span class="help-line connected" aria-hidden="true"></span> أخضر متصل</td><td>سند متصل ظاهراً بحسب المعلومات المدخلة</td></tr>
+<tr><td>موقوف</td><td><span class="help-line mawquf" aria-hidden="true"></span> أزرق متصل</td><td>خبر منسوب إلى غير النبي ﷺ</td></tr>
+<tr><td>مرسل</td><td><span class="help-line mursal" aria-hidden="true"></span> برتقالي متقطع</td><td>رواية تابعي عن النبي ﷺ دون ذكر الصحابي</td></tr>
+<tr><td>غير محدد</td><td><span class="help-line unknown" aria-hidden="true"></span> رمادي منقّط</td><td>النوع لم يُحدّد بعد</td></tr>
+</tbody></table></div>
+</section>
+<section class="help-section" id="help-narrators"><h3 tabindex="-1">بطاقات الرواة والجرح والتعديل</h3>
+<p>انقر على بطاقة راوٍ لفتح نافذة التعديل. غيّر اسمه في كل الطرق، أو حدّد طبقته (صحابي، تابعي، غير محددة). تعرض القائمة الطرق التي ورد فيها اسمه، ويمكنك عزل طريق منها أو إضافته إلى العرض.</p>
+<p>يُدمج تطابق الأسماء حرفياً عند رسم الشجرة، وليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة فقط بعد التحقق من أنها للشخص نفسه؛ ميّز بين المتشابهين. عند تغيير اسم إلى اسم موجود، فعّل خيار الدمج إذا تحققت من التطابق.</p>
+<p>اختر تقييماً مثل ثقة أو صدوق أو ضعيف، أو أدخل تقييماً مخصّصاً. اضبط لون التقدير من شريط أضعف إلى أقوى. تُعرض العبارة ولونها في البطاقة، ولا يحسب البرنامج صحة الحديث تلقائياً.</p>
+</section>
+<section class="help-section" id="help-timeline"><h3 tabindex="-1">الخط الزمني وترتيب الروابط</h3>
+<p>افتح بطاقة الراوي وأدخل سنة الميلاد أو الوفاة بالهجري عند معرفتها. استخدم السالب لما قبل الهجرة (مثلاً -20)، واترك المجهول خالياً. لا تخمّن تاريخاً لراوٍ مبهم.</p>
+<p>يُرتّب العرض الزمني البطاقات تقريبياً حسب التاريخ المتاح، أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب السند ومنع التداخل. ليس موضع البطاقة تاريخاً للسماع. بدّل إلى العرض المضغوط لإزالة المحور الزمني.</p>
+<p>اضغط إعادة ترتيب الروابط لتجربة ترتيبات تقلّل طول الروابط وتقاطعها. يمكن تكرار ذلك؛ يحتفظ البرنامج بالترتيب الأفضل الذي وجده وفق المقياس المستخدم، دون ضمان الحل الأمثل لكل شجرة. بدّل بين ملاءمة العرض والحجم الفعلي للقراءة أو التمرير.</p>
+</section>
+<section class="help-section" id="help-madar"><h3 tabindex="-1">مؤشر المدار وتفسير الألوان</h3>
+<p>يقيس مؤشر المدار انتشار الحديث في الطرق المعروضة، اعتماداً على نسبة الأسانيد المختلفة التي تمر بالراوي وعدد تلاميذه المباشرين في هذه الطرق. يُعدّ السند المتطابق مرة واحدة، ولا يُحسب النبي ﷺ أو لفظ الجلالة في ترتيب المدارات.</p>
+<p>المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)، ويكون صفراً لمن ليس له تلميذ أو له تلميذ واحد. مثال: راوٍ تمر به نصف الأسانيد وله تلميذان يحصل على 25.</p>
+<p>فعّل مؤشر المدار لترى الدرجات على البطاقات وجدول ترتيب الرواة. عند تغيير الطرق المختارة يعاد حساب الدرجات والألوان. الدرجة إحصاء وصفي، لا إثبات لاستقلال الطرق أو حكم على ثقة الراوي أو صحة الحديث.</p>
+<div class="help-table-wrap"><table class="help-table"><thead><tr><th>لون البطاقة</th><th>المعنى</th></tr></thead><tbody>
+<tr><td><span class="help-swatch madar" aria-hidden="true"></span> بنفسجي</td><td>أعلى 25٪ من الدرجات الموجبة، وتشمل المتعادلين عند الحد؛ الدرجة الأعلى أغمق.</td></tr>
+<tr><td><span class="help-swatch terminal" aria-hidden="true"></span> أزرق فاتح</td><td>آخر راوٍ في أي طريق معروض.</td></tr>
+<tr><td><span class="help-swatch both" aria-hidden="true"></span> أزرق بإطار بنفسجي</td><td>الراوي يجمع بين الصفتين.</td></tr>
+<tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td>بقية الرواة.</td></tr>
+</tbody></table></div>
+</section>
+<section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
+<p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بلون أصفر فاتح وإطار متقطع بدلاً من الأزرق.</p>
+</section>
+<section class="help-section" id="help-saving"><h3 tabindex="-1">الحفظ ونسخة العمل والتصدير</h3>
+<p>يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.</p>
+<p>اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.</p>
+<p>يتطلب الحفظ المباشر متصفحاً يدعم الوصول للملفات مثل Chrome أو Edge وإذن الكتابة. قد تحتاج إلى إعادة منح الإذن بعد إعادة التحميل. إذا تغيّر ملف العمل خارج البرنامج فأعد فتحه أو احفظ ملفاً آخر لتجنب فقدان التعديلات.</p>
+<p>اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن التصدير الطرق والمصادر والملاحظات الخاصة بالعرض الحالي.</p>
+</section>
+<section class="help-section" id="help-troubleshooting"><h3 tabindex="-1">حل المشكلات والحدود</h3>
+<p>إذا ظهر راوٍ مرتين بسبب اختلاف الاسم أو الكنية فراجع هويته وادمج الاسمين عند التأكد. إذا ظهر خطأ حلقة في الإسناد فراجع ترتيب الرواة أو ميّز أسماء الأشخاص المختلفين.</p>
+<p>يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في الطريق الواحد. للحفاظ على سهولة القراءة، اعرض مجموعة طرق أصغر عند ازدحام الشجرة.</p>
+<p>البرنامج أداة لتنظيم الأسانيد وتحليلها بصرياً. تبقى مراجعة النصوص وتوثيق الرواة ودراسة العلل والحكم على الروايات من مسؤولية الباحث.</p>
+</section>
+<div class="help-page-footer"><button type="button" id="backToProjectBottom" class="primary">العودة إلى المشروع</button></div></article></main>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -185,7 +263,81 @@ const en=new Map([
 ["بدّل بين الحجم الفعلي وملاءمة العرض، أو بين العرض المضغوط والزمني. فعّل وضع عمى الألوان لألوان وأنماط روابط أوضح. بدّل لغة الواجهة دون تغيير نصوص الأسانيد.", "Switch between actual size and fit view, or compact and timeline layouts. Enable colorblind mode for more distinguishable colors and link patterns. Switch interface language without changing your isnad text."],
 ["٦. الحفظ والتصدير", "6. Save and export"],
 ["اربط ملف JSON كنسخة عمل وفعّل الحفظ التلقائي لكتابة التعديلات في الملف نفسه (يتطلب متصفحاً يدعم الوصول للملفات). يحتفظ المتصفح أيضاً بنسخة محلية. نزّل نسخة JSON احتياطية أو افتح مشروعاً سابقاً، وصدّر الشجرة بصيغة SVG أو PNG.", "Link a JSON working file and turn on Autosave to write changes to that same file (requires a browser with file access support). The browser also keeps a local copy. Download a JSON backup or reopen a project, and export the graph as SVG or PNG."],
-['شجرة الإسناد · Isnad Studio','Isnad Studio — Isnad Tree'],['شجرة الإسناد','Isnad Tree'],['مثال حديث الجبن','Cheese hadith example'],['مشروع فارغ','New project'],['حفظ نسخة العمل','Save working copy'],['الحفظ التلقائي: متوقف','Autosave: Off'],['الحفظ التلقائي: مفعّل','Autosave: On'],['تنزيل نسخة JSON','Download JSON copy'],['فتح مشروع','Open project'],['المشروع','Project'],['عنوان الشجرة','Tree title'],['إضافة طريق','Add a path'],['المصدر والموضع','Source and reference'],['نوع الرواية','Report type'],['موصول، موقوف، مرسل، غير محدد','mawsul, mawquf, mursal, unknown'],['اترك الحقل فارغاً للتصنيف التلقائي.','Leave blank for automatic classification.'],['الرواة بالترتيب','Narrators in order'],['اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.','Enter one name per line. Prophetic reports may start or end with the Prophet ﷺ, who is placed at the top automatically. For mawquf reports, start with the compiler and end with the person credited with the report. Classification uses narrator generation; click a narrator to set it.'],['ملاحظة','Note'],['أضف الطريق','Add path'],['إلغاء','Cancel'],['الشجرة','Tree'],['عرض جميع الطرق','Show all paths'],['عرض مضغوط','Compact view'],['عرض زمني','Timeline view'],['تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة','Reduce link crossings and lengths while preserving narrator order'],['إعادة ترتيب الروابط','Reorder links'],['مؤشر المدار','Madar index'],['وضع عمى الألوان','Colorblind mode'],['الحجم الفعلي','Actual size'],['ملاءمة العرض','Fit view'],['تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.','The source of the report appears at the top. Select paths in the source list, or click a narrator to edit or view their paths.'],['موصول','Mawsul (connected)'],['موقوف','Mawquf'],['مرسل','Mursal'],['غير محدد','Unknown'],['موصول ظاهراً','Apparently connected'],['أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد','Top quarter of positive madar scores, including ties'],['أعلى المدارات (25٪)','Top madars (25%)'],['آخر راوٍ في الطريق','Final narrator'],['المؤشر = 100 × نسبة الأسانيد المميزة المارة بالراوي × (1 − 1 ÷ عدد تلاميذه المباشرين). من له تلميذ واحد أو لا تلميذ له يحصل على صفر. تُستبعد الأسانيد المتطابقة من العد. هذا مقياس وصفي للطرق المعروضة، وليس حكما على صحة الرواية أو استقلال الطرق تاريخيا.','Index = 100 × fraction of distinct chains through the narrator × (1 − 1 ÷ direct students). Zero or one student gives a score of zero. Identical chains are counted once. This describes displayed paths, not authenticity or historical independence.'],['الطرق والمصادر','Paths and sources'],['تعديل الراوي','Edit narrator'],['الطرق التي يرد فيها هذا الاسم','Paths containing this narrator'],['عرض الطريق فقط','Show only this path'],['إضافة إلى العرض','Add to view'],['الاسم في جميع الطرق','Name across all paths'],['هذا الاسم للنبي ﷺ، صاحب الخبر','This name refers to the Prophet ﷺ, the source of the report'],['طبقة الراوي','Narrator generation'],['غير محددة','Unknown'],['صحابي','Companion'],['تابعي','Successor'],['تقدير الراوي','Narrator assessment'],['بلا تقدير','No assessment'],['تقدير مخصّص…','Custom assessment…'],['وصف التقدير المخصّص','Custom assessment'],['اختر تقديراً من القائمة واضبط لونه حسب تقديرك.','Choose an assessment and adjust its color.'],['لون التقدير','Assessment color'],['أضعف','Weaker'],['وسط التدرج','Middle of scale'],['أقوى','Stronger'],['تاريخ الميلاد والوفاة (اختياري)','Birth and death dates (optional)'],['سنة الميلاد (هـ)','Birth year (AH)'],['مثال: 35','Example: 35'],['سنة الوفاة (هـ)','Death year (AH)'],['مثال: 110','Example: 110'],['أدخل السنة الهجرية؛ استخدم السالب لما قبل الهجرة (مثال: -20). اترك المجهول فارغاً.','Enter Hijri years; use negative numbers before Hijrah (e.g. -20). Leave unknown dates blank.'],['ادمج مع الراوي الموجود إذا تطابق الاسمان','Merge with an existing narrator if names match'],['حفظ الراوي','Save narrator'],['عرض الطريق','Viewing path'],['الطرق المختارة','Selected paths'],['في العرض','In view'],['عرض هذا الطريق فقط','Show only this path'],['تعديل','Edit'],['حذف','Delete'],['حفظ الطريق','Save path'],['الراوي','Narrator'],['الأسانيد','Chains'],['التلاميذ','Students'],['المؤشر','Index'],['لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.','No narrator branches to more than one direct student in the displayed paths.'],['لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.','No paths selected. Check a path in the list or show all paths.'],['أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.','Add a path or open the cheese hadith example.'],['السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة','Hijri years · approximate positions based on birth and death'],['تغيير نوع الرواية','Change report type'],['حُدِّث نوع الرواية.','Report type updated.'],['حُذف الطريق.','Path deleted.'],['حُفظ الطريق.','Path saved.'],['حُفظ الراوي وحُدِّث تصنيف الطرق.','Narrator saved and paths reclassified.'],['حذف الطريق من المشروع؟','Delete this path from the project?'],['استبدال المشروع المفتوح؟ احفظ نسخة منه أولاً إذا أردت الرجوع إليه.','Replace the open project? Save a copy first if you want to return to it.'],['فُتح مثال حديث الجبن.','Cheese hadith example opened.'],['فُتح مشروع فارغ.','New project opened.'],['فُتح المشروع.','Project opened.'],['أُعيد ترتيب الشجرة لتقليل طول الروابط وتقاطعها.','Tree rearranged to reduce link length and crossings.'],['أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.','Recalculated; the current arrangement is the best one tested.'],['ملف المشروع كبير جداً.','Project file is too large.'],['تعذّرت قراءة ملف JSON.','Could not read the JSON file.'],['لا توجد نسخة عمل مرتبطة. يُحفظ المشروع في المتصفح.','No working file linked. Your project is saved in the browser.'],['حفظ التعديلات في نفس ملف JSON','Save changes to the same JSON file'],['استخدم حفظ نسخة JSON؛ متصفحك لا يدعم الكتابة إلى ملف العمل.','Use Download JSON copy; this browser cannot write to a working file.'],['الحفظ في المتصفح متاح؛ الربط بملف JSON يتطلب متصفح Chrome أو Edge يدعم الوصول للملفات.','Browser saving is available; linking a JSON file requires Chrome or Edge with file access support.'],['نسخة العمل مرتبطة لهذه الجلسة؛ قد يلزم إعادة ربطها بعد إعادة التحميل.','Working file linked for this session; you may need to reconnect after reload.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً أو احفظ نسخة أخرى لتجنب الكتابة فوقه.','Working file changed externally. Reopen it or save another copy to avoid overwriting it.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً قبل الحفظ.','Working file changed externally. Reopen it before saving.'],['تعذر استعادة ارتباط ملف العمل. اربطه مجدداً عند الحفظ.','Could not restore the working file link. Reconnect it when saving.'],['لم يُمنح إذن الكتابة.','Write permission was not granted.'],['تحقق من إذن الكتابة؛ النسخة في المتصفح محفوظة.','Check write permission; the browser copy is saved.'],['تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.','Browser save failed. Save a project copy.'],['تعذّر تصدير PNG. جرّب تصدير SVG أو عرض طريق واحد.','PNG export failed. Try SVG or display one path.'],['تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.','Local copy could not be opened; the example was loaded.'],['أدخل اسم الراوي.','Enter a narrator name.'],['هذا الاسم موجود. فعّل خيار الدمج أو اختر اسماً مميزاً.','This name already exists. Enable merging or choose a distinct name.'],['طبقتا الراويين مختلفتان. اختر طبقة الراوي الذي تريد الدمج معه.','The generations differ. Select the generation of the narrator you want to merge with.'],['تواريخ الراويين مختلفة. وحّد التواريخ قبل الدمج.','The dates differ. Reconcile the dates before merging.'],['لا يمكن أن تسبق الوفاة الميلاد.','Death cannot precede birth.'],['أدخل سنة هجرية صحيحة (السالب قبل الهجرة)، أو اتركها فارغة.','Enter a valid Hijri year (negative before Hijrah), or leave blank.'],['يجب أن يكون النبي ﷺ في أول السند أو آخره.','The Prophet ﷺ must be at the beginning or end of the chain.'],['تؤدي هذه الأسماء وترتيبها إلى حلقة في الإسناد. راجع ترتيب الرواة أو ميّز بين الأسماء المتشابهة.','These names and their order create a cycle. Check the order or distinguish similar names.'],['تعذّر فتح المشروع. اختر ملف JSON من شجرة الإسناد، بحد أقصى 200 طريق.','Cannot open project. Choose an Isnad Studio JSON file with up to 200 paths.'],['تعذّرت قراءة طبقات الرواة من ملف المشروع.','Could not read narrator generations.'],['تعذّر قراءة تقديرات الرواة من ملف المشروع.','Could not read narrator assessments.'],['تعذّرت قراءة تواريخ الرواة؛ تأكد من ترتيب الميلاد والوفاة.','Could not read narrator dates; check birth and death order.'],['أدخل مصدراً واسمين إلى 60 اسماً في كل طريق. الحد الأقصى للاسم 160 حرفاً.','Enter a source and 2–60 names per path. Names may contain up to 160 characters.'],['اكتب موصول أو موقوف أو مرسل أو غير محدد، أو اترك الحقل فارغاً.','Enter mawsul, mawquf, mursal, unknown, or leave blank.'],['متروك','Abandoned (matruk)'],['ضعيف جدا','Very weak'],['ضعيف','Weak'],['سيئ الحفظ','Poor memory'],['يخطئ','Makes errors'],['صدوق يهم','Truthful, makes mistakes'],['مقبول','Acceptable'],['صدوق','Truthful'],['جيد الحفظ','Good memory'],['ثقة','Reliable (thiqah)'],['ثقة ثبت','Highly reliable'],['ناحية الأحمر','Weaker end'],['ناحية الأخضر','Stronger end']
+['شجرة الإسناد · Isnad Studio','Isnad Studio — Isnad Tree'],['شجرة الإسناد','Isnad Tree'],['مثال حديث الجبن','Cheese hadith example'],['مشروع فارغ','New project'],['حفظ نسخة العمل','Save working copy'],['الحفظ التلقائي: متوقف','Autosave: Off'],['الحفظ التلقائي: مفعّل','Autosave: On'],['تنزيل نسخة JSON','Download JSON copy'],['فتح مشروع','Open project'],['المشروع','Project'],['عنوان الشجرة','Tree title'],['إضافة طريق','Add a path'],['المصدر والموضع','Source and reference'],['نوع الرواية','Report type'],['موصول، موقوف، مرسل، غير محدد','mawsul, mawquf, mursal, unknown'],['اترك الحقل فارغاً للتصنيف التلقائي.','Leave blank for automatic classification.'],['الرواة بالترتيب','Narrators in order'],['اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.','Enter one name per line. Prophetic reports may start or end with the Prophet ﷺ, who is placed at the top automatically. For mawquf reports, start with the compiler and end with the person credited with the report. Classification uses narrator generation; click a narrator to set it.'],['ملاحظة','Note'],['أضف الطريق','Add path'],['إلغاء','Cancel'],['الشجرة','Tree'],['عرض جميع الطرق','Show all paths'],['عرض مضغوط','Compact view'],['عرض زمني','Timeline view'],['تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة','Reduce link crossings and lengths while preserving narrator order'],['إعادة ترتيب الروابط','Reorder links'],['مؤشر المدار','Madar index'],['وضع عمى الألوان','Colorblind mode'],['الحجم الفعلي','Actual size'],['ملاءمة العرض','Fit view'],['تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.','The source of the report appears at the top. Select paths in the source list, or click a narrator to edit or view their paths.'],['موصول','Mawsul (connected)'],['موقوف','Mawquf'],['مرسل','Mursal'],['غير محدد','Unknown'],['موصول ظاهراً','Apparently connected'],['أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد','Top quarter of positive madar scores, including ties'],['أعلى المدارات (25٪)','Top madars (25%)'],['آخر راوٍ في الطريق','Final narrator'],['المؤشر = 100 × نسبة الأسانيد المميزة المارة بالراوي × (1 − 1 ÷ عدد تلاميذه المباشرين). من له تلميذ واحد أو لا تلميذ له يحصل على صفر. تُستبعد الأسانيد المتطابقة من العد. هذا مقياس وصفي للطرق المعروضة، وليس حكما على صحة الرواية أو استقلال الطرق تاريخيا.','Index = 100 × fraction of distinct chains through the narrator × (1 − 1 ÷ direct students). Zero or one student gives a score of zero. Identical chains are counted once. This describes displayed paths, not authenticity or historical independence.'],['الطرق والمصادر','Paths and sources'],['تعديل الراوي','Edit narrator'],['الطرق التي يرد فيها هذا الاسم','Paths containing this narrator'],['عرض الطريق فقط','Show only this path'],['إضافة إلى العرض','Add to view'],['الاسم في جميع الطرق','Name across all paths'],['هذا الاسم للنبي ﷺ، صاحب الخبر','This name refers to the Prophet ﷺ, the source of the report'],['طبقة الراوي','Narrator generation'],['غير محددة','Unknown'],['صحابي','Companion'],['تابعي','Successor'],['تقدير الراوي','Narrator assessment'],['بلا تقدير','No assessment'],['تقدير مخصّص…','Custom assessment…'],['وصف التقدير المخصّص','Custom assessment'],['اختر تقديراً من القائمة واضبط لونه حسب تقديرك.','Choose an assessment and adjust its color.'],['لون التقدير','Assessment color'],['أضعف','Weaker'],['وسط التدرج','Middle of scale'],['أقوى','Stronger'],['تاريخ الميلاد والوفاة (اختياري)','Birth and death dates (optional)'],['سنة الميلاد (هـ)','Birth year (AH)'],['مثال: 35','Example: 35'],['سنة الوفاة (هـ)','Death year (AH)'],['مثال: 110','Example: 110'],['أدخل السنة الهجرية؛ استخدم السالب لما قبل الهجرة (مثال: -20). اترك المجهول فارغاً.','Enter Hijri years; use negative numbers before Hijrah (e.g. -20). Leave unknown dates blank.'],['ادمج مع الراوي الموجود إذا تطابق الاسمان','Merge with an existing narrator if names match'],['حفظ الراوي','Save narrator'],['عرض الطريق','Viewing path'],['الطرق المختارة','Selected paths'],['في العرض','In view'],['عرض هذا الطريق فقط','Show only this path'],['تعديل','Edit'],['حذف','Delete'],['حفظ الطريق','Save path'],['الراوي','Narrator'],['الأسانيد','Chains'],['التلاميذ','Students'],['المؤشر','Index'],['لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.','No narrator branches to more than one direct student in the displayed paths.'],['لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.','No paths selected. Check a path in the list or show all paths.'],['أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.','Add a path or open the cheese hadith example.'],['السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة','Hijri years · approximate positions based on birth and death'],['تغيير نوع الرواية','Change report type'],['حُدِّث نوع الرواية.','Report type updated.'],['حُذف الطريق.','Path deleted.'],['حُفظ الطريق.','Path saved.'],['حُفظ الراوي وحُدِّث تصنيف الطرق.','Narrator saved and paths reclassified.'],['حذف الطريق من المشروع؟','Delete this path from the project?'],['استبدال المشروع المفتوح؟ احفظ نسخة منه أولاً إذا أردت الرجوع إليه.','Replace the open project? Save a copy first if you want to return to it.'],['فُتح مثال حديث الجبن.','Cheese hadith example opened.'],['فُتح مشروع فارغ.','New project opened.'],['فُتح المشروع.','Project opened.'],['أُعيد ترتيب الشجرة لتقليل طول الروابط وتقاطعها.','Tree rearranged to reduce link length and crossings.'],['أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.','Recalculated; the current arrangement is the best one tested.'],['ملف المشروع كبير جداً.','Project file is too large.'],['تعذّرت قراءة ملف JSON.','Could not read the JSON file.'],['لا توجد نسخة عمل مرتبطة. يُحفظ المشروع في المتصفح.','No working file linked. Your project is saved in the browser.'],['حفظ التعديلات في نفس ملف JSON','Save changes to the same JSON file'],['استخدم حفظ نسخة JSON؛ متصفحك لا يدعم الكتابة إلى ملف العمل.','Use Download JSON copy; this browser cannot write to a working file.'],['الحفظ في المتصفح متاح؛ الربط بملف JSON يتطلب متصفح Chrome أو Edge يدعم الوصول للملفات.','Browser saving is available; linking a JSON file requires Chrome or Edge with file access support.'],['نسخة العمل مرتبطة لهذه الجلسة؛ قد يلزم إعادة ربطها بعد إعادة التحميل.','Working file linked for this session; you may need to reconnect after reload.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً أو احفظ نسخة أخرى لتجنب الكتابة فوقه.','Working file changed externally. Reopen it or save another copy to avoid overwriting it.'],['تغير ملف العمل خارج البرنامج. افتحه مجدداً قبل الحفظ.','Working file changed externally. Reopen it before saving.'],['تعذر استعادة ارتباط ملف العمل. اربطه مجدداً عند الحفظ.','Could not restore the working file link. Reconnect it when saving.'],['لم يُمنح إذن الكتابة.','Write permission was not granted.'],['تحقق من إذن الكتابة؛ النسخة في المتصفح محفوظة.','Check write permission; the browser copy is saved.'],['تعذّر الحفظ في المتصفح. احفظ نسخة من المشروع.','Browser save failed. Save a project copy.'],['تعذّر تصدير PNG. جرّب تصدير SVG أو عرض طريق واحد.','PNG export failed. Try SVG or display one path.'],['تعذّر فتح النسخة المحلية. عُرض مثال حديث الجبن.','Local copy could not be opened; the example was loaded.'],['أدخل اسم الراوي.','Enter a narrator name.'],['هذا الاسم موجود. فعّل خيار الدمج أو اختر اسماً مميزاً.','This name already exists. Enable merging or choose a distinct name.'],['طبقتا الراويين مختلفتان. اختر طبقة الراوي الذي تريد الدمج معه.','The generations differ. Select the generation of the narrator you want to merge with.'],['تواريخ الراويين مختلفة. وحّد التواريخ قبل الدمج.','The dates differ. Reconcile the dates before merging.'],['لا يمكن أن تسبق الوفاة الميلاد.','Death cannot precede birth.'],['أدخل سنة هجرية صحيحة (السالب قبل الهجرة)، أو اتركها فارغة.','Enter a valid Hijri year (negative before Hijrah), or leave blank.'],['يجب أن يكون النبي ﷺ في أول السند أو آخره.','The Prophet ﷺ must be at the beginning or end of the chain.'],['تؤدي هذه الأسماء وترتيبها إلى حلقة في الإسناد. راجع ترتيب الرواة أو ميّز بين الأسماء المتشابهة.','These names and their order create a cycle. Check the order or distinguish similar names.'],['تعذّر فتح المشروع. اختر ملف JSON من شجرة الإسناد، بحد أقصى 200 طريق.','Cannot open project. Choose an Isnad Studio JSON file with up to 200 paths.'],['تعذّرت قراءة طبقات الرواة من ملف المشروع.','Could not read narrator generations.'],['تعذّر قراءة تقديرات الرواة من ملف المشروع.','Could not read narrator assessments.'],['تعذّرت قراءة تواريخ الرواة؛ تأكد من ترتيب الميلاد والوفاة.','Could not read narrator dates; check birth and death order.'],['أدخل مصدراً واسمين إلى 60 اسماً في كل طريق. الحد الأقصى للاسم 160 حرفاً.','Enter a source and 2–60 names per path. Names may contain up to 160 characters.'],['اكتب موصول أو موقوف أو مرسل أو غير محدد، أو اترك الحقل فارغاً.','Enter mawsul, mawquf, mursal, unknown, or leave blank.'],['متروك','Abandoned (matruk)'],['ضعيف جدا','Very weak'],['ضعيف','Weak'],['سيئ الحفظ','Poor memory'],['يخطئ','Makes errors'],['صدوق يهم','Truthful, makes mistakes'],['مقبول','Acceptable'],['صدوق','Truthful'],['جيد الحفظ','Good memory'],['ثقة','Reliable (thiqah)'],['ثقة ثبت','Highly reliable'],['ناحية الأحمر','Weaker end'],['ناحية الأخضر','Stronger end'],
+["محتويات الدليل", "Guide contents"],
+["محتويات الدليل", "Guide contents"],
+["البدء وإنشاء مشروع", "Getting started"],
+["الطرق والمصادر", "Paths and sources"],
+["أنواع الرواية والروابط", "Report types and links"],
+["بطاقات الرواة والجرح والتعديل", "Narrator cards and jarh wa-taʿdil"],
+["الخط الزمني وترتيب الروابط", "Timeline and layout"],
+["مؤشر المدار وتفسير الألوان", "Madar index and highlight colors"],
+["اللغة وإمكانية القراءة", "Language and accessibility"],
+["الحفظ ونسخة العمل والتصدير", "Saving, working copies and export"],
+["حل المشكلات والحدود", "Troubleshooting and limits"],
+["كيفية الاستخدام", "How to use"],
+["دليل شجرة الإسناد", "Isnad Studio user guide"],
+["العودة إلى المشروع", "Back to project"],
+["البدء وإنشاء مشروع", "Getting started"],
+["اختر مشروعاً فارغاً لتحليل حديث جديد، أو افتح مثال حديث الجبن للتدرّب. اكتب عنوان الحديث في حقل عنوان الشجرة.", "Choose New project to analyze a new hadith, or open the cheese hadith example to practice. Enter a title in the Tree title field."],
+["أضف طريقاً لكل سند ورد في مصدر. أدخل عنوان المصدر ورقم الحديث أو الجزء والصفحة، ثم اكتب أسماء الرواة بالترتيب. سجّل اختلاف الألفاظ أو العلل أو أي تنبيه في خانة الملاحظة.", "Add a path for each reported chain. Enter the source and hadith number or volume/page, then list the narrators in order. Record variant wording, defects, or other observations in the note field."],
+["ضع اسماً واحداً في كل سطر، دون عبارات التحديث مثل حدثنا وعن. يمكن إدخال الحديث المرفوع من النبي ﷺ إلى المخرّج أو بالعكس؛ يضعه البرنامج في الأعلى تلقائياً. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.", "Put one name on each line, without transmission phrases such as haddathana or an. Prophetic chains can run from the Prophet ﷺ to the compiler or in reverse; the Prophet is placed at the top automatically. For mawquf reports, start with the compiler and end with the person credited with the report."],
+["مثال على تنسيق الإدخال (أسماء من سند في مسند أحمد):", "Example input format (names from a chain in Musnad Ahmad):"],
+["الطرق والمصادر", "Paths and sources"],
+["بعد الضغط على أضف الطريق، تظهر الشجرة وقائمة الطرق. يمكنك تعديل المصدر أو السند أو نوع الرواية أو الملاحظة، أو حذف الطريق بعد التأكيد.", "After Add path, the graph and path list update. Edit the source, chain, type, or note, or delete the path after confirmation."],
+["لعرض طريق واحد اضغط عرض هذا الطريق فقط. حدّد مربعات في العرض للطرق الأخرى لإضافتها إلى الشجرة نفسها. اضغط عرض جميع الطرق لاستعادتها. عنوان المصدر يظهر عند عرض طريق واحد، وتظهر أسماء الطرق المختارة فوق الشجرة.", "To isolate a route, click Show only this path. Check In view beside additional routes to add them to the same graph. Show all paths restores the full tree. The selected source title is shown for a single path, and selected path names appear above the graph."],
+["مرّر مؤشر الفأرة على بطاقة راوٍ لتظهر جميع الأسانيد المعروضة التي تمر به، وتخفت العقد والروابط غير المرتبطة. يؤدي الانتقال بالتركيز من لوحة المفاتيح إلى إبراز مماثل.", "Hover over a narrator to highlight every displayed chain passing through them and dim unrelated cards and links. Keyboard focus provides similar highlighting."],
+["أنواع الرواية والروابط", "Report types and links"],
+["اختر نوع الرواية عند إدخال الطريق أو من القائمة بجانب المصدر. اترك النوع فارغاً لاستخدام التصنيف التلقائي حسب طبقة الراوي المتصل بالنبي ﷺ؛ صحّح النوع يدوياً عند الحاجة. هذا التصنيف وصف للسند وليس حكماً بصحته.", "Choose the report type when adding a path or from its source-list dropdown. Leave it blank to classify automatically using the generation of the narrator reporting from the Prophet ﷺ; override it whenever needed. This describes the chain, not its authenticity."],
+["نوع الرواية", "Report type"],
+["مظهر الرابط العادي", "Normal link"],
+["المعنى", "Meaning"],
+["موصول", "Mawsul (connected)"],
+["أخضر متصل", "Solid green"],
+["سند متصل ظاهراً بحسب المعلومات المدخلة", "Apparently connected based on entered information"],
+["موقوف", "Mawquf"],
+["أزرق متصل", "Solid blue"],
+["خبر منسوب إلى غير النبي ﷺ", "Report attributed to someone other than the Prophet ﷺ"],
+["مرسل", "Mursal"],
+["برتقالي متقطع", "Dashed orange"],
+["رواية تابعي عن النبي ﷺ دون ذكر الصحابي", "Successor reporting directly from the Prophet ﷺ without a named Companion"],
+["غير محدد", "Unknown"],
+["رمادي منقّط", "Dotted gray"],
+["النوع لم يُحدّد بعد", "Type not determined"],
+["بطاقات الرواة والجرح والتعديل", "Narrator cards and jarh wa-taʿdil"],
+["انقر على بطاقة راوٍ لفتح نافذة التعديل. غيّر اسمه في كل الطرق، أو حدّد طبقته (صحابي، تابعي، غير محددة). تعرض القائمة الطرق التي ورد فيها اسمه، ويمكنك عزل طريق منها أو إضافته إلى العرض.", "Click a narrator card to open its editor. Rename that narrator across all paths, or select a generation (Companion, Successor, Unknown). The editor lists every path containing the name and lets you isolate or add one to the view."],
+["يُدمج تطابق الأسماء حرفياً عند رسم الشجرة، وليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة فقط بعد التحقق من أنها للشخص نفسه؛ ميّز بين المتشابهين. عند تغيير اسم إلى اسم موجود، فعّل خيار الدمج إذا تحققت من التطابق.", "Exact name matches merge in the graph; this does not establish narrator identity. Standardize kunyas and abbreviated names only after verifying they refer to the same person; distinguish namesakes. When renaming to an existing name, enable Merge only if the identities match."],
+["اختر تقييماً مثل ثقة أو صدوق أو ضعيف، أو أدخل تقييماً مخصّصاً. اضبط لون التقدير من شريط أضعف إلى أقوى. تُعرض العبارة ولونها في البطاقة، ولا يحسب البرنامج صحة الحديث تلقائياً.", "Choose an assessment such as thiqah, truthful, or weak, or enter a custom assessment. Adjust its color using the weaker-to-stronger slider. The label and color appear on the card; the app does not automatically authenticate hadiths."],
+["الخط الزمني وترتيب الروابط", "Timeline and layout"],
+["افتح بطاقة الراوي وأدخل سنة الميلاد أو الوفاة بالهجري عند معرفتها. استخدم السالب لما قبل الهجرة (مثلاً -20)، واترك المجهول خالياً. لا تخمّن تاريخاً لراوٍ مبهم.", "Open the narrator card and enter a known Hijri birth or death year. Use a negative number for years before Hijrah (e.g. -20). Leave unknown dates blank; do not guess dates for ambiguous narrators."],
+["يُرتّب العرض الزمني البطاقات تقريبياً حسب التاريخ المتاح، أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب السند ومنع التداخل. ليس موضع البطاقة تاريخاً للسماع. بدّل إلى العرض المضغوط لإزالة المحور الزمني.", "Timeline view places cards approximately by the available year, or the mean of birth and death when both are known, while respecting chain order and avoiding overlap. A card position is not the date of transmission. Switch to Compact view to remove the timeline."],
+["اضغط إعادة ترتيب الروابط لتجربة ترتيبات تقلّل طول الروابط وتقاطعها. يمكن تكرار ذلك؛ يحتفظ البرنامج بالترتيب الأفضل الذي وجده وفق المقياس المستخدم، دون ضمان الحل الأمثل لكل شجرة. بدّل بين ملاءمة العرض والحجم الفعلي للقراءة أو التمرير.", "Click Reorder links to try layouts with fewer crossings and shorter links. Repeat as needed; the app retains the best arrangement found under its scoring rule, without guaranteeing the global optimum. Toggle Fit view and Actual size to read or scroll the tree."],
+["مؤشر المدار وتفسير الألوان", "Madar index and highlight colors"],
+["يقيس مؤشر المدار انتشار الحديث في الطرق المعروضة، اعتماداً على نسبة الأسانيد المختلفة التي تمر بالراوي وعدد تلاميذه المباشرين في هذه الطرق. يُعدّ السند المتطابق مرة واحدة، ولا يُحسب النبي ﷺ أو لفظ الجلالة في ترتيب المدارات.", "The Madar index describes dissemination in the displayed paths using the fraction of distinct chains passing through a narrator and the number of direct students in those paths. Identical chains count once; the Prophet ﷺ and divine source are excluded from the ranking."],
+["المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)، ويكون صفراً لمن ليس له تلميذ أو له تلميذ واحد. مثال: راوٍ تمر به نصف الأسانيد وله تلميذان يحصل على 25.", "Index = 100 × distinct-chain fraction × (1 − 1 ÷ direct students). A narrator with zero or one student scores zero. Example: a narrator in half the chains with two direct students scores 25."],
+["فعّل مؤشر المدار لترى الدرجات على البطاقات وجدول ترتيب الرواة. عند تغيير الطرق المختارة يعاد حساب الدرجات والألوان. الدرجة إحصاء وصفي، لا إثبات لاستقلال الطرق أو حكم على ثقة الراوي أو صحة الحديث.", "Enable Madar index to display scores on cards and a ranked table. Changing the selected paths recalculates scores and colors. The score is descriptive, not proof of independent transmission, narrator reliability, or hadith authenticity."],
+["لون البطاقة", "Card color"],
+["المعنى", "Meaning"],
+["بنفسجي", "Purple"],
+["أعلى 25٪ من الدرجات الموجبة، وتشمل المتعادلين عند الحد؛ الدرجة الأعلى أغمق.", "Top 25% of positive scores, including cutoff ties; higher scores are darker."],
+["أزرق فاتح", "Light blue"],
+["آخر راوٍ في أي طريق معروض.", "Final narrator of any displayed path."],
+["أزرق بإطار بنفسجي", "Blue with purple outline"],
+["الراوي يجمع بين الصفتين.", "Narrator satisfies both conditions."],
+["أبيض", "White"],
+["بقية الرواة.", "Other narrators."],
+["اللغة وإمكانية القراءة", "Language and accessibility"],
+["بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار آخر راوٍ بلون أصفر فاتح وإطار متقطع بدلاً من الأزرق.", "Switch between Arabic and English at the top of the page; narrator names, sources and entered text remain unchanged. Enable Colorblind mode for alternative link colors and patterns, with a pale-yellow dashed terminal card rather than light blue."],
+["الحفظ ونسخة العمل والتصدير", "Saving, working copies and export"],
+["يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.", "The app keeps a browser-local copy after committed edits. This copy stays on the same device; clearing browser data or switching devices may lose it, so download a JSON backup."],
+["اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.", "Click Open project to choose an existing JSON file. Click Save working copy to select a file if none is linked, or update the same file if one is linked. Turn on Autosave to write committed edits to that file without new downloads. Turn it off to save manually."],
+["يتطلب الحفظ المباشر متصفحاً يدعم الوصول للملفات مثل Chrome أو Edge وإذن الكتابة. قد تحتاج إلى إعادة منح الإذن بعد إعادة التحميل. إذا تغيّر ملف العمل خارج البرنامج فأعد فتحه أو احفظ ملفاً آخر لتجنب فقدان التعديلات.", "Direct file saving requires a browser with file access support, such as Chrome or Edge, and write permission. You may need to grant permission again after reloading. If the working file changes outside the app, reopen it or save another file to avoid overwriting changes."],
+["اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن التصدير الطرق والمصادر والملاحظات الخاصة بالعرض الحالي.", "Choose Download JSON copy for an editable backup. Export the currently displayed graph as SVG for scalable graphics or PNG for an image. Exports include the paths, sources and notes for the current view."],
+["حل المشكلات والحدود", "Troubleshooting and limits"],
+["إذا ظهر راوٍ مرتين بسبب اختلاف الاسم أو الكنية فراجع هويته وادمج الاسمين عند التأكد. إذا ظهر خطأ حلقة في الإسناد فراجع ترتيب الرواة أو ميّز أسماء الأشخاص المختلفين.", "If a narrator appears twice because of spelling or kunya variants, verify their identity before merging. If a chain-cycle error appears, check chain direction or distinguish namesakes."],
+["يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في الطريق الواحد. للحفاظ على سهولة القراءة، اعرض مجموعة طرق أصغر عند ازدحام الشجرة.", "A project supports up to 200 paths, with 2–60 names per path. For readability in a crowded tree, show a smaller subset of paths."],
+["البرنامج أداة لتنظيم الأسانيد وتحليلها بصرياً. تبقى مراجعة النصوص وتوثيق الرواة ودراسة العلل والحكم على الروايات من مسؤولية الباحث.", "The app organizes and visualizes isnads. Checking texts, identifying narrators, studying defects, and grading reports remain the researcher’s responsibility."],
+["العودة إلى المشروع", "Back to project"]
 ]);
 function tr(text) {
  if(!english||typeof text!=='string')return text;
@@ -1471,8 +1623,33 @@ $('autosaveToggle').onclick=()=>withFilePicker(async()=>{
   if(!await ensureWritePermission(working.handle)){updateWorkingUI('لم يُمنح إذن الكتابة.');return;}
   working.autosave=true;rememberWorking();await enqueueWorkingSave(working);
 });
-$('helpButton').onclick=()=>{$('helpDialog').showModal();$('closeHelpTop').focus();};
-$('closeHelpTop').onclick=$('closeHelp').onclick=()=>$('helpDialog').close();
+let helpVisible=false,studioScroll=0;
+function syncHelpPage(focus=true) {
+  const show=window.location.hash==='#help';
+  if(show===helpVisible) return;
+  if(show) studioScroll=window.scrollY;
+  helpVisible=show;
+  $('studioView').hidden=show;
+  $('helpPage').hidden=!show;
+  document.body.classList.toggle('help-view',show);
+  $('helpButton').setAttribute('aria-current',show?'page':'false');
+  if(show){window.scrollTo(0,0);if(focus)$('helpHeading').focus({preventScroll:true});}
+  else {window.scrollTo(0,studioScroll);if(focus)$('helpButton').focus({preventScroll:true});}
+}
+$('helpButton').onclick=()=>{
+  if(!helpVisible){window.history.pushState({isnadHelp:true},'','#help');syncHelpPage();}
+};
+function backToProject(){
+  if(window.history.state?.isnadHelp) window.history.back();
+  else {window.history.replaceState(null,'',window.location.pathname+window.location.search);syncHelpPage();}
+}
+$('backToProject').onclick=$('backToProjectBottom').onclick=backToProject;
+for(const button of document.querySelectorAll('[data-help-target]')) button.onclick=()=>{
+  const section=$(button.dataset.helpTarget);section.scrollIntoView({block:'start'});
+  section.querySelector('h3').focus({preventScroll:true});
+};
+window.addEventListener('popstate',()=>syncHelpPage());
+window.addEventListener('hashchange',()=>syncHelpPage());
 $('languageToggle').onclick=()=>{
   english=!english;
   try{localStorage.setItem(storageKey+'-language',english?'en':'ar');}catch{}
@@ -1517,5 +1694,6 @@ try {
 }
 updateWorkingUI();
 restoreWorking();
+syncHelpPage(false);
 </script>
 </html>
