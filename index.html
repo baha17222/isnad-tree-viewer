@@ -63,7 +63,7 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-line.cb.connected{border-color:#005a9c}
 .help-line.cb.mawquf{height:3px;border:0;background:repeating-linear-gradient(to right,#9c5700 0 10px,transparent 10px 13px,#9c5700 13px 15px,transparent 15px 18px)}
 .help-line.cb.mursal{border-color:#5c357c}.help-line.cb.unknown{border-color:#343434}
-.help-swatch.cb.terminal{border:1px dashed #32678b}.help-swatch.cb.both{border:2px dashed #9a7448}.help-swatch.cb.terminal,.help-swatch.cb.both{background:linear-gradient(90deg,hsl(214,52%,97%),hsl(214,52%,74%))!important}
+.help-swatch.cb.terminal{border:1px dashed #32678b}.help-swatch.cb.both{border:2px dashed #9a7448}.help-swatch.cb.terminal,.help-swatch.cb.both{background:linear-gradient(90deg,hsl(214,52%,85%),hsl(214,52%,71%))!important}
 .help-comparison td{vertical-align:top;min-width:105px}.help-comparison td:last-child{min-width:170px}
 .help-swatch.hover-normal{background:#e1f0e5;border-color:#216755}.help-swatch.hover-cb{background:#e5efff;border-color:#005a9c}
 .help-swatch.assessment-normal.weak{background:hsl(0,66%,39%)}.help-swatch.assessment-normal.middle{background:hsl(72.5,66%,39%)}.help-swatch.assessment-normal.strong{background:hsl(145,66%,39%)}
@@ -79,7 +79,7 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-strength-figure small{display:block;margin-top:.35rem}
 .help-cb-bar{height:10px;border-radius:8px;background:linear-gradient(to right,#a04c00,#797979,#005a9c);flex:1;min-width:70px}
 .help-section h4{font-size:1rem;margin:1.15rem 0 .45rem;color:var(--ink)}
-.help-swatch.madar{background:#e5d2b5;border-color:#9a7448}.help-swatch.terminal{background:linear-gradient(90deg,hsl(207,65%,96%),hsl(207,65%,73%));border-color:#699bc0}.help-swatch.both{background:linear-gradient(90deg,hsl(207,65%,96%),hsl(207,65%,73%));border:2px solid #9a7448}
+.help-swatch.madar{background:#e5d2b5;border-color:#9a7448}.help-swatch.terminal{background:linear-gradient(90deg,hsl(207,65%,84%),hsl(207,65%,70%));border-color:#699bc0}.help-swatch.both{background:linear-gradient(90deg,hsl(207,65%,84%),hsl(207,65%,70%));border:2px solid #9a7448}
 .help-page-footer{display:flex;justify-content:flex-end;padding-top:1rem}
 @media(max-width:810px){#helpPage{grid-template-columns:1fr}.help-nav{position:static}.help-nav button{display:inline-block;width:auto}.help-article{padding:1rem}}
 .working-status{color:#e1eee7;flex-basis:100%;text-align:end;overflow-wrap:anywhere}
@@ -88,7 +88,7 @@ body.colorblind .legend span:not(.mawquf):not(.mursal):not(.unknown):not(.madar-
 body.colorblind .legend .mawquf::before{border:0;height:3px;background:repeating-linear-gradient(to right,#9c5700 0 10px,transparent 10px 13px,#9c5700 13px 15px,transparent 15px 18px)}
 body.colorblind .legend .mursal::before{border-color:#5c357c}
 body.colorblind .legend .unknown::before{border-color:#343434}
-body.colorblind .legend .terminal-highlight::before{background:linear-gradient(90deg,hsl(214,52%,97%),hsl(214,52%,74%));border:1px dashed #32678b}
+body.colorblind .legend .terminal-highlight::before{background:linear-gradient(90deg,hsl(214,52%,85%),hsl(214,52%,71%));border:1px dashed #32678b}
 body.colorblind .route-kind-select.connected{color:#005a9c}body.colorblind .route-kind-select.mawquf{color:#9c5700}body.colorblind .route-kind-select.mursal{color:#5c357c}body.colorblind .route-kind-select.unknown{color:#343434}
 body.colorblind .strength-scale input{background:linear-gradient(to right,#a04c00,#797979,#005a9c)}
 body.colorblind .graph [data-node].path-related:not([data-highlight])>rect{fill:#e5efff;stroke:#005a9c}
@@ -113,7 +113,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 .graph [data-node][data-highlight].path-related>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:2.7}
 .graph [data-node][data-highlight].path-active>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke);stroke-width:3.5}
 .legend .madar-highlight::before,.legend .terminal-highlight::before{height:12px;width:17px;border-radius:4px;vertical-align:middle;border:1px solid #9a7448;background:#e5d2b5}
-.legend .terminal-highlight::before{border-color:#699bc0;background:linear-gradient(90deg,hsl(207,65%,96%),hsl(207,65%,73%))}
+.legend .terminal-highlight::before{border-color:#699bc0;background:linear-gradient(90deg,hsl(207,65%,84%),hsl(207,65%,70%))}
 .route.path-related{background:#eaf4ec;border-radius:7px;box-shadow:inset 3px 0 var(--green);padding-inline:.5rem}
 @media(prefers-reduced-motion:reduce){.graph [data-routes]{transition:none}}
 .route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
@@ -1135,8 +1135,8 @@ function terminalColor(count,min,max) {
   const t=max===min?0:(count-min)/(max-min);
   // A sequential blue palette with increasing darkness, readable dark text.
   return colorblind
-    ? `hsl(214, 52%, ${97-23*t}%)`
-    : `hsl(207, 65%, ${96-23*t}%)`;
+    ? `hsl(214, 52%, ${85-14*t}%)`
+    : `hsl(207, 65%, ${84-14*t}%)`;
 }
 const terminalCountLabel=count=>english?`Links: ${count}`:`عدد الروابط: ${count}`;
 function makeDrawing(entries,previousLayout=null) {
