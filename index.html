@@ -10,7 +10,8 @@ header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;displa
 main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
 .route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
-.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.date-fields input{direction:ltr;text-align:center}.date-details{margin-top:.8rem}.date-details summary{cursor:pointer;font-weight:bold;font-size:.9rem}.node-route-picker{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
+.route-controls{display:flex;align-items:center;justify-content:flex-end;gap:.65rem;flex-wrap:wrap}.route-in-view{display:inline-flex;align-items:center;gap:.3rem;margin:0;font-size:.82rem;white-space:nowrap;cursor:pointer}.route-in-view input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--green)}.view-selection{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin:.65rem 0}.view-selection span{border:1px solid var(--line);border-radius:6px;padding:.3rem .5rem;font-size:.87rem;background:#edf4ed;overflow-wrap:anywhere;max-width:100%}@media(max-width:600px){.route-heading{grid-template-columns:1fr}.route-controls{justify-content:flex-start}}
+.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.date-fields input{direction:ltr;text-align:center}.date-details{margin-top:.8rem}.date-details summary{cursor:pointer;font-weight:bold;font-size:.9rem}.node-route-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.node-route-picker select{grid-column:1/-1}
 .legend .unknown::before{border-top:3px dotted #65736d}.tag.unknown{color:#65736d}
 .legend .mawquf::before{border-top:3px solid #315c9b}.tag.mawquf{color:#315c9b}
 .strength-scale{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.8rem;color:var(--muted)}
@@ -51,7 +52,8 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
         <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="zoom">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
-      <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى، ويظهر اسم الله فوق النبي ﷺ إذا ورد في السند. انقر على اسم الراوي لتعديله أو لعرض أحد طرقه منفرداً.</p>
+      <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
+      <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
       <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span></div>
       <p id="status" class="message" role="status"></p>
     </div>
@@ -65,7 +67,8 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
     <label for="nodeRoute">الطرق التي يرد فيها هذا الاسم</label>
     <div class="node-route-picker">
       <select id="nodeRoute" dir="auto"></select>
-      <button type="button" id="showNodeRoute">عرض الطريق</button>
+      <button type="button" id="showNodeRoute">عرض الطريق فقط</button>
+      <button type="button" id="addNodeRoute">إضافة إلى العرض</button>
     </div>
     <label for="nodeName">الاسم في جميع الطرق</label><input id="nodeName" dir="auto" maxlength="160" required>
     <label id="propheticSourceChoice" class="check"><input type="checkbox" id="nodePropheticSource" aria-controls="nodeGeneration nodeAssessmentFields">هذا الاسم للنبي ﷺ، صاحب الخبر</label>
@@ -205,8 +208,9 @@ const escaped = value => String(value).replace(/[&<>"']/g, char =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[char]);
 const font = 'Tahoma, Arial, sans-serif';
 const measure = document.createElement('canvas').getContext('2d');
-let project = structuredClone(example), editing = null, focusedRoute = null, selectedName = '';
-let hiddenRoutes = new Set();
+let project = structuredClone(example), editing = null, selectedName = '';
+// null means all routes; a Set contains the explicitly selected route indices.
+let selectedRoutes = null;
 let drawing = null, timelineEnabled = true;
 const datesOf=(name,dates=project.narratorDates)=>Object.hasOwn(dates??{},name)?dates[name]:null;
 const dateYear=d=>d ? (d.birth!==null && d.death!==null ? (d.birth+d.death)/2 : d.birth??d.death) : null;
@@ -313,8 +317,7 @@ function persist(message='') {
 }
 function setProject(data) {
   project = validate(data);
-  focusedRoute = null;
-  hiddenRoutes.clear();
+  selectedRoutes = null;
   $('projectTitle').value = project.title;
   resetForm();
   render();
@@ -488,7 +491,7 @@ function makeDrawing(entries) {
   }
   const gap = 18, padding = 30, halfHeight=hasDates?32:21, rowStep=hasDates?88:68, axisSpace=timeline?108:0;
   const {left,right:layoutRight} = compactRows(rows,edges,gap,rowStep,halfHeight);
-  const heading = project.title || 'شجرة الإسناد';
+  const heading = entries.length===1 ? entries[0][1].source : project.title || 'شجرة الإسناد';
   const sources = entries.map(([i,r]) => ({
     heading:`${i+1}. ${r.source} · ${routeLabel(r)}`,
     chain:r.chain, note:r.note, kind:r.kind
@@ -602,8 +605,31 @@ function action(label,callback,kind) {
   button.addEventListener('click',callback);
   return button;
 }
+function normalizeSelection() {
+  if (selectedRoutes!==null && selectedRoutes.size===project.routes.length) selectedRoutes=null;
+}
+function routeIncluded(index) {
+  return selectedRoutes===null || selectedRoutes.has(index);
+}
+function setRouteIncluded(index,included) {
+  if (!Number.isInteger(index) || index<0 || index>=project.routes.length) return;
+  if (selectedRoutes===null) {
+    if (included) return;
+    selectedRoutes=new Set(project.routes.keys());
+  }
+  if (included) selectedRoutes.add(index);
+  else selectedRoutes.delete(index);
+  normalizeSelection();
+}
+function shiftSelectionAfterDeletion(index) {
+  if (selectedRoutes===null) return;
+  selectedRoutes=new Set([...selectedRoutes].filter(i=>i!==index).map(i=>i>index?i-1:i));
+  normalizeSelection();
+}
 function showRoute(index) {
-  focusedRoute = index;
+  if (!Number.isInteger(index) || index<0 || index>=project.routes.length) return;
+  selectedRoutes = new Set([index]);
+  normalizeSelection();
   render();
   $('treeTitle').focus();
   $('treeTitle').scrollIntoView({block:'nearest'});
@@ -637,9 +663,21 @@ function routeKindSelect(index,route) {
 }
 function render() {
   const entries = [...project.routes.entries()];
-  const visible = focusedRoute===null ? entries.filter(([index])=>!hiddenRoutes.has(index)) : [entries[focusedRoute]];
+  const visible = entries.filter(([index])=>routeIncluded(index));
   drawing = makeDrawing(visible);
-  $('allRoutes').hidden = focusedRoute===null && hiddenRoutes.size===0;
+  $('allRoutes').hidden = selectedRoutes===null;
+  $('treeTitle').textContent = visible.length===1 ? 'عرض الطريق' : selectedRoutes===null ? 'الشجرة' : 'الطرق المختارة';
+  const summary = $('viewSelection');
+  summary.replaceChildren();
+  summary.hidden = selectedRoutes===null && visible.length!==1;
+  if (!summary.hidden) {
+    summary.append(element('small',`عرض ${visible.length} من ${entries.length} طريق:`));
+    for (const [index,route] of visible) {
+      const source = element('span',`${index+1}. ${route.source}`);
+      source.dir='auto';
+      summary.append(source);
+    }
+  }
   $('zoom').disabled = !drawing;
   $('timelineToggle').hidden=!drawing?.hasDates;
   $('timelineToggle').textContent=drawing?.timeline?'عرض مضغوط':'عرض زمني';
@@ -658,20 +696,34 @@ function render() {
       });
     });
   } else {
-    const empty = element('p',entries.length?'جميع الطرق مخفية. أظهر طريقاً من قائمة المصادر أو اعرض جميع الطرق.':
+    const empty = element('p',entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
       'أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.','pad muted');
     empty.dir = 'rtl';
     $('graph').append(empty);
   }
   const list = $('routes');
   list.replaceChildren();
-  $('counts').textContent = `${entries.length} طريق · ${new Set(entries.flatMap(([,r])=>r.chain)).size} عقدة`;
+  $('counts').textContent = `${visible.length} / ${entries.length} طريق · ${new Set(visible.flatMap(([,r])=>r.chain)).size} عقدة`;
   for (const [index,route] of entries) {
     const card = element('article','','route');
     const title = element('strong',`${index+1}. ${route.source}`);
     title.dir = 'auto';
     const heading = element('div','','route-heading');
-    heading.append(title,routeKindSelect(index,route));
+    const controls = element('div','','route-controls');
+    const include = element('label','','route-in-view');
+    const checkbox = element('input','');
+    checkbox.type='checkbox';
+    checkbox.id=`visibility-${index}`;
+    checkbox.checked=routeIncluded(index);
+    checkbox.setAttribute('aria-label','تضمين الطريق في العرض: '+route.source);
+    checkbox.addEventListener('change',()=>{
+      setRouteIncluded(index,checkbox.checked);
+      render();
+      $(`visibility-${index}`)?.focus({preventScroll:true});
+    });
+    include.append(checkbox,element('span','في العرض'));
+    controls.append(routeKindSelect(index,route),include);
+    heading.append(title,controls);
     const sequence = element('p',route.chain.map(name=>'\u2068'+name+'\u2069').join(' · '));
     card.append(heading,sequence);
     if (route.note) {
@@ -680,26 +732,16 @@ function render() {
       card.append(note);
     }
     const actions = element('div','','actions');
-    const shown = !hiddenRoutes.has(index);
-    const toggle = action(shown?'إخفاء الطريق':'إظهار الطريق',()=>{
-      if (shown) hiddenRoutes.add(index);
-      else hiddenRoutes.delete(index);
-      focusedRoute = null;
-      render();
-      $(`visibility-${index}`).focus({preventScroll:true});
-    });
-    toggle.id = `visibility-${index}`;
-    toggle.setAttribute('aria-label',(shown?'إخفاء الطريق: ':'إظهار الطريق: ')+route.source);
-    actions.append(action(index===focusedRoute?'العودة إلى الشجرة':'عرض الطريق',
-      ()=>showRoute(index===focusedRoute?null:index)),action('تعديل',()=>editRoute(index)),action('حذف',()=>{
+    const isolate = action('عرض هذا الطريق فقط',()=>showRoute(index));
+    isolate.disabled=visible.length===1 && routeIncluded(index);
+    actions.append(isolate,action('تعديل',()=>editRoute(index)),action('حذف',()=>{
       if (!confirm('حذف الطريق من المشروع؟')) return;
       project.routes.splice(index,1);
-      hiddenRoutes = new Set([...hiddenRoutes].filter(hidden=>hidden!==index).map(hidden=>hidden>index?hidden-1:hidden));
-      focusedRoute = null;
+      shiftSelectionAfterDeletion(index);
       resetForm();
       render();
       persist('حُذف الطريق.');
-    },'danger'),toggle);
+    },'danger'));
     card.append(actions);
     list.append(card);
   }
@@ -742,7 +784,8 @@ function openNode(name) {
     ? [new Option(`${index+1}. ${route.source} · ${routeLabel(route)}`,index)]
     : []);
   $('nodeRoute').replaceChildren(...routeChoices);
-  if (focusedRoute!==null) $('nodeRoute').value = focusedRoute;
+  const preferred=project.routes.findIndex((route,index)=>routeIncluded(index)&&route.chain.includes(name));
+  if (preferred>=0) $('nodeRoute').value=preferred;
   $('nodeName').value = name;
   const role = narratorRole(name,project.narratorRoles);
   $('nodePropheticSource').checked = role==='prophet';
@@ -794,10 +837,16 @@ $('showNodeRoute').onclick = ()=>{
   $('nodeDialog').close();
   showRoute(index);
 };
+$('addNodeRoute').onclick = ()=>{
+  const index=Number($('nodeRoute').value);
+  setRouteIncluded(index,true);
+  $('nodeDialog').close();
+  render();
+};
 $('cancelNode').onclick = ()=>$('nodeDialog').close();
 $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
-$('allRoutes').onclick = ()=>{focusedRoute=null;hiddenRoutes.clear();render();};
+$('allRoutes').onclick = ()=>{selectedRoutes=null;render();};
 $('timelineToggle').onclick=()=>{timelineEnabled=!timelineEnabled;render();};
 $('zoom').onclick = ()=>{
   const fit = $('graph').classList.toggle('fit');
@@ -817,7 +866,7 @@ $('routeForm').onsubmit = event => {
     const routes = [...project.routes];
     routes[editing ?? routes.length] = route;
     project = validate({...project,routes});
-    if (editing===null) focusedRoute=null;
+    if (editing===null) setRouteIncluded(routes.length-1,true);
     resetForm();
     render();
     persist('حُفظ الطريق.');
