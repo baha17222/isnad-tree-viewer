@@ -9,6 +9,13 @@
 header{padding:1.25rem clamp(1rem,4vw,4rem);background:#153a30;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}header h1{margin:0;font-size:1.65rem}header p{margin:.35rem 0 0;color:#c9ded1;font-size:.85rem}header button{color:var(--ink)}
 main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);gap:1rem;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pad{padding:1rem}.bar{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}h2{margin:0;font-size:1.1rem}label{display:block;font-size:.9rem;font-weight:bold;margin:.8rem 0 .35rem}input,select,textarea{width:100%;min-width:0}textarea{resize:vertical;line-height:1.75}small,.muted{color:var(--muted);line-height:1.65}.message{min-height:1.5em;color:var(--muted);font-size:.85rem;margin:.7rem 0 0}.error{color:#973a29}.divider{border-top:1px solid var(--line)}.graph{overflow:auto;overscroll-behavior:contain;background:#f3f5ec;min-height:310px;max-height:72vh;padding:12px;direction:ltr}.graph svg{display:block;margin:auto}.graph [role=button]{cursor:pointer}.graph [role=button]:hover rect,.graph [role=button]:focus rect{fill:#dcecdf;stroke:#216755;stroke-width:2}.route{padding:.75rem 0;border-bottom:1px solid var(--line)}.route:last-child{border-bottom:0}.route p{margin:.38rem 0;line-height:1.6;overflow-wrap:anywhere}.route button{padding:.34rem .55rem;font-size:.82rem}.tag{font-size:.78rem;color:var(--green);font-weight:bold}.tag.mursal{color:var(--gold)}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(92vw,460px);width:100%;padding:1.2rem}dialog::backdrop{background:#10251f85}dialog .actions,form>.actions{margin-top:1rem}.check{display:flex;gap:.5em;align-items:center}.check input{width:auto}.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:26px;margin-inline-end:.4rem;border-top:3px solid var(--green)}.legend .mursal::before{border-top:3px dashed var(--gold)}[hidden]{display:none!important}
 .graph.fit svg{max-width:100%;height:auto}
+.graph [data-routes]{transition:opacity .12s ease}
+.graph [data-routes].path-muted{opacity:.17}
+.graph path[data-routes].path-related{stroke-width:3.7}
+.graph [data-node].path-related>rect{fill:#e1f0e5;stroke:#216755;stroke-width:1.8}
+.graph [data-node].path-active>rect{fill:#c9e5d6;stroke:#153a30;stroke-width:3}
+.route.path-related{background:#eaf4ec;border-radius:7px;box-shadow:inset 3px 0 var(--green);padding-inline:.5rem}
+@media(prefers-reduced-motion:reduce){.graph [data-routes]{transition:none}}
 .route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
 .route-controls{display:flex;align-items:center;justify-content:flex-end;gap:.65rem;flex-wrap:wrap}.route-in-view{display:inline-flex;align-items:center;gap:.3rem;margin:0;font-size:.82rem;white-space:nowrap;cursor:pointer}.route-in-view input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--green)}.view-selection{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin:.65rem 0}.view-selection span{border:1px solid var(--line);border-radius:6px;padding:.3rem .5rem;font-size:.87rem;background:#edf4ed;overflow-wrap:anywhere;max-width:100%}@media(max-width:600px){.route-heading{grid-template-columns:1fr}.route-controls{justify-content:flex-start}}
 .date-fields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.date-fields input{direction:ltr;text-align:center}.date-details{margin-top:.8rem}.date-details summary{cursor:pointer;font-weight:bold;font-size:.9rem}.node-route-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.node-route-picker select{grid-column:1/-1}
@@ -227,8 +234,10 @@ function buildGraph(routes, metadata={}) {
   const nodes = new Map(), edges = new Map();
   for (const [index, route] of routes) {
     const chain = sourceOrder(route.chain,metadata).map(name=>{
-      if (!nodes.has(name)) nodes.set(name, {name, divine:isAllahName(name), prophetic:isProphetName(name)||narratorRole(name,metadata)==='prophet', rank:0, incoming:0, next:[]});
-      return nodes.get(name);
+      if (!nodes.has(name)) nodes.set(name, {name, divine:isAllahName(name), prophetic:isProphetName(name)||narratorRole(name,metadata)==='prophet', rank:0, incoming:0, next:[], routes:new Set()});
+      const node=nodes.get(name);
+      node.routes.add(index+1);
+      return node;
     });
     // Place divine sources at the source end for drawing without changing the stored chain.
     const displayChain = [...chain.filter(node=>!node.divine), ...chain.filter(node=>node.divine)];
@@ -610,7 +619,8 @@ function makeDrawing(entries,previousLayout=null) {
       // Intermediate waypoints keep long links clear of other narrator boxes.
       path += ` L${b.x+offset} ${by}`;
     }
-    return `<path d="${path}" fill="none" stroke="${colors[kind]}" stroke-width="2.2"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(labels[kind])} · ${edge.routes.filter(n=>project.routes[n-1].kind===kind).join(', ')}</title></path>`;
+    const routeNumbers=edge.routes.filter(n=>project.routes[n-1].kind===kind);
+    return `<path data-routes="${routeNumbers.join(' ')}" d="${path}" fill="none" stroke="${colors[kind]}" stroke-width="2.2"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(labels[kind])} · ${routeNumbers.join(', ')}</title></path>`;
   }).join('')).join('');
   const strengthStops = [0,25,50,75,100].map(score =>
     `<stop offset="${score}%" stop-color="${strengthColor(score)}"/>`).join('');
@@ -641,7 +651,7 @@ function makeDrawing(entries,previousLayout=null) {
         + svgText(assessment.label,x+8,badgeY,12,{bold:true,color:strengthColor(assessment.tone)})
       : '';
     const dates=hasDate?svgText(node.dateText,x,assessment?y+23:y+14,12,{color:'#52665b'}):'';
-    return `<g data-node="${index}"><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="#fff" stroke="#acbdb0"/>`
+    return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="#fff" stroke="#acbdb0"/>`
       + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + '</g>';
   }).join('');
   const graphHeight = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
@@ -748,6 +758,44 @@ function routeKindSelect(index,route) {
   select.addEventListener('change',()=>changeRouteKind(index,select.value));
   return select;
 }
+// Highlight the union of actual displayed paths through a narrator, not
+// all graph-reachable nodes (which could imply a chain that was never reported).
+function bindPathHighlights(graph,list) {
+  const items=[...graph.querySelectorAll('[data-routes]')].map(el=>({
+    el,routes:el.dataset.routes.split(' ').map(Number)
+  }));
+  const membership=new Map(items.map(({el,routes})=>[el,routes]));
+  let hovered=null, focused=null;
+  function refresh() {
+    const active=hovered??focused;
+    const routeIds=new Set(active?membership.get(active):[]);
+    for(const {el,routes} of items) {
+      const related=!!active&&routes.some(n=>routeIds.has(n));
+      el.classList.toggle('path-related',related);
+      el.classList.toggle('path-muted',!!active&&!related);
+      el.classList.toggle('path-active',el===active);
+    }
+    for(const card of list.querySelectorAll('[data-route-number]')) {
+      card.classList.toggle('path-related',routeIds.has(Number(card.dataset.routeNumber)));
+    }
+  }
+  for(const node of graph.querySelectorAll('[data-node]')) {
+    node.addEventListener('pointerenter',event=>{
+      if(event.pointerType==='touch') return;
+      hovered=node;refresh();
+    });
+    node.addEventListener('pointerleave',()=>{
+      if(hovered===node) {hovered=null;refresh();}
+    });
+    node.addEventListener('focus',()=>{
+      if(node.matches(':focus-visible')) {focused=node;refresh();}
+    });
+    node.addEventListener('blur',()=>{
+      if(focused===node) {focused=null;refresh();}
+    });
+  }
+  graph.onpointerleave=()=>{if(hovered) {hovered=null;refresh();}};
+}
 function render(refineLayout=false) {
   const entries = [...project.routes.entries()];
   const visible = entries.filter(([index])=>routeIncluded(index));
@@ -769,6 +817,7 @@ function render(refineLayout=false) {
   $('timelineToggle').hidden=!drawing?.hasDates;
   $('timelineToggle').textContent=drawing?.timeline?'عرض مضغوط':'عرض زمني';
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
+  $('graph').onpointerleave=null;
   $('graph').innerHTML = drawing?.svg(false) ?? '';
   if (drawing) {
     $('graph').querySelectorAll('[data-node]').forEach(node => {
@@ -793,6 +842,7 @@ function render(refineLayout=false) {
   $('counts').textContent = `${visible.length} / ${entries.length} طريق · ${new Set(visible.flatMap(([,r])=>r.chain)).size} عقدة`;
   for (const [index,route] of entries) {
     const card = element('article','','route');
+    card.dataset.routeNumber=String(index+1);
     const title = element('strong',`${index+1}. ${route.source}`);
     title.dir = 'auto';
     const heading = element('div','','route-heading');
@@ -832,6 +882,7 @@ function render(refineLayout=false) {
     card.append(actions);
     list.append(card);
   }
+  if(drawing) bindPathHighlights($('graph'),list);
 }
 function resetForm() {
   editing = null;
