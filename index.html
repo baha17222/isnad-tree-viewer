@@ -174,7 +174,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
         <small>إخفاء بصري فقط؛ الأسانيد الأصلية لم تتغير.</small>
       </div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
-      <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="terminal-highlight">آخر راوٍ · تدرّج العلو والنزول</span></div>
+      <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="madar-highlight">★ مدار يدوي</span><span class="terminal-highlight">آخر راوٍ · تدرّج العلو والنزول</span></div>
       <section id="madarPanel" class="madar-panel" hidden aria-labelledby="madarHeading">
         <h3 id="madarHeading">مؤشر المدار</h3>
         <p id="madarSummary" class="muted"></p>
@@ -207,6 +207,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
   <form id="nodeForm">
     <h2 id="nodeHeading">تعديل الراوي</h2>
     <div id="nodeMadar" class="madar-node-stats" hidden></div>
+    <label id="manualMadarChoice" class="check"><input type="checkbox" id="markMadar">تحديد كمدار</label>
     <label for="nodeRoute">الطرق التي يرد فيها هذا الاسم</label>
     <div class="node-route-picker">
       <select id="nodeRoute" dir="auto"></select>
@@ -320,6 +321,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <section class="help-section" id="help-madar"><h3 tabindex="-1">مؤشر المدار وتفسير الألوان</h3>
 <p>يقيس مؤشر المدار انتشار الحديث في الطرق المعروضة، اعتماداً على نسبة الأسانيد المختلفة التي تمر بالراوي وعدد تلاميذه المباشرين في هذه الطرق. يُعدّ السند المتطابق مرة واحدة، ولا يُحسب النبي ﷺ أو لفظ الجلالة في ترتيب المدارات.</p>
 <p>المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)، ويكون صفراً لمن ليس له تلميذ أو له تلميذ واحد. مثال: راوٍ تمر به نصف الأسانيد وله تلميذان يحصل على 25.</p>
+<p>يمكنك تحديد راوٍ كمدار يدوياً من بطاقته بوضع علامة في مربع تحديد كمدار ثم حفظ الراوي. يظهر بالبرونزي مع علامة ★ مدار يدوي حتى عند إيقاف عرض المؤشر. إذا كان آخر راوٍ في طريق يبقى اللون الأزرق مع إطار برونزي. لا يتغير مؤشر المدار المحسوب، وتُحفظ العلامة مع المشروع وتظهر في التصدير ووضع عمى الألوان.</p>
 <h4>تدرّج العلو والنزول</h4><p>يتدرّج لون آخر راوٍ من الأزرق الفاتح للعلو (عدد روابط أقل) إلى الأزرق الأغمق للنزول (عدد روابط أكثر)، نسبةً إلى أقصر وأطول نهاية في الطرق المعروضة. إذا انتهت عدة طرق بالراوي نفسه، تُعرض قيمة أطول طريق إليه. يُحسب عدد الانتقالات بين الأسماء المدخلة دون لفظ الجلالة؛ لا يُفترض وجود رواة محذوفين. إذا تساوت الأطوال ظهر لون فاتح موحّد. لا يدل اللون على صحة الحديث.</p>
 <p>فعّل مؤشر المدار لترى الدرجات على البطاقات وجدول ترتيب الرواة. عند تغيير الطرق المختارة يعاد حساب الدرجات والألوان. الدرجة إحصاء وصفي، لا إثبات لاستقلال الطرق أو حكم على ثقة الراوي أو صحة الحديث.</p>
 <div class="help-table-wrap"><table class="help-table"><thead><tr><th>لون البطاقة</th><th>المعنى</th></tr></thead><tbody>
@@ -376,6 +378,10 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
+["تحديد كمدار", "Mark as Madar"],
+["★ مدار يدوي", "★ Manual madar"],
+["تعذّر قراءة المدارات المحددة يدوياً.", "Could not read manually marked madars."],
+["يمكنك تحديد راوٍ كمدار يدوياً من بطاقته بوضع علامة في مربع تحديد كمدار ثم حفظ الراوي. يظهر بالبرونزي مع علامة ★ مدار يدوي حتى عند إيقاف عرض المؤشر. إذا كان آخر راوٍ في طريق يبقى اللون الأزرق مع إطار برونزي. لا يتغير مؤشر المدار المحسوب، وتُحفظ العلامة مع المشروع وتظهر في التصدير ووضع عمى الألوان.", "To manually mark a narrator as a madar, tick Mark as Madar in the narrator card and save. Bronze highlighting and the ★ Manual madar label appear even when the Madar index display is off. A terminal narrator keeps their blue fill with a bronze outline. This does not change the calculated index. Manual marks are saved in the project and shown in exports and colorblind mode."],
 ["الرواة المخفيون", "Hidden narrators"],
 ["إظهار الراوي", "Restore narrator"],
 ["إظهار جميع الرواة", "Restore all narrators"],
@@ -855,8 +861,12 @@ function validate(data) {
     return {source:clean(route.source),narrationType:clean(narrationType),
       kind:typedKind(narrationType) ?? classify(chain,narratorRoles),chain,note:clean(route.note)};
   });
+  const marks=data.manualMadars??[];
+  if(!Array.isArray(marks)||marks.length>12000||marks.some(name=>!limited(name,160)||!clean(name))) throw new Error('تعذّر قراءة المدارات المحددة يدوياً.');
+  const names=new Set(routes.flatMap(route=>route.chain));
+  const manualMadars=[...new Set(marks.map(clean))].filter(name=>names.has(name)&&!isAllahName(name)&&!isProphetName(name)&&narratorRole(name,narratorRoles)!=='prophet');
   buildGraph(routes.entries(),narratorRoles);
-  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments,narratorDates};
+  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments,narratorDates,manualMadars};
 }
 
 function status(message='', error=false) {
@@ -1176,6 +1186,10 @@ function makeDrawing(entries,previousLayout=null) {
   if (!nodes.size) return null;
   const madar=calculateMadar(entries,project.narratorRoles);
   const highlights=madarHighlights(madar);
+  const manualMarked=new Set(project.manualMadars??[]);
+  for(const name of manualMarked) {
+    if(!highlights.has(name)) highlights.set(name,{fill:'hsl(37, 45%, 84%)',stroke:'hsl(33, 40%, 43%)'});
+  }
   const {lengths:terminals,min:shortest,max:longest}=terminalLengths(entries,project.narratorRoles);
   for(const n of nodes.values()) {
     n.dates=n.divine?null:datesOf(n.name);
@@ -1190,6 +1204,7 @@ function makeDrawing(entries,previousLayout=null) {
   if (!nodes.size) return null;
   const rows = Array.from({length:Math.max(...[...nodes.values()].map(n=>n.rank))+1},()=>[]);
   let hasStrengths = false;
+  const hasManual=[...nodes.keys()].some(name=>manualMarked.has(name));
   const add = point => (rows[point.rank] ??= []).push(point);
   for (const node of nodes.values()) {
     node.assessment = displayedAssessment(node.name);
@@ -1197,7 +1212,9 @@ function makeDrawing(entries,previousLayout=null) {
     const assessmentWidth = node.assessment ? textWidth(tr(node.assessment.label),12,true)+54 : 0;
     node.dateText=dateLabel(node.dates);
     const stat=madar.stats.get(node.name);
-    node.madarText=madarEnabled&&stat?(english?'Madar: ':'مدار: ')+madarScore(stat):'';
+    const scoreText=madarEnabled&&stat?(english?'Madar: ':'مدار: ')+madarScore(stat):'';
+    node.manualMadar=manualMarked.has(node.name);
+    node.madarText=node.manualMadar?[tr('★ مدار يدوي'),scoreText].filter(Boolean).join(' · '):scoreText;
     node.terminalText=terminals.has(node.name)?terminalCountLabel(terminals.get(node.name)):'';
     node.width = Math.ceil(Math.max(112,node.terminalText?textWidth(node.terminalText,12,true)+30:0,textWidth(node.name,17,true)+30,assessmentWidth,node.dateText?textWidth(node.dateText,12)+30:0,node.madarText?textWidth(node.madarText,12,true)+30:0));
     add(node);
@@ -1211,7 +1228,7 @@ function makeDrawing(entries,previousLayout=null) {
     }
     edge.points.push(edge.to);
   }
-  const gap = 18, padding = 30, halfHeight=(hasDates?32:21)+(madarEnabled?11:0)+(terminals.size?10:0), rowStep=(hasDates?88:68)+(madarEnabled?22:0)+(terminals.size?20:0), axisSpace=timeline?108:0;
+  const gap = 18, padding = 30, halfHeight=(hasDates?32:21)+((madarEnabled||hasManual)?11:0)+(terminals.size?10:0), rowStep=(hasDates?88:68)+((madarEnabled||hasManual)?22:0)+(terminals.size?20:0), axisSpace=timeline?108:0;
   const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout);
   const heading = entries.length===1 ? entries[0][1].source : project.title || tr('شجرة الإسناد');
   const sources = entries.map(([i,r]) => ({
@@ -1295,7 +1312,7 @@ function makeDrawing(entries,previousLayout=null) {
     const marked=terminal||high;
     const highlightAttrs=marked?` data-highlight="${terminal&&high?'both':terminal?'terminal':'madar'}" style="--highlight-fill:${fill};--highlight-stroke:${stroke}"`:'';
     const terminalBadge=terminal?svgText(node.terminalText,x,y+halfHeight-7,12,{bold:true,color:'#18362e'}):'';
-    return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${terminal&&high?2.8:1.6}"`:''}/>`
+    return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${node.manualMadar||terminal&&high?2.8:1.6}"`:''}/>`
       + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + madarBadge + terminalBadge + '</g>';
   }).join('');
   const graphHeight = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
@@ -1474,7 +1491,7 @@ function renderMadar() {
   if(panel.hidden) return;
   const {stats,total}=drawing.madar;
   $('madarSummary').textContent=tr(`حسب ${total} إسناد مميز من الطرق المعروضة.`);
-  const ranked=[...stats.values()].filter(s=>s.students.size>1).sort((a,b)=>b.score-a.score||b.chains-a.chains||b.students.size-a.students.size||a.name.localeCompare(b.name,'ar'));
+  const ranked=[...stats.values()].filter(s=>s.students.size>1||(project.manualMadars??[]).includes(s.name)).sort((a,b)=>b.score-a.score||b.chains-a.chains||b.students.size-a.students.size||a.name.localeCompare(b.name,'ar'));
   if(!ranked.length) {
     ranking.append(element('p',tr('لا يوجد تفرع إلى أكثر من تلميذ مباشر ضمن الطرق المعروضة.'),'muted'));
     return;
@@ -1488,7 +1505,7 @@ function renderMadar() {
   const body=element('tbody','');
   for(const stat of ranked) {
     const row=element('tr',''), nameCell=element('td','');
-    nameCell.append(action(stat.name,()=>openNode(stat.name)));
+    nameCell.append(action(((project.manualMadars??[]).includes(stat.name)?'★ ':'')+stat.name,()=>openNode(stat.name)));
     const coverage=element('td',`${stat.chains}/${total} (${Math.round(stat.coverage*100)}%)`);
     row.append(nameCell,coverage,element('td',String(stat.students.size)),element('td',madarScore(stat)));
     body.append(row);
@@ -1508,6 +1525,8 @@ function setNodeHidden(name,hide) {
 }
 function render(refineLayout=false) {
   renderHiddenNodes();
+  const available=new Set(project.routes.flatMap(route=>route.chain));
+  project.manualMadars=(project.manualMadars??[]).filter(name=>available.has(name));
   const entries = [...project.routes.entries()];
   const visible = entries.filter(([index])=>routeIncluded(index));
   drawing = makeDrawing(visible,refineLayout?drawing?.layout:null);
@@ -1538,7 +1557,7 @@ function render(refineLayout=false) {
       node.setAttribute('tabindex','0');
       node.setAttribute('role','button');
       const assessment = displayedAssessment(name);
-      node.setAttribute('aria-label',tr('بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:''))+(drawing.terminals.has(name)?'. '+terminalCountLabel(drawing.terminals.get(name)):''));
+      node.setAttribute('aria-label',tr('بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:''))+(drawing.terminals.has(name)?'. '+terminalCountLabel(drawing.terminals.get(name)):'')+((project.manualMadars??[]).includes(name)?'. '+tr('★ مدار يدوي'):''));
       node.addEventListener('click',()=>openNode(name));
       node.addEventListener('keydown',event=>{
         if (event.key==='Enter' || event.key===' ') {event.preventDefault(); openNode(name);}
@@ -1629,7 +1648,7 @@ function updateNodeFields() {
   sourceChoice.disabled = isProphet;
   $('propheticSourceChoice').hidden = isAllah;
   $('nodeDates').hidden=isAllah;
-  $('nodeGeneration').hidden = $('nodeAssessmentFields').hidden = isAllah || sourceChoice.checked;
+  $('manualMadarChoice').hidden = $('nodeGeneration').hidden = $('nodeAssessmentFields').hidden = isAllah || sourceChoice.checked;
 }
 function openNode(name) {
   selectedName = name;
@@ -1650,6 +1669,7 @@ function openNode(name) {
   const preferred=project.routes.findIndex((route,index)=>routeIncluded(index)&&route.chain.includes(name));
   if (preferred>=0) $('nodeRoute').value=preferred;
   $('nodeName').value = name;
+  $('markMadar').checked=(project.manualMadars??[]).includes(name);
   const role = narratorRole(name,project.narratorRoles);
   $('nodePropheticSource').checked = role==='prophet';
   $('nodeRole').value = role==='prophet' ? 'unknown' : role;
@@ -1817,7 +1837,10 @@ $('nodeForm').onsubmit = event => {
     if(birth!==null&&death!==null&&birth>death) throw new Error('لا يمكن أن تسبق الوفاة الميلاد.');
     if(!isAllah&&(birth!==null||death!==null)) Object.defineProperty(narratorDates,name,{value:{birth,death},enumerable:true,configurable:true});
     else delete narratorDates[name];
-    project = validate({...project,routes,narratorRoles,narratorAssessments,narratorDates});
+    const manualMadars=new Set(project.manualMadars??[]);
+    manualMadars.delete(selectedName);
+    if($('markMadar').checked&&!isAllah&&!isProphet) manualMadars.add(name);
+    project = validate({...project,routes,narratorRoles,narratorAssessments,narratorDates,manualMadars:[...manualMadars]});
     if(name!==selectedName && hiddenNodes.delete(selectedName)) hiddenNodes.add(name);
     if (editing!==null) {
       $('chain').value = $('chain').value.split(/\r?\n/u).map(old=>clean(old)===selectedName?name:old).join('\n');
