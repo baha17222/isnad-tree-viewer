@@ -167,11 +167,11 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
       <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
       <div id="hiddenNodesPanel" class="view-selection" hidden>
-        <label for="hiddenNodeChoice">الرواة المخفيون</label>
+        <label for="hiddenNodeChoice">الرواة المستبعدة طرقهم</label>
         <select id="hiddenNodeChoice" dir="auto"></select>
-        <button type="button" id="restoreNode">إظهار الراوي</button>
-        <button type="button" id="restoreAllNodes">إظهار جميع الرواة</button>
-        <small>إخفاء بصري فقط؛ الأسانيد الأصلية لم تتغير.</small>
+        <button type="button" id="restoreNode">استعادة طرق الراوي</button>
+        <button type="button" id="restoreAllNodes">استعادة جميع الطرق المخفية</button>
+        <small>تُستبعد الطرق التي تحتوي على هؤلاء الرواة من العرض فقط؛ الأسانيد الأصلية لم تتغير.</small>
       </div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
       <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="madar-highlight">★ مدار يدوي</span><span class="terminal-highlight">آخر راوٍ · تدرّج العلو والنزول</span></div>
@@ -214,7 +214,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
       <button type="button" id="showNodeRoute">عرض الطريق فقط</button>
       <button type="button" id="addNodeRoute">إضافة إلى العرض</button>
       <button type="button" id="showAllNodeRoutes" class="primary">عرض جميع طرق الراوي</button>
-      <button type="button" id="hideNode">إخفاء الراوي من العرض</button>
+      <button type="button" id="hideNode">إخفاء طرق الراوي</button>
     </div>
     <label for="nodeName">الاسم في جميع الطرق</label><input id="nodeName" dir="auto" maxlength="160" required>
     <label id="propheticSourceChoice" class="check"><input type="checkbox" id="nodePropheticSource" aria-controls="nodeGeneration nodeAssessmentFields">هذا الاسم للنبي ﷺ، صاحب الخبر</label>
@@ -296,8 +296,8 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 </section>
 <section class="help-section" id="help-narrators"><h3 tabindex="-1">بطاقات الرواة والجرح والتعديل</h3>
 <p>انقر على بطاقة راوٍ لفتح نافذة التعديل. غيّر اسمه في كل الطرق، أو حدّد طبقته (صحابي، تابعي، غير محددة). تعرض القائمة الطرق التي ورد فيها اسمه، ويمكنك عزل طريق منها أو إضافته إلى العرض.</p>
-<p>اضغط عرض جميع طرق الراوي لرؤية كل الأسانيد التي يرد فيها اسمه، حتى الطرق غير المعروضة حالياً. يحل هذا الاختيار محل العرض الحالي؛ اضغط عرض جميع الطرق للعودة إلى الشجرة الكاملة.</p>
-<p>لإخفاء راوٍ من الرسم، افتح بطاقته واضغط إخفاء الراوي من العرض. تختفي البطاقة والروابط المتصلة بها دون وصل من قبلها بمن بعدها، ودون حذف الاسم من الأسانيد أو تغيير حساب المدار وطول السند. استخدم قائمة الرواة المخفيين فوق الشجرة لإظهار راوٍ أو جميع الرواة. يُحفظ الإخفاء في رابط المشاركة لا في ملف JSON، ويظهر تنبيه الإخفاء في الصور المصدَّرة.</p>
+<p>اضغط عرض جميع طرق الراوي لرؤية كل الأسانيد التي يرد فيها اسمه، حتى الطرق غير المختارة حالياً، باستثناء الطرق المستبعدة بمرشحات الرواة. يحل هذا الاختيار محل اختيار الطرق الحالي؛ اضغط عرض جميع الطرق للعودة إلى الشجرة الكاملة.</p>
+<p>لاستبعاد جميع الطرق التي تحتوي على راوٍ، افتح بطاقته واضغط إخفاء طرق الراوي. تختفي الأسانيد كاملةً من الرسم، وتبقى الطرق الأخرى بما فيها الرواة المشتركون معها. يُعاد حساب المدار وطول السند وتوزيع الرسم بناءً على الطرق المعروضة، دون حذف أي طريق من المشروع أو تغيير أرقامه. استخدم قائمة الرواة المستبعدة طرقهم لاستعادة طرق راوٍ واحد أو جميع الطرق المخفية، أو اضغط عرض جميع الطرق لإلغاء التصفية والاختيار. يُحفظ الإخفاء في رابط المشاركة لا في ملف JSON، ويظهر تنبيه الإخفاء في الصور المصدَّرة.</p>
 <p>يُدمج تطابق الأسماء حرفياً عند رسم الشجرة، وليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة فقط بعد التحقق من أنها للشخص نفسه؛ ميّز بين المتشابهين. عند تغيير اسم إلى اسم موجود، فعّل خيار الدمج إذا تحققت من التطابق.</p>
 <p>اختر تقييماً مثل ثقة أو صدوق أو ضعيف، أو أدخل تقييماً مخصّصاً. اضبط لون التقدير من شريط أضعف إلى أقوى. تُعرض العبارة ولونها في البطاقة، ولا يحسب البرنامج صحة الحديث تلقائياً.</p>
 <figure class="help-strength-figure" aria-labelledby="helpStrengthCaption">
@@ -382,13 +382,15 @@ const en=new Map([
 ["★ مدار يدوي", "★ Manual madar"],
 ["تعذّر قراءة المدارات المحددة يدوياً.", "Could not read manually marked madars."],
 ["يمكنك تحديد راوٍ كمدار يدوياً من بطاقته بوضع علامة في مربع تحديد كمدار ثم حفظ الراوي. يظهر بالبرونزي مع علامة ★ مدار يدوي حتى عند إيقاف عرض المؤشر. إذا كان آخر راوٍ في طريق يبقى اللون الأزرق مع إطار برونزي. لا يتغير مؤشر المدار المحسوب، وتُحفظ العلامة مع المشروع وتظهر في التصدير ووضع عمى الألوان.", "To manually mark a narrator as a madar, tick Mark as Madar in the narrator card and save. Bronze highlighting and the ★ Manual madar label appear even when the Madar index display is off. A terminal narrator keeps their blue fill with a bronze outline. This does not change the calculated index. Manual marks are saved in the project and shown in exports and colorblind mode."],
-["الرواة المخفيون", "Hidden narrators"],
-["إظهار الراوي", "Restore narrator"],
-["إظهار جميع الرواة", "Restore all narrators"],
-["إخفاء الراوي من العرض", "Hide narrator from display"],
-["إخفاء بصري فقط؛ الأسانيد الأصلية لم تتغير.", "Display only; original isnads are unchanged."],
-["جميع الرواة في الطرق المختارة مخفيون. أظهر الرواة لاستعادة العرض.", "All narrators in the selected paths are hidden. Restore narrators to recover the view."],
-["لإخفاء راوٍ من الرسم، افتح بطاقته واضغط إخفاء الراوي من العرض. تختفي البطاقة والروابط المتصلة بها دون وصل من قبلها بمن بعدها، ودون حذف الاسم من الأسانيد أو تغيير حساب المدار وطول السند. استخدم قائمة الرواة المخفيين فوق الشجرة لإظهار راوٍ أو جميع الرواة. يُحفظ الإخفاء في رابط المشاركة لا في ملف JSON، ويظهر تنبيه الإخفاء في الصور المصدَّرة.", "To hide a narrator from the graph, open their card and click Hide narrator from display. The card and its incident links disappear without creating a new direct link, deleting the narrator from any chain, or changing Madar and chain-length calculations. Use Hidden narrators above the graph to restore one or all. Hidden status is included in shared links, not JSON project files; exported images disclose hidden nodes."],
+["الرواة المستبعدة طرقهم", "Narrator path filters"],
+["مستبعد بسبب الراوي", "Excluded by narrator"],
+["استعد طرق الراوي المخفية أولاً لتضمين هذا الطريق.", "Restore the hidden narrator’s paths first to include this path."],
+["استعادة طرق الراوي", "Restore narrator’s paths"],
+["استعادة جميع الطرق المخفية", "Restore all hidden paths"],
+["إخفاء طرق الراوي", "Hide narrator’s paths"],
+["تُستبعد الطرق التي تحتوي على هؤلاء الرواة من العرض فقط؛ الأسانيد الأصلية لم تتغير.", "Paths containing these narrators are excluded from the display only; original isnads are unchanged."],
+["جميع الطرق المختارة مستبعدة بسبب إخفاء طرق الرواة. استعد الطرق المخفية لاستعادة العرض.", "All selected paths are excluded by narrator filters. Restore hidden paths to recover the view."],
+["لاستبعاد جميع الطرق التي تحتوي على راوٍ، افتح بطاقته واضغط إخفاء طرق الراوي. تختفي الأسانيد كاملةً من الرسم، وتبقى الطرق الأخرى بما فيها الرواة المشتركون معها. يُعاد حساب المدار وطول السند وتوزيع الرسم بناءً على الطرق المعروضة، دون حذف أي طريق من المشروع أو تغيير أرقامه. استخدم قائمة الرواة المستبعدة طرقهم لاستعادة طرق راوٍ واحد أو جميع الطرق المخفية، أو اضغط عرض جميع الطرق لإلغاء التصفية والاختيار. يُحفظ الإخفاء في رابط المشاركة لا في ملف JSON، ويظهر تنبيه الإخفاء في الصور المصدَّرة.", "To exclude every path containing a narrator, open their card and click Hide narrator’s paths. Whole isnads disappear from the graph; unrelated paths and their shared narrators remain. Madar, chain length and layout are recalculated from displayed paths without deleting or renumbering any paths. Use Narrator path filters to restore one narrator’s paths or all hidden paths, or click Show all paths to clear filters and selection. Filters are saved in shared links, not JSON project files; exported images disclose excluded paths."],
 ["إنشاء رابط قصير", "Create short link"],
 ["الرابط القصير", "Short link"],
 ["نسخ الرابط القصير", "Copy short link"],
@@ -470,7 +472,7 @@ const en=new Map([
 ["رمادي منقّط", "Dotted gray"],
 ["النوع لم يُحدّد بعد", "Type not determined"],
 ["بطاقات الرواة والجرح والتعديل", "Narrator cards and jarh wa-taʿdil"],
-["اضغط عرض جميع طرق الراوي لرؤية كل الأسانيد التي يرد فيها اسمه، حتى الطرق غير المعروضة حالياً. يحل هذا الاختيار محل العرض الحالي؛ اضغط عرض جميع الطرق للعودة إلى الشجرة الكاملة.", "Click Show all paths through narrator to display every chain containing that narrator, including paths currently hidden. This replaces the current selection; click Show all paths to return to the full tree."],
+["اضغط عرض جميع طرق الراوي لرؤية كل الأسانيد التي يرد فيها اسمه، حتى الطرق غير المختارة حالياً، باستثناء الطرق المستبعدة بمرشحات الرواة. يحل هذا الاختيار محل اختيار الطرق الحالي؛ اضغط عرض جميع الطرق للعودة إلى الشجرة الكاملة.", "Click Show all paths through narrator to display every chain containing that narrator, including paths not currently selected, except paths excluded by narrator filters. This replaces the current selection; click Show all paths to return to the full tree."],
 ["انقر على بطاقة راوٍ لفتح نافذة التعديل. غيّر اسمه في كل الطرق، أو حدّد طبقته (صحابي، تابعي، غير محددة). تعرض القائمة الطرق التي ورد فيها اسمه، ويمكنك عزل طريق منها أو إضافته إلى العرض.", "Click a narrator card to open its editor. Rename that narrator across all paths, or select a generation (Companion, Successor, Unknown). The editor lists every path containing the name and lets you isolate or add one to the view."],
 ["يُدمج تطابق الأسماء حرفياً عند رسم الشجرة، وليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة فقط بعد التحقق من أنها للشخص نفسه؛ ميّز بين المتشابهين. عند تغيير اسم إلى اسم موجود، فعّل خيار الدمج إذا تحققت من التطابق.", "Exact name matches merge in the graph; this does not establish narrator identity. Standardize kunyas and abbreviated names only after verifying they refer to the same person; distinguish namesakes. When renaming to an existing name, enable Merge only if the identities match."],
 ["اختر تقييماً مثل ثقة أو صدوق أو ضعيف، أو أدخل تقييماً مخصّصاً. اضبط لون التقدير من شريط أضعف إلى أقوى. تُعرض العبارة ولونها في البطاقة، ولا يحسب البرنامج صحة الحديث تلقائياً.", "Choose an assessment such as thiqah, truthful, or weak, or enter a custom assessment. Adjust its color using the weaker-to-stronger slider. The label and color appear on the card; the app does not automatically authenticate hadiths."],
@@ -1172,16 +1174,9 @@ function terminalColor(count,min,max) {
     : `hsl(207, 65%, ${84-14*t}%)`;
 }
 const terminalCountLabel=count=>english?`Links: ${count}`:`عدد الروابط: ${count}`;
-function removeHiddenFromDrawing(nodes,edges) {
-  let count=0;
-  for (const name of hiddenNodes) if(nodes.delete(name)) count++;
-  for (const [key,edge] of edges) {
-    if(!nodes.has(edge.from.name)||!nodes.has(edge.to.name)) edges.delete(key);
-  }
-  return count;
-}
-const hiddenDrawingLabel=count=>english?`${count} hidden narrator(s) · visual omission only`:`رواة مخفيون: ${count} · إخفاء بصري فقط`;
-function makeDrawing(entries,previousLayout=null) {
+// Hidden narrators exclude complete routes before the graph is constructed.
+const hiddenDrawingLabel=count=>english?`${count} path(s) excluded by narrator filters`:`طرق مستبعدة بمرشحات الرواة: ${count}`;
+function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   if (!nodes.size) return null;
   const madar=calculateMadar(entries,project.narratorRoles);
@@ -1198,10 +1193,6 @@ function makeDrawing(entries,previousLayout=null) {
   const hasDates=[...nodes.values()].some(n=>n.year!==null);
   const timeline=timelineEnabled && hasDates ? timelineRanks(nodes,order) : null;
   if(!timeline) compactRanks(nodes,edges);
-  // Hide cards and their incident links only after calculating true ranks and statistics.
-  // Do not invent a direct transmission across a hidden narrator.
-  const hiddenCount=removeHiddenFromDrawing(nodes,edges);
-  if (!nodes.size) return null;
   const rows = Array.from({length:Math.max(...[...nodes.values()].map(n=>n.rank))+1},()=>[]);
   let hasStrengths = false;
   const hasManual=[...nodes.keys()].some(name=>manualMarked.has(name));
@@ -1367,11 +1358,17 @@ function action(label,callback,kind) {
 function normalizeSelection() {
   if (selectedRoutes!==null && selectedRoutes.size===project.routes.length) selectedRoutes=null;
 }
-function routeIncluded(index) {
+function routeSelected(index) {
   return selectedRoutes===null || selectedRoutes.has(index);
 }
+function routeHidden(index) {
+  return project.routes[index]?.chain.some(name=>hiddenNodes.has(name))??false;
+}
+function routeIncluded(index) {
+  return routeSelected(index) && !routeHidden(index);
+}
 function setRouteIncluded(index,included) {
-  if (!Number.isInteger(index) || index<0 || index>=project.routes.length) return;
+  if (!Number.isInteger(index) || index<0 || index>=project.routes.length || routeHidden(index)) return;
   if (selectedRoutes===null) {
     if (included) return;
     selectedRoutes=new Set(project.routes.keys());
@@ -1389,7 +1386,7 @@ function narratorRouteIndices(name) {
   return project.routes.flatMap((route,index)=>route.chain.includes(name)?[index]:[]);
 }
 function showRoutes(indices) {
-  const valid=indices.filter(index=>Number.isInteger(index)&&index>=0&&index<project.routes.length);
+  const valid=indices.filter(index=>Number.isInteger(index)&&index>=0&&index<project.routes.length&&!routeHidden(index));
   if (!valid.length) return;
   selectedRoutes = new Set(valid);
   normalizeSelection();
@@ -1517,7 +1514,7 @@ function renderHiddenNodes() {
   for (const name of hiddenNodes) if(!available.has(name)) hiddenNodes.delete(name);
   const panel=$('hiddenNodesPanel'), choice=$('hiddenNodeChoice'), old=choice.value;
   panel.hidden=!hiddenNodes.size;
-  choice.replaceChildren(...[...hiddenNodes].map(name=>new Option(name,name)));
+  choice.replaceChildren(...[...hiddenNodes].map(name=>new Option(name+' ('+narratorRouteIndices(name).length+')',name)));
   if(hiddenNodes.has(old)) choice.value=old;
 }
 function setNodeHidden(name,hide) {
@@ -1529,12 +1526,13 @@ function render(refineLayout=false) {
   project.manualMadars=(project.manualMadars??[]).filter(name=>available.has(name));
   const entries = [...project.routes.entries()];
   const visible = entries.filter(([index])=>routeIncluded(index));
-  drawing = makeDrawing(visible,refineLayout?drawing?.layout:null);
-  $('allRoutes').hidden = selectedRoutes===null;
+  const hiddenCount=entries.filter(([index])=>routeSelected(index)&&routeHidden(index)).length;
+  drawing = makeDrawing(visible,refineLayout?drawing?.layout:null,hiddenCount);
+  $('allRoutes').hidden = selectedRoutes===null && !hiddenNodes.size;
   $('treeTitle').textContent = tr(visible.length===1 ? 'عرض الطريق' : selectedRoutes===null ? 'الشجرة' : 'الطرق المختارة');
   const summary = $('viewSelection');
   summary.replaceChildren();
-  summary.hidden = selectedRoutes===null && visible.length!==1;
+  summary.hidden = selectedRoutes===null && !hiddenNodes.size && visible.length!==1;
   if (!summary.hidden) {
     summary.append(element('small',tr(`عرض ${visible.length} من ${entries.length} طريق:`)));
     for (const [index,route] of visible) {
@@ -1564,9 +1562,9 @@ function render(refineLayout=false) {
       });
     });
   } else {
-    const empty = element('p',tr(visible.length?'جميع الرواة في الطرق المختارة مخفيون. أظهر الرواة لاستعادة العرض.':entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
+    const empty = element('p',tr(hiddenCount?'جميع الطرق المختارة مستبعدة بسبب إخفاء طرق الرواة. استعد الطرق المخفية لاستعادة العرض.':entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
       'أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.'),'pad muted');
-    empty.dir = 'rtl';
+    empty.dir = english?'ltr':'rtl';
     $('graph').append(empty);
   }
   const list = $('routes');
@@ -1585,14 +1583,17 @@ function render(refineLayout=false) {
     const checkbox = element('input','');
     checkbox.type='checkbox';
     checkbox.id=`visibility-${index}`;
+    const excluded=routeHidden(index);
     checkbox.checked=routeIncluded(index);
+    checkbox.disabled=excluded;
+    if(excluded) include.title=tr('استعد طرق الراوي المخفية أولاً لتضمين هذا الطريق.');
     checkbox.setAttribute('aria-label',tr('تضمين الطريق في العرض: '+route.source));
     checkbox.addEventListener('change',()=>{
       setRouteIncluded(index,checkbox.checked);
       render();
       $(`visibility-${index}`)?.focus({preventScroll:true});
     });
-    include.append(checkbox,element('span',tr('في العرض')));
+    include.append(checkbox,element('span',tr(excluded?'مستبعد بسبب الراوي':'في العرض')));
     controls.append(routeKindSelect(index,route),include);
     heading.append(title,controls);
     const sequence = element('p',route.chain.map(name=>'\u2068'+name+'\u2069').join(' · '));
@@ -1604,7 +1605,7 @@ function render(refineLayout=false) {
     }
     const actions = element('div','','actions');
     const isolate = action(tr('عرض هذا الطريق فقط'),()=>showRoute(index));
-    isolate.disabled=visible.length===1 && routeIncluded(index);
+    isolate.disabled=excluded || (visible.length===1 && routeIncluded(index));
     actions.append(isolate,action(tr('تعديل'),()=>editRoute(index)),action(tr('حذف'),()=>{
       if (!confirm(tr('حذف الطريق من المشروع؟'))) return;
       project.routes.splice(index,1);
@@ -1657,7 +1658,7 @@ function openNode(name) {
   $('nodeMadar').textContent=stat?tr(`مؤشر المدار: ${madarScore(stat)} / 100 · الأسانيد المميزة: ${stat.chains}/${drawing.madar.total} (${Math.round(stat.coverage*100)}%) · التلاميذ المباشرون: ${stat.students.size}`):'';
   if(stat?.students.size) $('nodeMadar').title=[...stat.students].join('، ');
   else $('nodeMadar').title='';
-  const indices=narratorRouteIndices(name);
+  const indices=narratorRouteIndices(name).filter(index=>!routeHidden(index));
   const routeChoices=indices.map(index=>{
     const route=project.routes[index];
     return new Option(`${index+1}. ${route.source} · ${routeLabel(route)}`,index);
@@ -1665,7 +1666,7 @@ function openNode(name) {
   $('nodeRoute').replaceChildren(...routeChoices);
   $('showAllNodeRoutes').textContent=tr('عرض جميع طرق الراوي')+` (${indices.length})`;
   $('showAllNodeRoutes').disabled=!indices.length;
-  $('hideNode').textContent=tr(hiddenNodes.has(name)?'إظهار الراوي':'إخفاء الراوي من العرض');
+  $('hideNode').textContent=tr(hiddenNodes.has(name)?'استعادة طرق الراوي':'إخفاء طرق الراوي');
   const preferred=project.routes.findIndex((route,index)=>routeIncluded(index)&&route.chain.includes(name));
   if (preferred>=0) $('nodeRoute').value=preferred;
   $('nodeName').value = name;
@@ -1728,7 +1729,7 @@ $('addNodeRoute').onclick = ()=>{
   render();
 };
 $('showAllNodeRoutes').onclick = ()=>{
-  const indices=narratorRouteIndices(selectedName);
+  const indices=narratorRouteIndices(selectedName).filter(index=>!routeHidden(index));
   if(!indices.length) return;
   $('nodeDialog').close();
   showRoutes(indices);
@@ -1762,7 +1763,7 @@ $('nodeDialog').addEventListener('close',()=>{
 $('cancelNode').onclick = ()=>$('nodeDialog').close();
 $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
-$('allRoutes').onclick = ()=>{selectedRoutes=null;render();};
+$('allRoutes').onclick = ()=>{selectedRoutes=null;hiddenNodes.clear();render();};
 $('timelineToggle').onclick=()=>{timelineEnabled=!timelineEnabled;render();};
 $('recalculateLayout').onclick=()=>{
   if(!drawing) return;
