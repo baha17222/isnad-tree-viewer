@@ -118,7 +118,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 @media(prefers-reduced-motion:reduce){.graph [data-routes]{transition:none}}
 .route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
 .route-controls{display:flex;align-items:center;justify-content:flex-end;gap:.65rem;flex-wrap:wrap}.route-in-view{display:inline-flex;align-items:center;gap:.3rem;margin:0;font-size:.82rem;white-space:nowrap;cursor:pointer}.route-in-view input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--green)}.view-selection{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin:.65rem 0}.view-selection span{border:1px solid var(--line);border-radius:6px;padding:.3rem .5rem;font-size:.87rem;background:#edf4ed;overflow-wrap:anywhere;max-width:100%}@media(max-width:600px){.route-heading{grid-template-columns:1fr}.route-controls{justify-content:flex-start}}
-.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.date-fields input{direction:ltr;text-align:center}.date-details{margin-top:.8rem}.date-details summary{cursor:pointer;font-weight:bold;font-size:.9rem}.node-route-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.node-route-picker select,.node-route-picker #showAllNodeRoutes{grid-column:1/-1}
+.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.date-fields input{direction:ltr;text-align:center}.date-details{margin-top:.8rem}.date-details summary{cursor:pointer;font-weight:bold;font-size:.9rem}.node-route-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.node-route-picker select,.node-route-picker #showAllNodeRoutes,.node-route-picker #hideNode{grid-column:1/-1}#hiddenNodeChoice{width:auto;max-width:100%;min-width:0}#hiddenNodesPanel label{margin:0}
 .legend .unknown::before{border-top:3px dotted #65736d}.tag.unknown{color:#65736d}
 .legend .mawquf::before{border-top:3px solid #315c9b}.tag.mawquf{color:#315c9b}
 .strength-scale{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.8rem;color:var(--muted)}
@@ -166,6 +166,13 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
       </div>
       <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
+      <div id="hiddenNodesPanel" class="view-selection" hidden>
+        <label for="hiddenNodeChoice">الرواة المخفيون</label>
+        <select id="hiddenNodeChoice" dir="auto"></select>
+        <button type="button" id="restoreNode">إظهار الراوي</button>
+        <button type="button" id="restoreAllNodes">إظهار جميع الرواة</button>
+        <small>إخفاء بصري فقط؛ الأسانيد الأصلية لم تتغير.</small>
+      </div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
       <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="terminal-highlight">آخر راوٍ · تدرّج العلو والنزول</span></div>
       <section id="madarPanel" class="madar-panel" hidden aria-labelledby="madarHeading">
@@ -206,6 +213,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
       <button type="button" id="showNodeRoute">عرض الطريق فقط</button>
       <button type="button" id="addNodeRoute">إضافة إلى العرض</button>
       <button type="button" id="showAllNodeRoutes" class="primary">عرض جميع طرق الراوي</button>
+      <button type="button" id="hideNode">إخفاء الراوي من العرض</button>
     </div>
     <label for="nodeName">الاسم في جميع الطرق</label><input id="nodeName" dir="auto" maxlength="160" required>
     <label id="propheticSourceChoice" class="check"><input type="checkbox" id="nodePropheticSource" aria-controls="nodeGeneration nodeAssessmentFields">هذا الاسم للنبي ﷺ، صاحب الخبر</label>
@@ -288,6 +296,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <section class="help-section" id="help-narrators"><h3 tabindex="-1">بطاقات الرواة والجرح والتعديل</h3>
 <p>انقر على بطاقة راوٍ لفتح نافذة التعديل. غيّر اسمه في كل الطرق، أو حدّد طبقته (صحابي، تابعي، غير محددة). تعرض القائمة الطرق التي ورد فيها اسمه، ويمكنك عزل طريق منها أو إضافته إلى العرض.</p>
 <p>اضغط عرض جميع طرق الراوي لرؤية كل الأسانيد التي يرد فيها اسمه، حتى الطرق غير المعروضة حالياً. يحل هذا الاختيار محل العرض الحالي؛ اضغط عرض جميع الطرق للعودة إلى الشجرة الكاملة.</p>
+<p>لإخفاء راوٍ من الرسم، افتح بطاقته واضغط إخفاء الراوي من العرض. تختفي البطاقة والروابط المتصلة بها دون وصل من قبلها بمن بعدها، ودون حذف الاسم من الأسانيد أو تغيير حساب المدار وطول السند. استخدم قائمة الرواة المخفيين فوق الشجرة لإظهار راوٍ أو جميع الرواة. يُحفظ الإخفاء في رابط المشاركة لا في ملف JSON، ويظهر تنبيه الإخفاء في الصور المصدَّرة.</p>
 <p>يُدمج تطابق الأسماء حرفياً عند رسم الشجرة، وليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة فقط بعد التحقق من أنها للشخص نفسه؛ ميّز بين المتشابهين. عند تغيير اسم إلى اسم موجود، فعّل خيار الدمج إذا تحققت من التطابق.</p>
 <p>اختر تقييماً مثل ثقة أو صدوق أو ضعيف، أو أدخل تقييماً مخصّصاً. اضبط لون التقدير من شريط أضعف إلى أقوى. تُعرض العبارة ولونها في البطاقة، ولا يحسب البرنامج صحة الحديث تلقائياً.</p>
 <figure class="help-strength-figure" aria-labelledby="helpStrengthCaption">
@@ -367,6 +376,13 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
+["الرواة المخفيون", "Hidden narrators"],
+["إظهار الراوي", "Restore narrator"],
+["إظهار جميع الرواة", "Restore all narrators"],
+["إخفاء الراوي من العرض", "Hide narrator from display"],
+["إخفاء بصري فقط؛ الأسانيد الأصلية لم تتغير.", "Display only; original isnads are unchanged."],
+["جميع الرواة في الطرق المختارة مخفيون. أظهر الرواة لاستعادة العرض.", "All narrators in the selected paths are hidden. Restore narrators to recover the view."],
+["لإخفاء راوٍ من الرسم، افتح بطاقته واضغط إخفاء الراوي من العرض. تختفي البطاقة والروابط المتصلة بها دون وصل من قبلها بمن بعدها، ودون حذف الاسم من الأسانيد أو تغيير حساب المدار وطول السند. استخدم قائمة الرواة المخفيين فوق الشجرة لإظهار راوٍ أو جميع الرواة. يُحفظ الإخفاء في رابط المشاركة لا في ملف JSON، ويظهر تنبيه الإخفاء في الصور المصدَّرة.", "To hide a narrator from the graph, open their card and click Hide narrator from display. The card and its incident links disappear without creating a new direct link, deleting the narrator from any chain, or changing Madar and chain-length calculations. Use Hidden narrators above the graph to restore one or all. Hidden status is included in shared links, not JSON project files; exported images disclose hidden nodes."],
 ["إنشاء رابط قصير", "Create short link"],
 ["الرابط القصير", "Short link"],
 ["نسخ الرابط القصير", "Copy short link"],
@@ -743,6 +759,7 @@ const measure = document.createElement('canvas').getContext('2d');
 let project = structuredClone(example), editing = null, selectedName = '';
 // null means all routes; a Set contains the explicitly selected route indices.
 let selectedRoutes = null;
+const hiddenNodes = new Set();
 let drawing = null, timelineEnabled = true, madarEnabled = false;
 let sharedSession=false, sharedDirty=false;
 const datesOf=(name,dates=project.narratorDates)=>Object.hasOwn(dates??{},name)?dates[name]:null;
@@ -859,6 +876,7 @@ function persist(message='') {
 function setProject(data) {
   project = validate(data);
   selectedRoutes = null;
+  hiddenNodes.clear();
   $('projectTitle').value = project.title;
   resetForm();
   render();
@@ -1144,6 +1162,15 @@ function terminalColor(count,min,max) {
     : `hsl(207, 65%, ${84-14*t}%)`;
 }
 const terminalCountLabel=count=>english?`Links: ${count}`:`عدد الروابط: ${count}`;
+function removeHiddenFromDrawing(nodes,edges) {
+  let count=0;
+  for (const name of hiddenNodes) if(nodes.delete(name)) count++;
+  for (const [key,edge] of edges) {
+    if(!nodes.has(edge.from.name)||!nodes.has(edge.to.name)) edges.delete(key);
+  }
+  return count;
+}
+const hiddenDrawingLabel=count=>english?`${count} hidden narrator(s) · visual omission only`:`رواة مخفيون: ${count} · إخفاء بصري فقط`;
 function makeDrawing(entries,previousLayout=null) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   if (!nodes.size) return null;
@@ -1157,6 +1184,10 @@ function makeDrawing(entries,previousLayout=null) {
   const hasDates=[...nodes.values()].some(n=>n.year!==null);
   const timeline=timelineEnabled && hasDates ? timelineRanks(nodes,order) : null;
   if(!timeline) compactRanks(nodes,edges);
+  // Hide cards and their incident links only after calculating true ranks and statistics.
+  // Do not invent a direct transmission across a hidden narrator.
+  const hiddenCount=removeHiddenFromDrawing(nodes,edges);
+  if (!nodes.size) return null;
   const rows = Array.from({length:Math.max(...[...nodes.values()].map(n=>n.rank))+1},()=>[]);
   let hasStrengths = false;
   const add = point => (rows[point.rank] ??= []).push(point);
@@ -1189,7 +1220,8 @@ function makeDrawing(entries,previousLayout=null) {
   }));
   const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding+axisSpace));
   const terminalSpace=terminals.size?27:0;
-  const firstRowY = (hasStrengths ? 158 : 130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0);
+  const hiddenSpace=hiddenCount?23:0;
+  const firstRowY = (hasStrengths ? 158 : 130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0)+hiddenSpace;
   const shift = (width-left-layoutRight+axisSpace)/2;
   rows.forEach((row,rank) => {
     row.forEach(node => {
@@ -1294,8 +1326,9 @@ function makeDrawing(entries,previousLayout=null) {
     if (source.note) addWrapped(source.note.split(' '),14,'#52665b');
   }
   const height = y+30;
+  const hiddenLegend=hiddenCount?svgText(hiddenDrawingLabel(hiddenCount),width/2,firstRowY-halfHeight-13,12,{color:'#52665b',bold:true}):'';
   const base = `<defs>${markers}<linearGradient id="strength-gradient">${strengthStops}</linearGradient><linearGradient id="terminal-gradient">${terminalStops}</linearGradient></defs>`
-    + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + axis + links + boxes;
+    + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + hiddenLegend + axis + links + boxes;
   function svg(includeSources) {
     const h = includeSources ? height : graphHeight;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}${includeSources?bibliography:''}</svg>`;
@@ -1462,7 +1495,19 @@ function renderMadar() {
   }
   table.append(body);ranking.append(table);
 }
+function renderHiddenNodes() {
+  const available=new Set(project.routes.flatMap(route=>route.chain));
+  for (const name of hiddenNodes) if(!available.has(name)) hiddenNodes.delete(name);
+  const panel=$('hiddenNodesPanel'), choice=$('hiddenNodeChoice'), old=choice.value;
+  panel.hidden=!hiddenNodes.size;
+  choice.replaceChildren(...[...hiddenNodes].map(name=>new Option(name,name)));
+  if(hiddenNodes.has(old)) choice.value=old;
+}
+function setNodeHidden(name,hide) {
+  if(hide) hiddenNodes.add(name); else hiddenNodes.delete(name);
+}
 function render(refineLayout=false) {
+  renderHiddenNodes();
   const entries = [...project.routes.entries()];
   const visible = entries.filter(([index])=>routeIncluded(index));
   drawing = makeDrawing(visible,refineLayout?drawing?.layout:null);
@@ -1500,14 +1545,14 @@ function render(refineLayout=false) {
       });
     });
   } else {
-    const empty = element('p',tr(entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
+    const empty = element('p',tr(visible.length?'جميع الرواة في الطرق المختارة مخفيون. أظهر الرواة لاستعادة العرض.':entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
       'أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.'),'pad muted');
     empty.dir = 'rtl';
     $('graph').append(empty);
   }
   const list = $('routes');
   list.replaceChildren();
-  $('counts').textContent = tr(`${visible.length} / ${entries.length} طريق · ${new Set(visible.flatMap(([,r])=>r.chain)).size} عقدة`);
+  $('counts').textContent = tr(`${visible.length} / ${entries.length} طريق · ${drawing?.names.length??0} عقدة`);
   // Display selected routes first; retain canonical indices for labels, edits and exports.
   const sidebarEntries = [...visible, ...entries.filter(([index])=>!routeIncluded(index))];
   for (const [index,route] of sidebarEntries) {
@@ -1601,6 +1646,7 @@ function openNode(name) {
   $('nodeRoute').replaceChildren(...routeChoices);
   $('showAllNodeRoutes').textContent=tr('عرض جميع طرق الراوي')+` (${indices.length})`;
   $('showAllNodeRoutes').disabled=!indices.length;
+  $('hideNode').textContent=tr(hiddenNodes.has(name)?'إظهار الراوي':'إخفاء الراوي من العرض');
   const preferred=project.routes.findIndex((route,index)=>routeIncluded(index)&&route.chain.includes(name));
   if (preferred>=0) $('nodeRoute').value=preferred;
   $('nodeName').value = name;
@@ -1667,6 +1713,16 @@ $('showAllNodeRoutes').onclick = ()=>{
   $('nodeDialog').close();
   showRoutes(indices);
 };
+$('hideNode').onclick = ()=>{
+  setNodeHidden(selectedName,!hiddenNodes.has(selectedName));
+  $('nodeDialog').close();
+  render();
+};
+$('restoreNode').onclick=()=>{
+  setNodeHidden($('hiddenNodeChoice').value,false);
+  render();
+};
+$('restoreAllNodes').onclick=()=>{hiddenNodes.clear();render();};
 // A tap on the modal backdrop dismisses the card editor just like Cancel.
 // Ignore taps inside the dialog, including its padding and form controls.
 $('nodeDialog').addEventListener('click',event=>{
@@ -1762,6 +1818,7 @@ $('nodeForm').onsubmit = event => {
     if(!isAllah&&(birth!==null||death!==null)) Object.defineProperty(narratorDates,name,{value:{birth,death},enumerable:true,configurable:true});
     else delete narratorDates[name];
     project = validate({...project,routes,narratorRoles,narratorAssessments,narratorDates});
+    if(name!==selectedName && hiddenNodes.delete(selectedName)) hiddenNodes.add(name);
     if (editing!==null) {
       $('chain').value = $('chain').value.split(/\r?\n/u).map(old=>clean(old)===selectedName?name:old).join('\n');
     }
@@ -2013,10 +2070,13 @@ async function decodeShare(token) {
   const selection=view.selected;
   if(selection!==null&&(!Array.isArray(selection)||selection.length>result.routes.length||
      selection.some(i=>!Number.isInteger(i)||i<0||i>=result.routes.length))) throw new Error('Invalid selection');
-  return {project:result,view:{selected:selection,timeline:view.timeline!==false,madar:view.madar===true,fit:view.fit!==false,colorblind:view.colorblind===true}};
+  const hidden=view.hidden??[];
+  const names=new Set(result.routes.flatMap(route=>route.chain));
+  if(!Array.isArray(hidden)||hidden.length>names.size||hidden.some(name=>typeof name!=='string'||!names.has(name))) throw new Error('Invalid hidden narrators');
+  return {project:result,view:{selected:selection,hidden,timeline:view.timeline!==false,madar:view.madar===true,fit:view.fit!==false,colorblind:view.colorblind===true}};
 }
 function shareSnapshot() {
-  return {version:1,project,view:{selected:selectedRoutes===null?null:[...selectedRoutes],
+  return {version:1,project,view:{selected:selectedRoutes===null?null:[...selectedRoutes],hidden:[...hiddenNodes],
     timeline:timelineEnabled,madar:madarEnabled,fit:$('graph').classList.contains('fit'),colorblind}};
 }
 // Shortening is explicitly opt-in. Do not send project data when the dialog opens.
@@ -2179,6 +2239,7 @@ async function initializeStudio(){
       $('zoom').textContent=tr(snapshot.view.fit?'الحجم الفعلي':'ملاءمة العرض');
       setProject(snapshot.project);
       selectedRoutes=snapshot.view.selected===null?null:new Set(snapshot.view.selected);
+      for(const name of snapshot.view.hidden) hiddenNodes.add(name);
       normalizeSelection();render();
       $('sharedNotice').hidden=false;
     }catch{
