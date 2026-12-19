@@ -272,6 +272,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <section class="help-section" id="help-paths"><h3 tabindex="-1">الطرق والمصادر</h3>
 <p>بعد الضغط على أضف الطريق، تظهر الشجرة وقائمة الطرق. يمكنك تعديل المصدر أو السند أو نوع الرواية أو الملاحظة، أو حذف الطريق بعد التأكيد.</p>
 <p>لعرض طريق واحد اضغط عرض هذا الطريق فقط. حدّد مربعات في العرض للطرق الأخرى لإضافتها إلى الشجرة نفسها. اضغط عرض جميع الطرق لاستعادتها. عنوان المصدر يظهر عند عرض طريق واحد، وتظهر أسماء الطرق المختارة فوق الشجرة.</p>
+<p>تظهر الطرق المختارة مؤقتاً في أعلى قائمة المصادر، مع الاحتفاظ بأرقامها الأصلية. عند عرض جميع الطرق يعود ترتيب القائمة إلى ترتيب الإدخال.</p>
 <p>مرّر مؤشر الفأرة على بطاقة راوٍ لتظهر جميع الأسانيد المعروضة التي تمر به، وتخفت العقد والروابط غير المرتبطة. يؤدي الانتقال بالتركيز من لوحة المفاتيح إلى إبراز مماثل.</p>
 <p>على الهاتف، اضغط خارج بطاقة الراوي لإلغاء الإبراز، أو خارج نافذة التعديل لإغلاقها واستعادة الشجرة المعروضة.</p>
 </section>
@@ -427,6 +428,7 @@ const en=new Map([
 ["الطرق والمصادر", "Paths and sources"],
 ["بعد الضغط على أضف الطريق، تظهر الشجرة وقائمة الطرق. يمكنك تعديل المصدر أو السند أو نوع الرواية أو الملاحظة، أو حذف الطريق بعد التأكيد.", "After Add path, the graph and path list update. Edit the source, chain, type, or note, or delete the path after confirmation."],
 ["لعرض طريق واحد اضغط عرض هذا الطريق فقط. حدّد مربعات في العرض للطرق الأخرى لإضافتها إلى الشجرة نفسها. اضغط عرض جميع الطرق لاستعادتها. عنوان المصدر يظهر عند عرض طريق واحد، وتظهر أسماء الطرق المختارة فوق الشجرة.", "To isolate a route, click Show only this path. Check In view beside additional routes to add them to the same graph. Show all paths restores the full tree. The selected source title is shown for a single path, and selected path names appear above the graph."],
+["تظهر الطرق المختارة مؤقتاً في أعلى قائمة المصادر، مع الاحتفاظ بأرقامها الأصلية. عند عرض جميع الطرق يعود ترتيب القائمة إلى ترتيب الإدخال.", "Selected paths temporarily appear at the top of the source list, retaining their original entry numbers. Show all paths restores the original list order."],
 ["مرّر مؤشر الفأرة على بطاقة راوٍ لتظهر جميع الأسانيد المعروضة التي تمر به، وتخفت العقد والروابط غير المرتبطة. يؤدي الانتقال بالتركيز من لوحة المفاتيح إلى إبراز مماثل.", "Hover over a narrator to highlight every displayed chain passing through them and dim unrelated cards and links. Keyboard focus provides similar highlighting."],
 ["أنواع الرواية والروابط", "Report types and links"],
 ["اختر نوع الرواية عند إدخال الطريق أو من القائمة بجانب المصدر. اترك النوع فارغاً لاستخدام التصنيف التلقائي حسب طبقة الراوي المتصل بالنبي ﷺ؛ صحّح النوع يدوياً عند الحاجة. هذا التصنيف وصف للسند وليس حكماً بصحته.", "Choose the report type when adding a path or from its source-list dropdown. Leave it blank to classify automatically using the generation of the narrator reporting from the Prophet ﷺ; override it whenever needed. This describes the chain, not its authenticity."],
@@ -1506,7 +1508,9 @@ function render(refineLayout=false) {
   const list = $('routes');
   list.replaceChildren();
   $('counts').textContent = tr(`${visible.length} / ${entries.length} طريق · ${new Set(visible.flatMap(([,r])=>r.chain)).size} عقدة`);
-  for (const [index,route] of entries) {
+  // Display selected routes first; retain canonical indices for labels, edits and exports.
+  const sidebarEntries = [...visible, ...entries.filter(([index])=>!routeIncluded(index))];
+  for (const [index,route] of sidebarEntries) {
     const card = element('article','','route');
     card.dataset.routeNumber=String(index+1);
     const title = element('strong',`${index+1}. ${route.source}`);
