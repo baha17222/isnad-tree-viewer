@@ -396,7 +396,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 </section>
 <section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
 <p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار تدرّج بطاقات نهايات الطرق مع إطار متقطع وعدد الروابط المكتوب.</p>
-<p>استخدم شريط حجم خط الرواة بين التكبير وأزرار التصدير، وافتح إعدادات العرض لتغيير سماكة الروابط أو التباين العالي. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص. تُعاد حسابات الروابط تلقائياً. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
+<p>استخدم شريط حجم خط الرواة بين التكبير وأزرار التصدير، وافتح إعدادات العرض لتغيير سماكة الروابط أو التباين العالي. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص مع الحفاظ على ترتيب الفروع. لا يغيّر شريط الخط نسبة التكبير، حتى بعد ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
 </section>
 <section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
 <p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
@@ -442,7 +442,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
-["استخدم شريط حجم خط الرواة بين التكبير وأزرار التصدير، وافتح إعدادات العرض لتغيير سماكة الروابط أو التباين العالي. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص. تُعاد حسابات الروابط تلقائياً. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Use the Narrator font size slider between zoom and export controls. Open Display settings to change link thickness or high contrast. Narrator names change size at the current zoom level; cards grow only as needed for the text and links rearrange automatically. High contrast and colorblind mode can be combined. The compact magnifier follows the pointer or keyboard-focused narrator at exactly 4× the current tree view. Use Fullscreen to display the graph without the path list. The narrator font size control and 4× magnifier stay available beside Exit fullscreen; select Exit fullscreen or press Escape to return. Preferences are saved in your browser."],
+["استخدم شريط حجم خط الرواة بين التكبير وأزرار التصدير، وافتح إعدادات العرض لتغيير سماكة الروابط أو التباين العالي. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص مع الحفاظ على ترتيب الفروع. لا يغيّر شريط الخط نسبة التكبير، حتى بعد ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Use the Narrator font size slider between zoom and export controls. Open Display settings to change link thickness or high contrast. Narrator names change size at the current zoom level; cards grow only as needed while preserving branch order. The font slider never changes magnification, even after Fit view. High contrast and colorblind mode can be combined. The compact magnifier follows the pointer or keyboard-focused narrator at exactly 4× the current tree view. Use Fullscreen to display the graph without the path list. The narrator font size control and 4× magnifier stay available beside Exit fullscreen; select Exit fullscreen or press Escape to return. Preferences are saved in your browser."],
 ['إعدادات العرض','Display settings'],['ملء الشاشة','Fullscreen'],['إنهاء ملء الشاشة','Exit fullscreen'],['عدسة مكبرة','Magnifier'],['حجم خط الرواة','Narrator font size'],['تباين عالٍ','High contrast'],['سماكة الروابط','Link thickness'],['تطبيق الإعدادات','Apply settings'],['استعادة الإعدادات الافتراضية','Restore defaults'],['متوقف','Off'],['تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.','These settings are saved in your browser and do not change isnad data.'],
 ["تحديد كمدار", "Mark as Madar"],
 ["★ مدار يدوي", "★ Manual madar"],
@@ -1045,7 +1045,7 @@ function timelineRanks(nodes, order) {
   return {origin,step};
 }
 
-function compactRows(rows, edges, gap, rowStep, halfHeight=21, previous=null, rowDistances=null) {
+function compactRows(rows, edges, gap, rowStep, halfHeight=21, previous=null, rowDistances=null, preserveOrder=false) {
   const points=rows.flat(), originalRows=rows.map(row=>row.slice());
   const segments=rows.map(()=>[]);
   for (const p of points) { p.neighbors=[]; p.above=[]; p.below=[]; }
@@ -1065,13 +1065,13 @@ function compactRows(rows, edges, gap, rowStep, halfHeight=21, previous=null, ro
   const target=(p,neighbors=p.neighbors)=>neighbors.length
     ? neighbors.reduce((s,n)=>s+n.x,0)/neighbors.length : p.x;
   // Weighted isotonic regression fits each row without overlapping boxes.
-  function fit(row) {
+  function fit(row,desiredPosition=target) {
     const offsets=[], blocks=[];
     for (let i=0;i<row.length;i++) {
       const p=row[i];
       offsets[i]=i ? offsets[i-1]+(row[i-1].width+p.width)/2+gap : 0;
       const weight=Math.max(1,p.neighbors.length);
-      const desired=target(p)-offsets[i];
+      const desired=desiredPosition(p)-offsets[i];
       blocks.push({first:i,last:i,weight,sum:desired*weight,mean:desired});
       while (blocks.length>1 && blocks.at(-2).mean>blocks.at(-1).mean) {
         const b=blocks.pop(), a=blocks.at(-1);
@@ -1177,6 +1177,16 @@ function compactRows(rows, edges, gap, rowStep, halfHeight=21, previous=null, ro
     }
     remember();
   }
+  if(preserveOrder&&previous?.xs?.length===points.length){
+    // Font changes retain the existing branch order and node positions where
+    // possible. Resolve only overlaps caused by the newly measured card widths.
+    restore(previous.xs);
+    for(const row of rows)fit(row,p=>p.x);
+    remember();
+    let left=Infinity,right=-Infinity;
+    for(const p of points){left=Math.min(left,p.x-p.width/2);right=Math.max(right,p.x+p.width/2);}
+    return {left,right,layout:{xs:bestX,seed:previous.seed??0,...best}};
+  }
   const large=points.length>1800, small=points.length<=450;
   if(previous?.xs.length===points.length) { restore(previous.xs); remember(); }
   // Keep the incumbent; extra recalculations search additional arrangements
@@ -1261,7 +1271,7 @@ function terminalColor(count,min,max) {
 const terminalCountLabel=count=>english?`Links: ${count}`:`عدد الروابط: ${count}`;
 // Hidden narrators exclude complete routes before the graph is constructed.
 const hiddenDrawingLabel=count=>english?`${count} path(s) excluded by narrator filters`:`طرق مستبعدة بمرشحات الرواة: ${count}`;
-function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
+function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=false) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   // Font sizing changes text and required card bounds, not graph magnification.
   const nameSize=a11y.fontSize, nameLine=Math.ceil(nameSize*1.35), detailSize=12, detailLine=18, boldNames=true, lineThickness=a11y.thickness;
@@ -1315,7 +1325,7 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
   const halfHeight=Math.max(21,...rowHalves), rowStep=2*halfHeight+rowGap;
   // Keep a uniform vertical timeline; use compact, content-aware rows otherwise.
   const rowDistances=rows.slice(1).map((_,i)=>timeline?rowStep:Math.max(32,rowHalves[i]+rowHalves[i+1]+rowGap));
-  const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout,rowDistances);
+  const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout,rowDistances,preserveOrder);
   const heading = entries.length===1 ? entries[0][1].source : project.title || tr('شجرة الإسناد');
   const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding+axisSpace));
   const terminalSpace=terminals.size?27:0;
@@ -1588,14 +1598,14 @@ function renderHiddenNodes() {
 function setNodeHidden(name,hide) {
   if(hide) hiddenNodes.add(name); else hiddenNodes.delete(name);
 }
-function render(refineLayout=false) {
+function render(refineLayout=false,preserveFontLayout=false) {
   renderHiddenNodes();
   const available=new Set(project.routes.flatMap(route=>route.chain));
   project.manualMadars=(project.manualMadars??[]).filter(name=>available.has(name));
   const entries = [...project.routes.entries()];
   const visible = entries.filter(([index])=>routeIncluded(index));
   const hiddenCount=entries.filter(([index])=>routeSelected(index)&&routeHidden(index)).length;
-  drawing = makeDrawing(visible,refineLayout?drawing?.layout:null,hiddenCount);
+  drawing = makeDrawing(visible,(refineLayout||preserveFontLayout)?drawing?.layout:null,hiddenCount,preserveFontLayout);
   $('allRoutes').hidden = selectedRoutes===null && !hiddenNodes.size;
   $('treeTitle').textContent = tr(visible.length===1 ? 'عرض الطريق' : selectedRoutes===null ? 'الشجرة' : 'الطرق المختارة');
   const summary = $('viewSelection');
@@ -1943,18 +1953,20 @@ function restoreFontAnchor(anchor){
   }else{graph.scrollLeft=anchor.left;graph.scrollTop=anchor.top;}
 }
 function setA11y(next){
-  const previous=a11y, updated=validatedA11y(next);
+  const previous=a11y, updated=validatedA11y(next), fontChanged=!!drawing&&updated.fontSize!==previous.fontSize;
   let anchor=null;
-  if(drawing&&updated.fontSize!==previous.fontSize){
+  if(fontChanged){
     const graph=$('graph');
     anchor=captureFontAnchor();
-    // The previous fit scale must stay fixed: refitting would cancel the font change,
-    // and jumping to 100% would magnify the entire tree. Keep exactly the visible scale.
+    // Lock the actual displayed magnification BEFORE regenerating geometry.
+    // The explicit zoom state survives every font change, including in fit view.
     const scale=displayedGraphZoom();
-    if(graph.classList.contains('fit')&&scale>0){graphZoom=scale;graph.classList.remove('fit');}
+    if(Number.isFinite(scale)&&scale>0)graphZoom=scale;
+    graph.classList.remove('fit');
   }
   a11y=updated;
-  applyA11yAppearance();saveA11y();render();restoreFontAnchor(anchor);
+  applyA11yAppearance();saveA11y();render(false,fontChanged);
+  restoreFontAnchor(anchor);
 }
 $('linkThickness').addEventListener('input',syncA11yValues);
 $('accessibilityButton').onclick=()=>{fillA11yForm();$('accessibilityDialog').showModal();};
@@ -2029,8 +2041,13 @@ function updateZoomControls(){
 function applyGraphZoom(){
   const graph=$('graph'), svg=graph.querySelector('svg');
   if(svg&&drawing){
-    svg.style.width=graph.classList.contains('fit')?'':drawing.width*graphZoom+'px';
-    svg.style.height=graph.classList.contains('fit')?'':'auto';
+    const fit=graph.classList.contains('fit');
+    // Fix both SVG dimensions at the same independent scale, rather than
+    // relying on intrinsic aspect-ratio sizing after the font layout changes.
+    svg.style.width=fit?'':drawing.width*graphZoom+'px';
+    svg.style.height=fit?'auto':drawing.height*graphZoom+'px';
+    svg.style.maxWidth=fit?'100%':'none';
+    svg.style.maxHeight='none';
   }
   updateZoomControls();
   updateMagnifier();
