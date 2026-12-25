@@ -378,6 +378,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 </section>
 <section class="help-section" id="help-timeline"><h3 tabindex="-1">الخط الزمني وترتيب الروابط</h3>
 <p>افتح بطاقة الراوي وأدخل سنة الميلاد أو الوفاة بالهجري عند معرفتها. استخدم السالب لما قبل الهجرة (مثلاً -20)، واترك المجهول خالياً. لا تخمّن تاريخاً لراوٍ مبهم.</p>
+<p>إذا كانت سنة وفاة الشيخ أسبق من سنة ميلاد تلميذه، يُرسم الرابط بينهما بخط طويل متقطع في العرضين الزمني والمضغوط. لا تُعلّم الروابط ذات التواريخ المجهولة أو المتساوية، ولا يتغير نوع الرواية أو الحكم عليها.</p>
 <p>يُرتّب العرض الزمني البطاقات تقريبياً حسب التاريخ المتاح، أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب السند ومنع التداخل. ليس موضع البطاقة تاريخاً للسماع. بدّل إلى العرض المضغوط لإزالة المحور الزمني.</p>
 <p>اضغط إعادة ترتيب الروابط لتجربة ترتيبات تقلّل طول الروابط وتقاطعها. يمكن تكرار ذلك؛ يحتفظ البرنامج بالترتيب الأفضل الذي وجده وفق المقياس المستخدم، دون ضمان الحل الأمثل لكل شجرة. بدّل بين ملاءمة العرض والحجم الفعلي للقراءة أو التمرير. استخدم + و− لتغيير التكبير بنحو ١٥٪ في كل خطوة، أو Ctrl مع عجلة الفأرة فوق الشجرة. استخدم Shift مع زر التكبير أو التصغير لخطوات أدق (٥٪). أدخل النسبة المئوية مباشرة ثم اضغط Enter؛ يصل التكبير إلى ٨٠٠٪. عند التركيز على الشجرة يمكنك استخدام + و− من لوحة المفاتيح، أو 0 لملاءمة العرض. يمكنك التمرير أفقياً وعمودياً عند التكبير. لا يتغير حجم ملفات التصدير.</p>
 </section>
@@ -442,6 +443,8 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
+["توفي الشيخ قبل ولادة التلميذ","Teacher died before student was born"],
+["إذا كانت سنة وفاة الشيخ أسبق من سنة ميلاد تلميذه، يُرسم الرابط بينهما بخط طويل متقطع في العرضين الزمني والمضغوط. لا تُعلّم الروابط ذات التواريخ المجهولة أو المتساوية، ولا يتغير نوع الرواية أو الحكم عليها.","If a teacher's death year precedes a student's birth year, their link is drawn with long dashes in both timeline and compact views. Missing or equal years are not flagged. This does not change the report type or its grading."],
 ["استخدم شريط حجم خط الرواة بين التكبير وأزرار التصدير، وافتح إعدادات العرض لتغيير سماكة الروابط أو التباين العالي. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص مع الحفاظ على ترتيب الفروع. لا يغيّر شريط الخط نسبة التكبير، حتى بعد ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Use the Narrator font size slider between zoom and export controls. Open Display settings to change link thickness or high contrast. Narrator names change size at the current zoom level; cards grow only as needed while preserving branch order. The font slider never changes magnification, even after Fit view. High contrast and colorblind mode can be combined. The compact magnifier follows the pointer or keyboard-focused narrator at exactly 4× the current tree view. Use Fullscreen to display the graph without the path list. The narrator font size control and 4× magnifier stay available beside Exit fullscreen; select Exit fullscreen or press Escape to return. Preferences are saved in your browser."],
 ['إعدادات العرض','Display settings'],['ملء الشاشة','Fullscreen'],['إنهاء ملء الشاشة','Exit fullscreen'],['عدسة مكبرة','Magnifier'],['حجم خط الرواة','Narrator font size'],['تباين عالٍ','High contrast'],['سماكة الروابط','Link thickness'],['تطبيق الإعدادات','Apply settings'],['استعادة الإعدادات الافتراضية','Restore defaults'],['متوقف','Off'],['تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.','These settings are saved in your browser and do not change isnad data.'],
 ["تحديد كمدار", "Mark as Madar"],
@@ -856,6 +859,8 @@ function restoreA11y(){
 }
 let sharedSession=false, sharedDirty=false;
 const datesOf=(name,dates=project.narratorDates)=>Object.hasOwn(dates??{},name)?dates[name]:null;
+const chronologyConflict=(teacher,student)=>Number.isFinite(teacher?.death)&&Number.isFinite(student?.birth)&&teacher.death<student.birth;
+const chronologyDash=' stroke-dasharray="14 6"';
 const dateYear=d=>d ? (d.birth!==null && d.death!==null ? (d.birth+d.death)/2 : d.birth??d.death) : null;
 const yearLabel=y=>y<0 ? Math.abs(y)+(english?' BH':' ق.هـ') : y===0 ? (english?'Hijrah':'الهجرة') : y+(english?' AH':' هـ');
 const dateLabel=d=>d ? [d.birth!==null?(english?'B: ':'م: ')+yearLabel(d.birth):'',d.death!==null?(english?'D: ':'و: ')+yearLabel(d.death):''].filter(Boolean).join(' · ') : '';
@@ -1289,6 +1294,11 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     n.dates=n.divine?null:datesOf(n.name);
     n.year=dateYear(n.dates);
   }
+  let hasChronologyConflict=false;
+  for(const edge of edges.values()) {
+    edge.chronologyConflict=chronologyConflict(edge.from.dates,edge.to.dates);
+    hasChronologyConflict ||= edge.chronologyConflict;
+  }
   const hasDates=[...nodes.values()].some(n=>n.year!==null);
   const timeline=timelineEnabled && hasDates ? timelineRanks(nodes,order) : null;
   if(!timeline) compactRanks(nodes,edges);
@@ -1330,7 +1340,8 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
   const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding+axisSpace));
   const terminalSpace=terminals.size?27:0;
   const hiddenSpace=hiddenCount?23:0;
-  const firstRowY=(hasStrengths?158:130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0)+hiddenSpace-21+rowHalves[0];
+  const chronologySpace=hasChronologyConflict?26:0;
+  const firstRowY=(hasStrengths?158:130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0)+hiddenSpace+chronologySpace-21+rowHalves[0];
   const rowYs=[firstRowY];
   for(const distance of rowDistances)rowYs.push(rowYs.at(-1)+distance);
   const shift = (width-left-layoutRight+axisSpace)/2;
@@ -1365,7 +1376,8 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
       path += ` L${b.x+offset} ${by}`;
     }
     const routeNumbers=edge.routes.filter(n=>project.routes[n-1].kind===kind);
-    return `<path data-routes="${routeNumbers.join(' ')}" d="${path}" fill="none" stroke="${graphColors[kind]}" stroke-width="${lineThickness}"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(tr(labels[kind]))} · ${routeNumbers.join(', ')}</title></path>`;
+    const warning=edge.chronologyConflict?' · '+tr('توفي الشيخ قبل ولادة التلميذ')+' ('+yearLabel(edge.from.dates.death)+' / '+yearLabel(edge.to.dates.birth)+')':'';
+    return `<path data-routes="${routeNumbers.join(' ')}"${edge.chronologyConflict?' data-chronology-conflict="true"':''} d="${path}" fill="none" stroke="${graphColors[kind]}" stroke-width="${lineThickness}"${edge.chronologyConflict?chronologyDash:dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(tr(labels[kind])+warning)} · ${routeNumbers.join(', ')}</title></path>`;
   }).join('')).join('');
   const strengthStops = [0,25,50,75,100].map(score =>
     `<stop offset="${score}%" stop-color="${strengthColor(score)}"/>`).join('');
@@ -1413,8 +1425,14 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
   }).join('');
   const height = rowYs.at(-1)+rowHalves.at(-1)+32;
   const hiddenLegend=hiddenCount?svgText(hiddenDrawingLabel(hiddenCount),width/2,firstRowY-rowHalves[0]-13,12,{color:'#52665b',bold:true}):'';
+  const chronologyLegend=hasChronologyConflict?(()=>{
+    const label=tr('توفي الشيخ قبل ولادة التلميذ'), y=firstRowY-rowHalves[0]-13-hiddenSpace;
+    const start=width/2-(textWidth(label,13,true)+54)/2;
+    return `<path d="M${start} ${y-4} h40" stroke="${a11y.contrast?'#111':'#52665b'}" stroke-width="${Math.max(3,lineThickness)}"${chronologyDash}/>`
+      +svgText(label,width/2+27,y,13,{color:'#52665b',bold:true});
+  })():'';
   const base = `<defs>${markers}<linearGradient id="strength-gradient">${strengthStops}</linearGradient><linearGradient id="terminal-gradient">${terminalStops}</linearGradient></defs>`
-    + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + hiddenLegend + axis + links + boxes;
+    + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + chronologyLegend + hiddenLegend + axis + links + boxes;
   function svg() {
     const h = height;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="${a11y.contrast?'#fff':'#f9faf4'}"/>${base}</svg>`;
