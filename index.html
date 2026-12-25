@@ -114,7 +114,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 #madarToggle[aria-pressed="true"]{background:#f4ebdc;color:#6b4a2b;border-color:#b49a75}
 .graph [data-routes]{transition:opacity .12s ease}
 .graph [data-routes].path-muted{opacity:.17}
-.graph path[data-routes].path-related{stroke-width:3.7}
+.graph path[data-routes].path-related{stroke-width:var(--highlight-link-width,3.7)}
 .graph [data-node].path-related>rect{fill:#e1f0e5;stroke:#216755;stroke-width:1.8}
 .graph [data-node].path-active>rect{fill:#c9e5d6;stroke:#153a30;stroke-width:3}
 .graph [data-node][data-highlight]>rect{fill:var(--highlight-fill);stroke:var(--highlight-stroke)}
@@ -134,6 +134,47 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 .strength-scale input::-webkit-slider-thumb{appearance:none;width:1rem;height:1rem;border:2px solid #18362e;border-radius:50%;background:#fff}
 .strength-scale input::-moz-range-thumb{width:.8rem;height:.8rem;border:2px solid #18362e;border-radius:50%;background:#fff}
 @media(max-width:810px){main{grid-template-columns:1fr}.workspace{grid-row:1}.graph{max-height:54vh}} 
+.graph-stage{position:relative;min-width:0}
+#accessibilityDialog{max-width:min(94vw,650px);max-height:92vh;overflow:auto}
+.accessibility-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.accessibility-fields input[type=range]{accent-color:var(--green);min-height:44px;padding:0;border:0}
+.accessibility-fields output{font-weight:bold;white-space:nowrap}
+.accessibility-fields input[type=checkbox]{min-width:22px;min-height:22px;accent-color:var(--green)}
+.accessibility-fields .check{min-height:40px;margin:.2rem 0}
+#accessibilityButton,#fullscreenToggle,#readingToggle,#magnifierToggle{min-height:44px}
+#readingToggle[aria-pressed=true],#magnifierToggle[aria-pressed=true],#fullscreenToggle[aria-pressed=true]{background:#dcefff;color:#163e63;border-color:#32678b}
+#readingView{overflow:auto;max-height:72vh;background:white;padding:1rem 1.2rem;line-height:1.65;overscroll-behavior:contain}
+#readingView article+article{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+#readingView h3{font-size:1.05rem;overflow-wrap:anywhere}
+#readingView ol{padding-inline-start:1.7rem;font-size:var(--reading-name-size,1.0625rem);line-height:1.65}
+#readingView li{padding:.16em 0;overflow-wrap:anywhere}
+#readingView li button{font:inherit;text-align:start;padding:.15em .4em;background:transparent;border-color:transparent;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-decoration:underline}
+#readingView li button:hover,#readingView li button:focus-visible{border-color:var(--green);background:#edf4ed}
+#graphMagnifier{position:absolute;inset-block-end:1rem;inset-inline-end:1rem;width:min(320px,69%);height:200px;max-height:65%;pointer-events:none;background:white;border:3px solid #18362e;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px #0004;z-index:2;display:flex;flex-direction:column}
+#graphMagnifier strong{background:#18362e;color:#fff;padding:.25rem .45rem;font-size:.85rem}
+#graphMagnifier svg{flex:1;min-height:0;width:100%;height:100%;display:block;background:white}
+:root.ui-large #studioView,:root.ui-large #helpPage{grid-template-columns:minmax(0,1fr)}
+:root.ui-large .workspace{grid-row:1}
+:root.ui-large .help-nav{position:static}
+:root.ui-large .route-heading{grid-template-columns:minmax(0,1fr)}
+body.high-contrast{--ink:#101010;--muted:#222;--line:#333;--paper:#fff;--green:#12483b;--gold:#713600;background:#fff}
+body.high-contrast .graph{background:#fff}
+body.high-contrast header{background:#111;color:#fff}
+body.high-contrast header p,body.high-contrast header small{color:#fff}
+body.high-contrast header button{color:#111}
+body.high-contrast .panel,body.high-contrast button,body.high-contrast input,body.high-contrast select,body.high-contrast textarea,body.high-contrast dialog{border-color:#333}
+body.high-contrast .graph [data-routes].path-muted{opacity:.65}
+body.high-contrast .graph [data-node]:focus-visible>rect{stroke:#000;stroke-width:4}
+body.high-contrast :is(button,input,select,textarea,summary):focus-visible{outline:3px solid #005a9c;outline-offset:2px}
+body.tree-fullscreen{overflow:hidden}
+body.tree-fullscreen header,body.tree-fullscreen #studioView>aside,body.tree-fullscreen #routeListPanel{display:none}
+body.tree-fullscreen #studioView{padding:0;margin:0}
+body.tree-fullscreen .workspace{position:fixed;inset:0;z-index:30;border:0;border-radius:0;display:flex;flex-direction:column;min-width:0;max-width:none;background:white}
+body.tree-fullscreen .workspace>.pad:first-child{flex:0 1 auto;max-height:48vh;overflow:auto;overscroll-behavior:contain}
+body.tree-fullscreen .graph-stage{flex:1;min-height:0;display:flex;flex-direction:column}
+body.tree-fullscreen .graph,body.tree-fullscreen #readingView{flex:1;min-height:0;max-height:none}
+@media(max-width:810px){#readingView{max-height:54vh}#graphMagnifier{height:155px;width:min(260px,72%)}}
 </style>
 </head>
 <body>
@@ -170,7 +211,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إمكانية الوصول</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="readingToggle" type="button" aria-pressed="false">عرض نصي</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
       <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
@@ -191,10 +232,30 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
       </section>
       <p id="status" class="message" role="status"></p>
     </div>
-    <div id="graph" class="graph fit" tabindex="0" aria-label="عارض الشجرة"></div>
-    <div class="pad"><div class="bar"><h2>الطرق والمصادر</h2><small id="counts"></small></div><div id="routes"></div></div>
+    <div class="graph-stage"><div id="graph" class="graph fit" tabindex="0" aria-label="عارض الشجرة"></div>
+      <section id="readingView" tabindex="0" aria-label="عرض نصي" hidden></section>
+      <div id="graphMagnifier" aria-hidden="true" hidden><strong>عدسة مكبرة</strong><div id="magnifierContent" style="flex:1;min-height:0;display:flex"></div></div>
+    </div>
+    <div class="pad" id="routeListPanel"><div class="bar"><h2>الطرق والمصادر</h2><small id="counts"></small></div><div id="routes"></div></div>
   </section>
 </main>
+<dialog id="accessibilityDialog" aria-labelledby="accessibilityHeading">
+  <form id="accessibilityForm">
+    <h2 id="accessibilityHeading">إعدادات إمكانية الوصول</h2>
+    <div class="accessibility-fields">
+      <div class="setting-row"><label for="narratorFontSize">حجم خط الرواة</label><output id="narratorFontValue" for="narratorFontSize"></output></div><input id="narratorFontSize" type="range" min="14" max="40" step="1">
+      <div class="setting-row"><label for="minNarratorFontSize">الحد الأدنى لحجم الخط عند الملاءمة</label><output id="minNarratorFontValue" for="minNarratorFontSize"></output></div><input id="minNarratorFontSize" type="range" min="0" max="24" step="1">
+      <label for="interfaceFontScale">حجم خط الواجهة</label><select id="interfaceFontScale"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select>
+      <label class="check"><input id="boldNarrators" type="checkbox">خط عريض لأسماء الرواة</label>
+      <label class="check"><input id="highContrast" type="checkbox">تباين عالٍ</label>
+      <div class="setting-row"><label for="linkThickness">سماكة الروابط</label><output id="linkThicknessValue" for="linkThickness"></output></div><input id="linkThickness" type="range" min="1" max="6" step=".2">
+      <label class="check"><input id="readingMode" type="checkbox">عرض نصي</label>
+      <label class="check"><input id="magnifierMode" type="checkbox">عدسة مكبرة</label>
+    </div>
+    <p class="muted">تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.</p>
+    <div class="actions"><button class="primary" type="submit">تطبيق الإعدادات</button><button id="restoreAccessibility" type="button">استعادة الإعدادات الافتراضية</button><button id="cancelAccessibility" type="button">إلغاء</button></div>
+  </form>
+</dialog>
 <dialog id="shareDialog" aria-labelledby="shareHeading">
   <h2 id="shareHeading">مشاركة الشجرة</h2>
   <p class="muted">يحتوي الرابط على نسخة من المشروع كاملاً، بما في ذلك الملاحظات والطرق غير المعروضة. يمكن لأي شخص يملك الرابط قراءة هذه البيانات.</p>
@@ -341,6 +402,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 </section>
 <section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
 <p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار تدرّج بطاقات نهايات الطرق مع إطار متقطع وعدد الروابط المكتوب.</p>
+<p>افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة ثم إنهاء ملء الشاشة أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
 </section>
 <section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
 <p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
@@ -386,6 +448,8 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
+["افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة ثم إنهاء ملء الشاشة أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Open Accessibility to change narrator and interface font sizes and link thickness. Cards and links automatically rearrange. A minimum font size allows scrolling instead of shrinking text in Fit view. High contrast and colorblind mode can be combined. Text-only view lists selected chains, and the magnifier follows the pointer or keyboard-focused narrator. Use Fullscreen and Exit fullscreen or Escape to return. Preferences are saved in your browser."],
+['إمكانية الوصول','Accessibility'],['إعدادات إمكانية الوصول','Accessibility settings'],['ملء الشاشة','Fullscreen'],['إنهاء ملء الشاشة','Exit fullscreen'],['عرض نصي','Text-only view'],['عرض الشجرة','Tree view'],['عدسة مكبرة','Magnifier'],['حجم خط الرواة','Narrator font size'],['الحد الأدنى لحجم الخط عند الملاءمة','Minimum font size in fit view'],['حجم خط الواجهة','Interface font size'],['خط عريض لأسماء الرواة','Bold narrator names'],['تباين عالٍ','High contrast'],['سماكة الروابط','Link thickness'],['تطبيق الإعدادات','Apply settings'],['استعادة الإعدادات الافتراضية','Restore defaults'],['متوقف','Off'],['تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.','These settings are saved in your browser and do not change isnad data.'],
 ["تحديد كمدار", "Mark as Madar"],
 ["★ مدار يدوي", "★ Manual madar"],
 ["تعذّر قراءة المدارات المحددة يدوياً.", "Could not read manually marked madars."],
@@ -780,6 +844,25 @@ let drawing = null, timelineEnabled = true, madarEnabled = false;
 let graphZoom=1;
 const MIN_GRAPH_ZOOM=.01, MAX_GRAPH_ZOOM=8, ZOOM_STEP=1.05;
 let zoomEditing=false;
+const a11yDefaults=Object.freeze({fontSize:17,minFont:0,uiScale:100,bold:true,contrast:false,thickness:2.2,reading:false,magnifier:false});
+let a11y={...a11yDefaults};
+const a11yKey=storageKey+'-accessibility';
+function validatedA11y(raw={}){
+  const num=(value,min,max,fallback)=>Number.isFinite(value)?Math.min(max,Math.max(min,value)):fallback;
+  return {fontSize:Math.round(num(raw.fontSize,14,40,17)),minFont:Math.round(num(raw.minFont,0,24,0)),uiScale:[100,125,150,200].includes(raw.uiScale)?raw.uiScale:100,bold:raw.bold!==false,contrast:raw.contrast===true,thickness:num(raw.thickness,1,6,2.2),reading:raw.reading===true,magnifier:raw.magnifier===true};
+}
+function applyA11yAppearance(){
+  document.documentElement.style.fontSize=a11y.uiScale+'%';
+  document.documentElement.classList.toggle('ui-large',a11y.uiScale>=150);
+  document.body.classList.toggle('high-contrast',a11y.contrast);
+  document.documentElement.style.setProperty('--reading-name-size',Math.max(a11y.fontSize,a11y.minFont)/16+'rem');
+  document.documentElement.style.setProperty('--highlight-link-width',Math.max(3.7,a11y.thickness+1.5));
+}
+function saveA11y(){try{localStorage.setItem(a11yKey,JSON.stringify(a11y));}catch{}}
+function restoreA11y(){
+  try{a11y=validatedA11y(JSON.parse(localStorage.getItem(a11yKey)||'{}')||{});}catch{a11y={...a11yDefaults};}
+  applyA11yAppearance();
+}
 let sharedSession=false, sharedDirty=false;
 const datesOf=(name,dates=project.narratorDates)=>Object.hasOwn(dates??{},name)?dates[name]:null;
 const dateYear=d=>d ? (d.birth!==null && d.death!==null ? (d.birth+d.death)/2 : d.birth??d.death) : null;
@@ -907,7 +990,7 @@ function setProject(data) {
 function svgText(value,x,y,size,options={}) {
   const {anchor='middle', color='#18362e', bold=false} = options;
   const direction = /\p{Script=Arabic}/u.test(value) ? 'rtl' : 'ltr';
-  return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" direction="${direction}" unicode-bidi="embed"${bold?' font-weight="bold"':''}>${escaped(value)}</text>`;
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${a11y.contrast?'#111':color}" text-anchor="${anchor}" direction="${direction}" unicode-bidi="embed"${bold?' font-weight="bold"':''}>${escaped(value)}</text>`;
 }
 function textWidth(value,size,bold=false) {
   measure.font = `${bold?'bold ':''}${size}px ${font}`;
@@ -1189,6 +1272,9 @@ const terminalCountLabel=count=>english?`Links: ${count}`:`عدد الروابط
 const hiddenDrawingLabel=count=>english?`${count} path(s) excluded by narrator filters`:`طرق مستبعدة بمرشحات الرواة: ${count}`;
 function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
+  const nameSize=a11y.fontSize, cardScale=nameSize/17, detailSize=12*cardScale, boldNames=a11y.bold, lineThickness=a11y.thickness;
+  const linkSpacing=Math.max(8,lineThickness+6);
+  const graphColors=a11y.contrast?(colorblind?{connected:'#00487f',mawquf:'#773e00',mursal:'#492469',unknown:'#161616'}:{connected:'#104d3c',mawquf:'#244c86',mursal:'#793700',unknown:'#272727'}):colors;
   if (!nodes.size) return null;
   const madar=calculateMadar(entries,project.narratorRoles);
   const highlights=madarHighlights(madar);
@@ -1211,32 +1297,32 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
   for (const node of nodes.values()) {
     node.assessment = displayedAssessment(node.name);
     hasStrengths ||= node.assessment!==null;
-    const assessmentWidth = node.assessment ? textWidth(tr(node.assessment.label),12,true)+54 : 0;
+    const assessmentWidth = node.assessment ? textWidth(tr(node.assessment.label),detailSize,true)+54 : 0;
     node.dateText=dateLabel(node.dates);
     const stat=madar.stats.get(node.name);
     const scoreText=madarEnabled&&stat?(english?'Madar: ':'مدار: ')+madarScore(stat):'';
     node.manualMadar=manualMarked.has(node.name);
     node.madarText=node.manualMadar?[tr('★ مدار يدوي'),scoreText].filter(Boolean).join(' · '):scoreText;
     node.terminalText=terminals.has(node.name)?terminalCountLabel(terminals.get(node.name)):'';
-    node.width = Math.ceil(Math.max(112,node.terminalText?textWidth(node.terminalText,12,true)+30:0,textWidth(node.name,17,true)+30,assessmentWidth,node.dateText?textWidth(node.dateText,12)+30:0,node.madarText?textWidth(node.madarText,12,true)+30:0));
+    node.width = Math.ceil(Math.max(112,node.terminalText?textWidth(node.terminalText,detailSize,true)+30:0,textWidth(node.name,nameSize,boldNames)+30,assessmentWidth,node.dateText?textWidth(node.dateText,detailSize)+30:0,node.madarText?textWidth(node.madarText,detailSize,true)+30:0));
     add(node);
   }
   for (const edge of edges.values()) {
     edge.points = [edge.from];
     for (let rank=edge.from.rank+1; rank<edge.to.rank; rank++) {
-      const waypoint = {rank,width:Math.max(10,edge.types.size*8)};
+      const waypoint = {rank,width:Math.max(10,edge.types.size*linkSpacing)};
       add(waypoint);
       edge.points.push(waypoint);
     }
     edge.points.push(edge.to);
   }
-  const gap = 18, padding = 30, halfHeight=(hasDates?32:21)+((madarEnabled||hasManual)?11:0)+(terminals.size?10:0), rowStep=(hasDates?88:68)+((madarEnabled||hasManual)?22:0)+(terminals.size?20:0), axisSpace=timeline?108:0;
+  const gap=Math.max(18,lineThickness*3), padding=30, baseHalfHeight=(hasDates?32:21)+((madarEnabled||hasManual)?11:0)+(terminals.size?10:0), halfHeight=Math.ceil(baseHalfHeight*cardScale), rowStep=2*halfHeight+Math.max(26,lineThickness*4), axisSpace=timeline?108:0;
   const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout);
   const heading = entries.length===1 ? entries[0][1].source : project.title || tr('شجرة الإسناد');
   const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding+axisSpace));
   const terminalSpace=terminals.size?27:0;
   const hiddenSpace=hiddenCount?23:0;
-  const firstRowY = (hasStrengths ? 158 : 130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0)+hiddenSpace;
+  const firstRowY = (hasStrengths ? 158 : 130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0)+hiddenSpace+Math.max(0,halfHeight-baseHalfHeight);
   const shift = (width-left-layoutRight+axisSpace)/2;
   rows.forEach((row,rank) => {
     row.forEach(node => {
@@ -1247,7 +1333,7 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
   const legend = Object.keys(labels).map((kind,index)=>{
     const x = width/2+200-index*145;
     return svgText(tr(labels[kind]),x-12,82,english?11:15)
-      + `<path d="M${x+43} 77 h32" stroke="${colors[kind]}" stroke-width="3"${dashes[kind]}/>`;
+      + `<path d="M${x+43} 77 h32" stroke="${graphColors[kind]}" stroke-width="${Math.max(3,lineThickness)}"${dashes[kind]}/>`;
   }).join('');
   const terminalLegend=terminals.size?(
     svgText(tr('العلو'),width/2-125,111,12)+svgText(tr('النزول'),width/2+125,111,12)
@@ -1255,10 +1341,10 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
     +`<rect x="${width/2-63}" y="99" width="126" height="13" rx="4" fill="url(#terminal-gradient)" stroke="#32678b"${colorblind?' stroke-dasharray="5 3"':''}/>`
   ):'';
   const terminalStops=[shortest,longest].map((n,i)=>`<stop offset="${100*i}%" stop-color="${terminalColor(n,shortest,longest)}"/>`).join('');
-  const markers = Object.entries(colors).map(([kind,color]) =>
-    `<marker id="arrow-${kind}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`).join('');
+  const markers = Object.entries(graphColors).map(([kind,color]) =>
+    `<marker id="arrow-${kind}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="${Math.max(7,lineThickness*2)}" markerHeight="${Math.max(7,lineThickness*2)}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`).join('');
   const links = [...edges.values()].map(edge => [...edge.types].map((kind,index) => {
-    const offset = (index-(edge.types.size-1)/2)*8;
+    const offset = (index-(edge.types.size-1)/2)*linkSpacing;
     const points = edge.points;
     let path = `M${points[0].x+offset} ${points[0].y+halfHeight}`;
     for (let i=1;i<points.length;i++) {
@@ -1269,7 +1355,7 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
       path += ` L${b.x+offset} ${by}`;
     }
     const routeNumbers=edge.routes.filter(n=>project.routes[n-1].kind===kind);
-    return `<path data-routes="${routeNumbers.join(' ')}" d="${path}" fill="none" stroke="${colors[kind]}" stroke-width="2.2"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(tr(labels[kind]))} · ${routeNumbers.join(', ')}</title></path>`;
+    return `<path data-routes="${routeNumbers.join(' ')}" d="${path}" fill="none" stroke="${graphColors[kind]}" stroke-width="${lineThickness}"${dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(tr(labels[kind]))} · ${routeNumbers.join(', ')}</title></path>`;
   }).join('')).join('');
   const strengthStops = [0,25,50,75,100].map(score =>
     `<stop offset="${score}%" stop-color="${strengthColor(score)}"/>`).join('');
@@ -1293,25 +1379,25 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
   const boxes = orderedNodes.map((node,index) => {
     const {x,y,assessment} = node;
     const hasDate=!!node.dateText;
-    const contentY=y-(node.madarText?11:0)-(node.terminalText?10:0);
-    const nameY=hasDates?(assessment||hasDate?contentY-10:contentY+6):contentY+(assessment?0:6);
-    const badgeY=hasDates?(hasDate?contentY+6:contentY+14):contentY+16;
+    const contentY=y-(node.madarText?11*cardScale:0)-(node.terminalText?10*cardScale:0);
+    const nameY=hasDates?(assessment||hasDate?contentY-10*cardScale:contentY+6*cardScale):contentY+(assessment?0:6*cardScale);
+    const badgeY=hasDates?(hasDate?contentY+6*cardScale:contentY+14*cardScale):contentY+16*cardScale;
     const strengthBadge = assessment
-      ? `<path d="M${x-node.width/2+12} ${badgeY-4} h9" stroke="${strengthColor(assessment.tone)}" stroke-width="5" stroke-linecap="round"/>`
-        + svgText(tr(assessment.label),x+8,badgeY,12,{bold:true,color:strengthColor(assessment.tone)})
+      ? `<path d="M${x-node.width/2+12} ${badgeY-4*cardScale} h9" stroke="${strengthColor(assessment.tone)}" stroke-width="5" stroke-linecap="round"/>`
+        + svgText(tr(assessment.label),x+8,badgeY,detailSize,{bold:true,color:a11y.contrast?'#111':strengthColor(assessment.tone)})
       : '';
-    const dates=hasDate?svgText(node.dateText,x,assessment?contentY+23:contentY+14,12,{color:'#52665b'}):'';
-    const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7-(node.terminalText?20:0),12,{bold:true,color:'#6b4a2b'}):'';
+    const dates=hasDate?svgText(node.dateText,x,assessment?contentY+23*cardScale:contentY+14*cardScale,detailSize,{color:'#52665b'}):'';
+    const madarBadge=node.madarText?svgText(node.madarText,x,y+halfHeight-7*cardScale-(node.terminalText?20*cardScale:0),detailSize,{bold:true,color:'#6b4a2b'}):'';
     const high=highlights.get(node.name), terminal=terminals.has(node.name);
     // A node can be the last narrator of one path and a branching point in
     // another: keep the blue fill and show its bronze rank on the outline.
     const fill=terminal?terminalColor(terminals.get(node.name),shortest,longest):high?.fill??'#fff';
-    const stroke=high?.stroke??(terminal?(colorblind?'#32678b':'#699bc0'):'#acbdb0');
+    const stroke=a11y.contrast?(high?'#63451f':terminal?'#163e63':'#222'):high?.stroke??(terminal?(colorblind?'#32678b':'#699bc0'):'#acbdb0');
     const marked=terminal||high;
     const highlightAttrs=marked?` data-highlight="${terminal&&high?'both':terminal?'terminal':'madar'}" style="--highlight-fill:${fill};--highlight-stroke:${stroke}"`:'';
-    const terminalBadge=terminal?svgText(node.terminalText,x,y+halfHeight-7,12,{bold:true,color:'#18362e'}):'';
+    const terminalBadge=terminal?svgText(node.terminalText,x,y+halfHeight-7*cardScale,detailSize,{bold:true,color:'#18362e'}):'';
     return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${node.manualMadar||terminal&&high?2.8:1.6}"`:''}/>`
-      + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + madarBadge + terminalBadge + '</g>';
+      + svgText(node.name,x,nameY,nameSize,{bold:boldNames}) + strengthBadge + dates + madarBadge + terminalBadge + '</g>';
   }).join('');
   const height = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
   const hiddenLegend=hiddenCount?svgText(hiddenDrawingLabel(hiddenCount),width/2,firstRowY-halfHeight-13,12,{color:'#52665b',bold:true}):'';
@@ -1319,7 +1405,7 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
     + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + hiddenLegend + axis + links + boxes;
   function svg() {
     const h = height;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="${a11y.contrast?'#fff':'#f9faf4'}"/>${base}</svg>`;
   }
   return {svg,width,height,layout,madar,terminals,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
 }
@@ -1528,7 +1614,10 @@ function render(refineLayout=false) {
   clearPathHighlights=()=>{};
   $('graph').onpointerleave=null;
   $('graph').innerHTML = drawing?.svg() ?? '';
+  renderReadingView(visible);
   applyGraphZoom();
+  refreshMagnifier();
+  syncViewerButtons();
   renderMadar();
   if (drawing) {
     $('graph').querySelectorAll('[data-node]').forEach(node => {
@@ -1756,9 +1845,128 @@ $('recalculateLayout').onclick=()=>{
     : 'أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.');
 };
 $('madarToggle').onclick=()=>{madarEnabled=!madarEnabled;render();};
+function syncViewerButtons(){
+  $('readingToggle').setAttribute('aria-pressed',String(a11y.reading));
+  $('readingToggle').textContent=tr(a11y.reading?'عرض الشجرة':'عرض نصي');
+  $('magnifierToggle').setAttribute('aria-pressed',String(a11y.magnifier));
+  $('magnifierToggle').disabled=a11y.reading||!drawing;
+  $('fullscreenToggle').textContent=tr(treeFullscreen?'إنهاء ملء الشاشة':'ملء الشاشة');
+  $('fullscreenToggle').setAttribute('aria-pressed',String(treeFullscreen));
+}
+function renderReadingView(visible){
+  $('graph').hidden=a11y.reading;
+  const view=$('readingView');
+  view.hidden=!a11y.reading;
+  view.replaceChildren();
+  if(!a11y.reading)return;
+  if(!visible.length){view.append(element('p',tr('أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.')));return;}
+  for(const [index,route] of visible){
+    const article=element('article','');
+    const heading=element('h3',(index+1)+'. '+route.source);
+    heading.dir='auto';
+    article.append(heading,element('p',routeLabel(route),'muted'));
+    const names=element('ol','');
+    names.style.fontWeight=a11y.bold?'bold':'normal';
+    for(const name of [...route.chain].reverse()){
+      const li=element('li','');
+      const button=action(name,()=>openNode(name));
+      button.dir='auto';
+      li.append(button);
+      const assessment=displayedAssessment(name), date=dateLabel(datesOf(name));
+      if(assessment||date){const info=element('div',[assessment?.label,date].filter(Boolean).join(' · '),'muted');info.dir='auto';li.append(info);}
+      names.append(li);
+    }
+    article.append(names);
+    if(route.note){const note=element('p',route.note,'muted');note.dir='auto';article.append(note);}
+    view.append(article);
+  }
+}
+let magnetPoint=null;
+function updateMagnifier(){
+  if(!drawing||!a11y.magnifier||a11y.reading)return;
+  const svg=$('graph').querySelector('svg'), lens=$('magnifierContent').querySelector('svg');
+  if(!svg||!lens)return;
+  const rect=svg.getBoundingClientRect(), scale=rect.width/drawing.width;
+  if(!scale)return;
+  const viewport=$('graph').getBoundingClientRect();
+  const px=magnetPoint?.x??(viewport.left+viewport.width/2),py=magnetPoint?.y??(viewport.top+Math.min(viewport.height/2,130));
+  const x=Math.max(0,Math.min(drawing.width,(px-rect.left)/scale));
+  const y=Math.max(0,Math.min(drawing.height,(py-rect.top)/scale));
+  const zoom=Math.max(1.5,scale*2), w=Math.max(1,lens.clientWidth/zoom),h=Math.max(1,lens.clientHeight/zoom);
+  lens.setAttribute('viewBox',[(Math.max(0,Math.min(drawing.width-w,x-w/2))),(Math.max(0,Math.min(drawing.height-h,y-h/2))),w,h].join(' '));
+}
+function refreshMagnifier(){
+  const panel=$('graphMagnifier'), content=$('magnifierContent');
+  panel.hidden=!drawing||!a11y.magnifier||a11y.reading;
+  content.replaceChildren();
+  if(panel.hidden)return;
+  content.innerHTML=drawing.svg().replace(/id="([^"]+)"/g,'id="magnified-$1"').replace(/url\(#([^)]+)\)/g,'url(#magnified-$1)');
+  const svg=content.querySelector('svg');
+  svg.removeAttribute('width');svg.removeAttribute('height');
+  updateMagnifier();
+  requestAnimationFrame(updateMagnifier);
+}
+$('graph').addEventListener('pointermove',event=>{if(a11y.magnifier){magnetPoint={x:event.clientX,y:event.clientY};updateMagnifier();}});
+$('graph').addEventListener('focusin',event=>{
+  const node=event.target.closest?.('[data-node]');if(!node||!a11y.magnifier)return;
+  const rect=node.getBoundingClientRect();magnetPoint={x:rect.left+rect.width/2,y:rect.top+rect.height/2};updateMagnifier();
+});
+$('graph').addEventListener('scroll',updateMagnifier,{passive:true});
+function syncA11yValues(){
+  $('narratorFontValue').textContent=$('narratorFontSize').value+' px';
+  $('minNarratorFontValue').textContent=Number($('minNarratorFontSize').value)?$('minNarratorFontSize').value+' px':tr('متوقف');
+  $('linkThicknessValue').textContent=$('linkThickness').value+' px';
+}
+function fillA11yForm(values=a11y){
+  $('narratorFontSize').value=values.fontSize;$('minNarratorFontSize').value=values.minFont;$('interfaceFontScale').value=values.uiScale;
+  $('boldNarrators').checked=values.bold;$('highContrast').checked=values.contrast;$('linkThickness').value=values.thickness;
+  $('readingMode').checked=values.reading;$('magnifierMode').checked=values.magnifier;syncA11yValues();
+}
+function setA11y(next){
+  const previous=a11y;
+  a11y=validatedA11y(next);
+  if(a11y.fontSize>previous.fontSize && $('graph').classList.contains('fit') && !a11y.minFont){$('graph').classList.remove('fit');graphZoom=Math.max(1,graphZoom);}
+  applyA11yAppearance();saveA11y();render();
+}
+for(const id of ['narratorFontSize','minNarratorFontSize','linkThickness'])$(id).addEventListener('input',syncA11yValues);
+$('accessibilityButton').onclick=()=>{fillA11yForm();$('accessibilityDialog').showModal();};
+$('accessibilityForm').onsubmit=event=>{
+  event.preventDefault();
+  setA11y({fontSize:Number($('narratorFontSize').value),minFont:Number($('minNarratorFontSize').value),uiScale:Number($('interfaceFontScale').value),bold:$('boldNarrators').checked,contrast:$('highContrast').checked,thickness:Number($('linkThickness').value),reading:$('readingMode').checked,magnifier:$('magnifierMode').checked});
+  $('accessibilityDialog').close();
+};
+$('restoreAccessibility').onclick=()=>fillA11yForm(a11yDefaults);
+$('cancelAccessibility').onclick=()=>$('accessibilityDialog').close();
+$('readingToggle').onclick=()=>setA11y({...a11y,reading:!a11y.reading});
+$('magnifierToggle').onclick=()=>setA11y({...a11y,magnifier:!a11y.magnifier});
+let treeFullscreen=false,nativeTreeFullscreen=false;
+function setTreeFullscreen(enabled){
+  treeFullscreen=enabled;
+  document.body.classList.toggle('tree-fullscreen',enabled);
+  syncViewerButtons();
+  requestAnimationFrame(()=>{updateZoomControls();updateMagnifier();});
+}
+async function enterTreeFullscreen(){
+  setTreeFullscreen(true);
+  if(document.documentElement.requestFullscreen){
+    try{await document.documentElement.requestFullscreen();if(!treeFullscreen&&document.fullscreenElement)await document.exitFullscreen();}catch{/* CSS fullscreen remains available. */}
+  }
+}
+function exitTreeFullscreen(){
+  setTreeFullscreen(false);
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+}
+$('fullscreenToggle').onclick=()=>treeFullscreen?exitTreeFullscreen():enterTreeFullscreen();
+document.addEventListener('fullscreenchange',()=>{
+  if(document.fullscreenElement){nativeTreeFullscreen=treeFullscreen;}
+  else if(nativeTreeFullscreen){nativeTreeFullscreen=false;setTreeFullscreen(false);}
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&treeFullscreen&&!document.querySelector('dialog[open]'))exitTreeFullscreen();
+});
 function displayedGraphZoom(){
   const svg=$('graph').querySelector('svg');
-  return svg&&drawing ? svg.getBoundingClientRect().width/drawing.width : graphZoom;
+  return svg&&drawing&&!a11y.reading ? svg.getBoundingClientRect().width/drawing.width : graphZoom;
 }
 function graphZoomMin(){
   return Math.min(MIN_GRAPH_ZOOM,displayedGraphZoom()||MIN_GRAPH_ZOOM);
@@ -1766,13 +1974,14 @@ function graphZoomMin(){
 function updateZoomControls(){
   const graph=$('graph'), scale=displayedGraphZoom();
   const percentage=drawing?Math.max(1,Math.round(scale*100)):null;
-  $('zoomLevel').disabled=!drawing;
+  const noZoom=!drawing||a11y.reading;
+  $('zoomLevel').disabled=noZoom;
   if(!zoomEditing) $('zoomLevel').value=percentage??'';
   const status=percentage===null?'':percentage+'%';
   if($('zoomStatus').textContent!==status) $('zoomStatus').textContent=status;
-  $('zoomOut').disabled=!drawing||scale<=graphZoomMin()+.0001;
-  $('zoomIn').disabled=!drawing||scale>=MAX_GRAPH_ZOOM-.0001;
-  $('zoom').disabled=!drawing;
+  $('zoomOut').disabled=noZoom||scale<=graphZoomMin()+.0001;
+  $('zoomIn').disabled=noZoom||scale>=MAX_GRAPH_ZOOM-.0001;
+  $('zoom').disabled=noZoom;
   $('zoom').textContent=tr(graph.classList.contains('fit')?'الحجم الفعلي':'ملاءمة العرض');
 }
 function applyGraphZoom(){
@@ -1780,11 +1989,13 @@ function applyGraphZoom(){
   if(svg&&drawing){
     svg.style.width=graph.classList.contains('fit')?'':drawing.width*graphZoom+'px';
     svg.style.height=graph.classList.contains('fit')?'':'auto';
+    svg.style.minWidth=graph.classList.contains('fit')&&a11y.minFont?drawing.width*a11y.minFont/a11y.fontSize+'px':'';
   }
   updateZoomControls();
+  updateMagnifier();
 }
 function setGraphZoom(scale,clientX,clientY,fit=false){
-  if(!drawing) return;
+  if(!drawing||a11y.reading) return;
   const graph=$('graph'), svg=graph.querySelector('svg');
   if(!svg) return;
   const viewport=graph.getBoundingClientRect(), before=svg.getBoundingClientRect();
@@ -1799,7 +2010,7 @@ function setGraphZoom(scale,clientX,clientY,fit=false){
   graph.scrollTop+=after.top+ry*after.height-y;
 }
 function stepGraphZoom(direction,x,y){
-  if(!drawing) return;
+  if(!drawing||a11y.reading) return;
   const scale=displayedGraphZoom();
   setGraphZoom(Math.max(graphZoomMin(),Math.min(MAX_GRAPH_ZOOM,scale*ZOOM_STEP**direction)),x,y);
 }
@@ -1833,7 +2044,7 @@ $('graph').addEventListener('keydown',event=>{
   else if(event.key==='-'){event.preventDefault();stepGraphZoom(-1);}
   else if(event.key==='0'){event.preventDefault();setGraphZoom(1,undefined,undefined,true);}
 });
-if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateZoomControls).observe($('graph'));
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{updateZoomControls();updateMagnifier();}).observe($('graph'));
 else window.addEventListener('resize',updateZoomControls);
 $('routeForm').onsubmit = event => {
   event.preventDefault();
@@ -2242,7 +2453,7 @@ let helpVisible=false,studioScroll=0;
 function syncHelpPage(focus=true) {
   const show=window.location.hash==='#help'||(!!shareToken()&&window.location.hash.endsWith('&help=1'));
   if(show===helpVisible) return;
-  if(show) studioScroll=window.scrollY;
+  if(show){studioScroll=window.scrollY;if(treeFullscreen)exitTreeFullscreen();}
   helpVisible=show;
   $('studioView').hidden=show;
   $('helpPage').hidden=!show;
@@ -2306,6 +2517,7 @@ async function initializeStudio(){
     english=localStorage.getItem(storageKey+'-language')==='en';applyLanguage();
     setColorblind(localStorage.getItem(colorblindKey)==='true');
   }catch{}
+  restoreA11y();
   let shareFailed=false;
   if(initialShareToken||window.location.hash.startsWith('#share=')){
     const header=document.querySelector('header');
