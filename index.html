@@ -91,6 +91,38 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-cb-bar{height:10px;border-radius:8px;background:linear-gradient(to right,#a04c00,#797979,#005a9c);flex:1;min-width:70px}
 .help-section h4{font-size:1rem;margin:1.15rem 0 .45rem;color:var(--ink)}
 .help-swatch.madar{background:#e5d2b5;border-color:#9a7448}.help-swatch.terminal{background:linear-gradient(90deg,hsl(207,65%,84%),hsl(207,65%,70%));border-color:#699bc0}.help-swatch.both{background:linear-gradient(90deg,hsl(207,65%,84%),hsl(207,65%,70%));border:2px solid #9a7448}
+
+/* Help only: static, responsive illustrations of the viewer workflow. */
+.help-steps{padding-inline-start:1.45rem;margin:.8rem 0 1rem;line-height:1.75;font-size:.97rem}.help-steps li{padding-inline-start:.15rem;margin:.45rem 0}
+.help-visual{margin:1rem 0 1.2rem;border:1px solid var(--line);border-radius:12px;background:#f7f9f3;padding:clamp(.75rem,2vw,1.2rem);overflow:hidden}
+.help-visual figcaption{font-weight:700;margin-bottom:.9rem;color:#18362e;font-size:1.02rem}
+.help-visual .help-visual-caption{font-size:.86rem;color:#52665b;margin:.9rem 0 0;line-height:1.65}
+.help-input-demo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1rem;align-items:center}
+.help-demo-form,.help-mock-editor{background:white;border:1px solid #b9c7bb;border-radius:9px;padding:.85rem;display:grid;gap:.45rem}
+.help-mock-editor{max-width:440px;margin:auto}.help-mock-two{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.help-demo-label{display:block;font-weight:700;font-size:.85rem;color:#294b3e;margin:.3rem 0}
+.help-mock-input{font-size:.86rem;padding:.45rem .6rem;border:1px solid #b4c4b6;border-radius:6px;background:white;min-height:1.8rem;overflow-wrap:anywhere}
+.help-mock-textarea{line-height:1.75}.help-demo-arrow{color:#216755;font-size:1.9rem;font-weight:700}.help-page:dir(rtl) .help-demo-arrow{transform:scaleX(-1)}
+.help-faux-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:.35rem .6rem;border-radius:6px;border:1px solid #a8b8ab;background:#fff;color:#184438;font-weight:700;font-size:.8rem;line-height:1.3;text-align:center;white-space:normal}
+.help-demo-form>.help-faux-btn,.help-mock-editor>.help-faux-btn{background:#216755;color:white;justify-self:start}
+.help-mini-stack,.help-mini-tree{display:flex;flex-direction:column;align-items:center;min-width:0;gap:0}
+.help-demo-node{background:white;border:1px solid #a8b8ab;border-radius:8px;padding:.42rem .7rem;text-align:center;font-weight:700;font-size:.85rem;line-height:1.4;max-width:100%;overflow-wrap:anywhere;color:#18362e}
+.help-demo-node.madar{background:#e5d2b5;border-color:#9a7448}.help-demo-node.terminal{background:hsl(207,65%,84%);border-color:#699bc0}.help-demo-node.dark{background:hsl(207,65%,70%)}.help-demo-node.both{border:2px solid #9a7448}
+.help-demo-pipe{width:2px;height:18px;flex:none;background:#216755;margin:auto;position:relative}.help-demo-pipe::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid #216755}
+.help-demo-pipe.conflict{height:45px;width:3px;background:repeating-linear-gradient(to bottom,#216755 0 14px,transparent 14px 20px)}
+.help-demo-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;text-align:center}.help-demo-cases>div{min-width:0}
+.help-demo-selection{padding:.55rem;border-radius:7px;background:white;border:1px solid var(--line);margin:.5rem auto .75rem;font-size:.85rem;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.help-tree-branches{display:flex;width:100%;gap:0;position:relative;padding-top:12px}.help-tree-branches:before{content:"";height:2px;background:#216755;position:absolute;left:25%;right:25%;top:0}
+.help-tree-branch{display:flex;flex:1;min-width:0;align-items:center;flex-direction:column;position:relative;padding-inline:.25rem}.help-tree-branch:before{position:absolute;top:-12px;height:12px;left:calc(50% - 1px);content:"";width:2px;background:#216755}
+.help-tree-branch.muted-demo{opacity:.27}.help-color-key{display:grid;gap:.45rem}
+.help-formula{border-inline-start:4px solid #9a7448;padding:.65rem .9rem;background:#f4eee3;border-radius:5px;font-weight:700;overflow-wrap:anywhere;line-height:1.7}
+.help-toolbar-example{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem;background:white;padding:.55rem;border:1px solid var(--line);border-radius:7px;margin-bottom:1rem}
+.help-demo-range{display:inline-block;width:70px;background:#b9c9bd;height:5px;border-radius:8px;position:relative}.help-demo-range i{position:absolute;background:#216755;border-radius:50%;width:12px;height:12px;top:50%;left:20%;transform:translate(-50%,-50%)}.help-visual:dir(rtl) .help-demo-range i{left:80%}
+.help-zoom-sample{display:inline-block;margin:.5rem auto;padding:.5rem .75rem;border:1px solid #acbdb0;border-radius:6px;background:white;color:#18362e;font-weight:700}.help-zoom-sample.small{font-size:7.14px}.help-zoom-sample.actual{font-size:17px}.help-zoom-samples strong{display:block;color:#52665b}
+.help-fullscreen-demo{border:1px solid var(--line);background:#f9faf4;border-radius:8px;overflow:hidden}.help-fullscreen-demo .help-toolbar-example{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0}
+.help-lens-example{position:relative;padding:1rem;min-height:145px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.75rem}.help-lens-circle{background:white;border:3px solid #216755;border-radius:50%;width:clamp(75px,14vw,130px);aspect-ratio:1;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-weight:700;box-shadow:0 3px 10px #18362e18}.help-lens-circle .help-demo-node{font-size:1.05rem;white-space:nowrap;padding:.3rem}
+@media(max-width:560px){.help-input-demo{grid-template-columns:1fr;gap:.4rem}.help-demo-arrow{transform:rotate(90deg);text-align:center}.help-page:dir(rtl) .help-demo-arrow{transform:rotate(90deg)}.help-demo-cases{gap:.6rem}.help-demo-node{padding:.35rem;font-size:.76rem}.help-toolbar-example{justify-content:flex-start}.help-lens-example{padding:.6rem}}
+
 .help-page-footer{display:flex;justify-content:flex-end;padding-top:1rem}
 @media(max-width:810px){#helpPage{grid-template-columns:1fr}.help-nav{position:static}.help-nav button{display:inline-block;width:auto}.help-article{padding:1rem}}
 .working-status{color:#e1eee7;flex-basis:100%;text-align:end;overflow-wrap:anywhere}
@@ -317,61 +349,33 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 </dialog>
 <main id="helpPage" class="help-page" aria-labelledby="helpHeading" hidden>
 <nav class="help-nav panel" aria-label="محتويات الدليل"><h2>محتويات الدليل</h2>
-<button type="button" data-help-target="help-start">البدء وإنشاء مشروع</button>
-<button type="button" data-help-target="help-paths">الطرق والمصادر</button>
-<button type="button" data-help-target="help-types">أنواع الرواية والروابط</button>
-<button type="button" data-help-target="help-narrators">بطاقات الرواة والجرح والتعديل</button>
-<button type="button" data-help-target="help-timeline">الخط الزمني وترتيب الروابط</button>
-<button type="button" data-help-target="help-madar">مؤشر المدار وتفسير الألوان</button>
-<button type="button" data-help-target="help-display">اللغة وإمكانية القراءة</button>
+<button type="button" data-help-target="help-start">ابدأ مشروعك</button>
+<button type="button" data-help-target="help-paths">أدخل الأسانيد وصنّفها</button>
+<button type="button" data-help-target="help-explore">استكشف الطرق وقارن بينها</button>
+<button type="button" data-help-target="help-narrators">حرّر بطاقات الرواة</button>
+<button type="button" data-help-target="help-analysis">حلّل الشجرة والمدارات</button>
+<button type="button" data-help-target="help-display">اضبط القراءة والتكبير</button>
 <button type="button" data-help-target="help-colorblind">وضع عمى الألوان</button>
-<button type="button" data-help-target="help-saving">الحفظ ونسخة العمل والتصدير</button>
-<button type="button" data-help-target="help-troubleshooting">حل المشكلات والحدود</button>
-</nav>
+<button type="button" data-help-target="help-saving">احفظ مشروعك وشاركه</button>
+<button type="button" data-help-target="help-troubleshooting">حل المشكلات والحدود</button></nav>
 <article class="help-article panel">
-<div class="help-page-header"><div><h2 id="helpHeading" tabindex="-1">كيفية الاستخدام</h2><p>دليل شجرة الإسناد</p></div><button class="primary" id="backToProject">العودة إلى المشروع</button></div>
-<section class="help-section" id="help-start"><h3 tabindex="-1">البدء وإنشاء مشروع</h3>
-<p>اختر مشروعاً فارغاً لتحليل حديث جديد، أو افتح مثال حديث الجبن للتدرّب. اكتب عنوان الحديث في حقل عنوان الشجرة.</p>
-<p>أضف طريقاً لكل سند ورد في مصدر. أدخل عنوان المصدر ورقم الحديث أو الجزء والصفحة، ثم اكتب أسماء الرواة بالترتيب. سجّل اختلاف الألفاظ أو العلل أو أي تنبيه في خانة الملاحظة.</p>
-<p>ضع اسماً واحداً في كل سطر، دون عبارات التحديث مثل حدثنا وعن. يمكن إدخال الحديث المرفوع من النبي ﷺ إلى المخرّج أو بالعكس؛ يضعه البرنامج في الأعلى تلقائياً. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.</p>
-<p>مثال على تنسيق الإدخال (أسماء من سند في مسند أحمد):</p>
-<pre class="help-example" dir="rtl" lang="ar">رسول الله ﷺ
-أبو الدرداء
-جبير بن نفير
-زيد بن أرطاة
-عبد الرحمن بن يزيد بن جابر
-يحيى بن حمزة
-إسحاق بن عيسى
-أحمد بن حنبل</pre>
-<p>اجعل كل طريق مستقلاً ولو تكرر المصدر؛ افصل الفروع عند تعدد الشيوخ في السند. لا تضف اسماً للمخرّج أو راوياً ساقطاً إلا إذا ثبت في الطريق الذي توثّقه. يُسمح بوجود أكثر من طريق من المصدر نفسه، وتُدمج الأسماء المشتركة في الرسم.</p>
-<p>إذا أردت تمثيل حديث قدسي بذكر الله تعالى، يوضع لفظ الجلالة المعروف أعلى النبي ﷺ تلقائياً. ويمكن تعريف اسم غير معروف للبرنامج على أنه النبي ﷺ من بطاقة الاسم.</p>
+<div class="help-page-header"><div><h2 id="helpHeading" tabindex="-1">كيفية الاستخدام</h2><p>من إدخال الإسناد إلى حفظ شجرة قابلة للمشاركة</p></div><button class="primary" id="backToProject">العودة إلى المشروع</button></div>
+<section class="help-section" id="help-start"><h3 tabindex="-1">ابدأ مشروعك</h3>
+<p>شجرة الإسناد أداة لتنظيم طرق الحديث ومقارنتها بصرياً. ابدأ بمثال حديث الجبن للتعرّف على الواجهة، أو اختر مشروع فارغ وأدخل عنوان الحديث. اختر English أو العربية من أعلى الصفحة في أي وقت؛ تبقى أسماء الرواة والمصادر كما أدخلتها.</p><ol class="help-steps"><li>إن كانت لديك شجرة محفوظة، اختر فتح مشروع وحدد ملف JSON.</li><li>للبدء من الصفر، اختر مشروع فارغ. احفظ نسخة من المشروع القديم قبل استبداله.</li><li>يمكنك منذ البداية ربط ملف العمل وتفعيل الحفظ التلقائي؛ انظر قسم الحفظ والمشاركة.</li></ol>
 </section>
-<section class="help-section" id="help-paths"><h3 tabindex="-1">الطرق والمصادر</h3>
-<p>بعد الضغط على أضف الطريق، تظهر الشجرة وقائمة الطرق. يمكنك تعديل المصدر أو السند أو نوع الرواية أو الملاحظة، أو حذف الطريق بعد التأكيد.</p>
-<p>لعرض طريق واحد اضغط عرض هذا الطريق فقط. حدّد مربعات في العرض للطرق الأخرى لإضافتها إلى الشجرة نفسها. اضغط عرض جميع الطرق لاستعادتها. عنوان المصدر يظهر عند عرض طريق واحد، وتظهر أسماء الطرق المختارة فوق الشجرة.</p>
-<p>تظهر الطرق المختارة مؤقتاً في أعلى قائمة المصادر، مع الاحتفاظ بأرقامها الأصلية. عند عرض جميع الطرق يعود ترتيب القائمة إلى ترتيب الإدخال.</p>
-<p>يعرض العداد عدد الطرق المعروضة من مجموع الطرق وعدد العقد. قد تشترك عدة طرق في نهاية واحدة أو تتطابق أسانيدها؛ لذا لا يساوي عدد البطاقات النهائية بالضرورة عدد الطرق المسجلة. إلغاء تحديد طريق يخفيه فقط، أما زر حذف فيزيله من المشروع.</p>
-<p>مرّر مؤشر الفأرة على بطاقة راوٍ لإبراز اتحاد جميع الطرق المعروضة التي تمر به، بما فيها الروابط والبطاقات وأسماء المصادر في القائمة. تخفت العناصر غير المرتبطة؛ لا يضيف البرنامج طريقاً افتراضياً من دمج الفروع. انتقل إلى البطاقات بزر Tab للحصول على إبراز مماثل، واضغط Enter أو المسافة لفتح بطاقة الراوي.</p>
-<p>عند إبعاد المؤشر أو الضغط خارج البطاقات يُلغى الإبراز المؤقت، ولا يتغير اختيار الطرق. على الهاتف اضغط على الراوي لفتح بطاقته، ثم اضغط خارج نافذة التعديل أو على إلغاء لإغلاقها. للعودة من اختيار مجموعة طرق إلى الشجرة الكاملة استخدم عرض جميع الطرق.</p>
-</section>
-<section class="help-section" id="help-types"><h3 tabindex="-1">أنواع الرواية والروابط</h3>
-<p>اختر نوع الرواية عند إدخال الطريق أو من القائمة المنسدلة بجانب المصدر. اترك الحقل فارغاً أو اختر تلقائي ليعتمد البرنامج على طبقة الراوي المباشر عن النبي ﷺ: صحابي = موصول ظاهراً؛ تابعي دون ذكر صحابي = مرسل؛ وفي الحالات التي لا يمكن تصنيفها يكون النوع غير محدد. عيّن الموقوف أو أي نوع آخر يدوياً عند الحاجة؛ الاختيار اليدوي يبقى حتى تعيده إلى تلقائي.</p>
-<p>إذا اشترك رابط واحد في عدة أنواع من الروايات، تُعرض خطوط متجاورة بألوانها. نوع الاتصال وصف للإسناد، لا حكم بصحته ولا إثبات للسماع بين الراويين.</p>
-<div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط العادي</th><th>المعنى</th></tr></thead><tbody>
+<section class="help-section" id="help-paths"><h3 tabindex="-1">أدخل الأسانيد وصنّفها</h3>
+<ol class="help-steps"><li>اكتب اسم المصدر ورقم الحديث أو الجزء والصفحة في حقل المصدر والموضع.</li><li>اكتب اسماً واحداً في كل سطر دون عبارات التحديث. للحديث المرفوع يمكن إدخال النبي ﷺ أولاً أو آخراً؛ يضعه البرنامج في الأعلى. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.</li><li>أضف رقم المصدر ونص التنبيه أو اختلاف الألفاظ في الملاحظة عند الحاجة، ثم اضغط أضف الطريق.</li></ol><figure class="help-visual"><figcaption>من قائمة الأسماء إلى الشجرة</figcaption><div class="help-input-demo"><div class="help-demo-form"><span class="help-demo-label">المصدر والموضع</span><div class="help-mock-input" dir="auto">مسند أحمد</div><span class="help-demo-label">الرواة بالترتيب</span><div class="help-mock-input help-mock-textarea" dir="rtl" lang="ar">رسول الله ﷺ<br>أبو الدرداء<br>جبير بن نفير<br>زيد بن أرطاة<br>عبد الرحمن بن يزيد بن جابر<br>يحيى بن حمزة<br>إسحاق بن عيسى<br>أحمد بن حنبل</div><span class="help-faux-btn">أضف الطريق</span></div><span class="help-demo-arrow" aria-hidden="true">→</span><div class="help-mini-stack" dir="rtl" lang="ar"><div class="help-demo-node">رسول الله ﷺ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">أبو الدرداء</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">جبير بن نفير</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">زيد بن أرطاة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">عبد الرحمن بن يزيد بن جابر</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">يحيى بن حمزة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">إسحاق بن عيسى</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal">أحمد بن حنبل</div></div></div><p class="help-visual-caption">مثال من مسند أحمد: يظهر اتجاه الرواية من صاحب الخبر في الأعلى إلى المخرّج في الأسفل.</p></figure><p>افصل الأسانيد المختلفة ولو تكرر المرجع، ولا تُضف راوياً ساقطاً أو مخرّجاً غير ثابت. يمكن إدخال أكثر من طريق من المصدر نفسه؛ الأسماء المتطابقة تندمج في الرسم. عند إدخال لفظ الجلالة المعروف في حديث قدسي يظهر فوق النبي ﷺ.</p><h4>نوع الرواية</h4><p>اختر النوع في نموذج الإضافة أو القائمة المنسدلة بجانب الطريق. اتركه فارغاً أو اختر تلقائي ليُصنّف السند حسب طبقة الراوي المباشر عن النبي ﷺ: صحابي = موصول ظاهراً؛ تابعي دون ذكر صحابي = مرسل؛ وما لا يمكن تحديده يبقى غير محدد. عيّن الموقوف يدوياً عند الحاجة. يبقى اختيارك اليدوي حتى تعيده إلى تلقائي.</p><div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط العادي</th><th>المعنى</th></tr></thead><tbody>
 <tr><td>موصول</td><td><span class="help-line connected" aria-hidden="true"></span> أخضر متصل</td><td>سند متصل ظاهراً بحسب المعلومات المدخلة</td></tr>
 <tr><td>موقوف</td><td><span class="help-line mawquf" aria-hidden="true"></span> أزرق متصل</td><td>خبر منسوب إلى غير النبي ﷺ</td></tr>
 <tr><td>مرسل</td><td><span class="help-line mursal" aria-hidden="true"></span> برتقالي متقطع</td><td>رواية تابعي عن النبي ﷺ دون ذكر الصحابي</td></tr>
 <tr><td>غير محدد</td><td><span class="help-line unknown" aria-hidden="true"></span> رمادي منقّط</td><td>النوع لم يُحدّد بعد</td></tr>
-</tbody></table></div>
+</tbody></table></div><p>قد يظهر رابط مشترك بخطوط متجاورة إذا اختلفت أنواع الطرق المارة به. هذه الأنواع تصف الإسناد ولا تثبت صحته أو وقوع السماع.</p>
 </section>
-<section class="help-section" id="help-narrators"><h3 tabindex="-1">بطاقات الرواة والجرح والتعديل</h3>
-<p>انقر على بطاقة راوٍ لفتح نافذة التعديل. غيّر اسمه في كل الطرق، أو حدّد طبقته (صحابي، تابعي، غير محددة). تعرض القائمة الطرق التي ورد فيها اسمه، ويمكنك عزل طريق منها أو إضافته إلى العرض.</p>
-<p>اضغط عرض جميع طرق الراوي لرؤية كل الأسانيد التي يرد فيها اسمه، حتى الطرق غير المختارة حالياً، باستثناء الطرق المستبعدة بمرشحات الرواة. يحل هذا الاختيار محل اختيار الطرق الحالي؛ اضغط عرض جميع الطرق للعودة إلى الشجرة الكاملة.</p>
-<p>لاستبعاد جميع الطرق التي تحتوي على راوٍ، افتح بطاقته واضغط إخفاء طرق الراوي. تختفي الأسانيد كاملةً من الرسم، وتبقى الطرق الأخرى بما فيها الرواة المشتركون معها. يُعاد حساب المدار وطول السند وتوزيع الرسم بناءً على الطرق المعروضة، دون حذف أي طريق من المشروع أو تغيير أرقامه. استخدم قائمة الرواة المستبعدة طرقهم لاستعادة طرق راوٍ واحد أو جميع الطرق المخفية، أو اضغط عرض جميع الطرق لإلغاء التصفية والاختيار. يُحفظ الإخفاء في رابط المشاركة لا في ملف JSON، ويظهر تنبيه الإخفاء في الصور المصدَّرة.</p>
-<p>يُدمج تطابق الأسماء حرفياً عند رسم الشجرة، وليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة فقط بعد التحقق من أنها للشخص نفسه؛ ميّز بين المتشابهين. عند تغيير اسم إلى اسم موجود، فعّل خيار الدمج إذا تحققت من التطابق.</p>
-<p>اختر تقييماً مثل ثقة أو صدوق أو ضعيف، أو أدخل تقييماً مخصّصاً. اضبط لون التقدير من شريط أضعف إلى أقوى. تُعرض العبارة ولونها في البطاقة، ولا يحسب البرنامج صحة الحديث تلقائياً.</p>
-<p>التعديل على اسم الراوي أو طبقته أو تقديره أو تواريخه يطبق على جميع مواضع الاسم في المشروع بعد الضغط على حفظ الراوي. اختيار بلا تقدير يزيل التقييم، ولا يعني أن الراوي مجهول. ضع علامة هذا الاسم للنبي ﷺ إذا كان اسماً غير معروف للبرنامج لصاحب الخبر.</p>
-<figure class="help-strength-figure" aria-labelledby="helpStrengthCaption">
+<section class="help-section" id="help-explore"><h3 tabindex="-1">استكشف الطرق وقارن بينها</h3>
+<figure class="help-visual"><figcaption>عرض طريق واحد أو عدة طرق</figcaption><div class="help-demo-cases"><div><span class="help-demo-label">طريق واحد</span><div class="help-demo-selection"><div>☑ الطريق 1</div><div>☐ الطريق 2</div></div><div class="help-mini-tree"><div class="help-demo-node ">الشيخ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-tree-branches"><div class="help-tree-branch"><div class="help-demo-node terminal">التلميذ أ</div></div><div class="help-tree-branch muted-demo"><div class="help-demo-node ">التلميذ ب</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal dark">التلميذ ج</div></div></div></div></div><div><span class="help-demo-label">عدة طرق</span><div class="help-demo-selection"><div>☑ الطريق 1</div><div>☑ الطريق 2</div></div><div class="help-mini-tree"><div class="help-demo-node ">الشيخ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-tree-branches"><div class="help-tree-branch"><div class="help-demo-node terminal">التلميذ أ</div></div><div class="help-tree-branch"><div class="help-demo-node ">التلميذ ب</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal dark">التلميذ ج</div></div></div></div></div></div><p class="help-visual-caption">رسم توضيحي: الطريق غير المختار لا يظهر في الشجرة الفعلية؛ أُبقي باهتاً هنا للمقارنة.</p></figure><ol class="help-steps"><li>اضغط عرض هذا الطريق فقط بجانب المصدر لعزل طريق. تظهر تسمية المصدر فوق الشجرة.</li><li>حدد مربعات في العرض لإضافة طرق أخرى. تنتقل الطرق المختارة مؤقتاً إلى أعلى القائمة دون تغيير أرقامها. اضغط عرض جميع الطرق للرجوع إلى الشجرة الكاملة.</li><li>استخدم تعديل لتغيير السند أو المصدر أو الملاحظة؛ حذف يزيل الطريق نهائياً بعد التأكيد، بينما إلغاء التحديد يخفيه فقط.</li></ol><h4>إبراز الطرق من بطاقة الراوي</h4><p>مرّر المؤشر على راوٍ أو ركّز عليه بزر Tab لإبراز الطرق المعروضة التي تمر به والروابط والبطاقات والمصادر المرتبطة بها. تخفت العناصر الأخرى. أبعد المؤشر أو اضغط خارج البطاقات لإلغاء الإبراز دون تغيير اختيار الطرق. لا ينشئ الإبراز طرقاً افتراضية بدمج الفروع.</p><p>انقر أو اضغط Enter/المسافة على بطاقة الراوي لفتحها. على الهاتف اضغط خارج نافذة التعديل أو إلغاء لإغلاقها.</p><h4>تصفية الطرق بحسب الراوي</h4><p>من بطاقة الراوي اختر طريقاً في القائمة ثم اعرضه وحده أو أضفه إلى العرض. استخدم عرض جميع طرق الراوي لرؤية كل الطرق التي تحتوي اسمه، حتى غير المختارة، ما عدا المستبعدة بمرشحات الرواة.</p><p>إخفاء طرق الراوي يستبعد كل أسانيده كاملةً من الرسم، لا البطاقة وحدها. بقية الأسانيد تبقى كما هي. استعد طرق راوٍ من القائمة أعلى الرسم أو اضغط استعادة جميع الطرق المخفية؛ عرض جميع الطرق يلغي التصفية والاختيار معاً.</p><p>عداد الطرق يختلف عن عدد العقد أو البطاقات النهائية؛ فقد تتطابق عدة أسانيد أو تنتهي بالراوي نفسه. يعاد حساب الرسم والمؤشرات عند تغيير العرض، دون حذف البيانات الأصلية.</p>
+</section>
+<section class="help-section" id="help-narrators"><h3 tabindex="-1">حرّر بطاقات الرواة</h3>
+<figure class="help-visual"><figcaption>بطاقة الراوي</figcaption><div class="help-mock-editor"><span class="help-demo-label">الاسم في جميع الطرق</span><div class="help-mock-input" dir="rtl" lang="ar">جبير بن نفير</div><span class="help-demo-label">طبقة الراوي</span><div class="help-mock-input">تابعي <span aria-hidden="true">⌄</span></div><span class="help-demo-label">تقدير الراوي</span><div class="help-mock-input">ثقة <span aria-hidden="true">⌄</span></div><div class="help-mock-two"><div><span class="help-demo-label">سنة الميلاد (هـ)</span><div class="help-mock-input">—</div></div><div><span class="help-demo-label">سنة الوفاة (هـ)</span><div class="help-mock-input">—</div></div></div><div>☐ تحديد كمدار</div><span class="help-faux-btn">حفظ الراوي</span></div><p class="help-visual-caption">نموذج توضيحي لأهم حقول البطاقة؛ التواريخ اختيارية ولا تُملأ بالتخمين.</p></figure><h4>الاسم والطبقة</h4><p>تتطابق الأسماء حرفياً في الرسم؛ ليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة عند التحقق من الهوية، وميّز المتشابهين. لتغيير اسم إلى اسم موجود، فعّل خيار الدمج فقط إذا تطابقت الهويتان. يُطبّق حفظ الراوي على جميع مواضع الاسم في المشروع.</p><p>حدّد الطبقة: صحابي، تابعي أو غير محددة. يمكن تعريف اسم غير معروف للبرنامج بأنه اسم النبي ﷺ عبر مربع صاحب الخبر. تؤثر الطبقة على التصنيف التلقائي للطرق.</p><h4>الجرح والتعديل</h4><p>اختر تقديراً مثل ثقة، صدوق أو ضعيف، أو اكتب وصفاً مخصّصاً. اضبط لونه بالشريط من أضعف إلى أقوى. تظهر العبارة ولونها على البطاقة؛ بلا تقدير يزيلها ولا يعني أن الراوي مجهول. لا يضع البرنامج حكماً آلياً على الحديث.</p><figure class="help-strength-figure" aria-labelledby="helpStrengthCaption">
   <figcaption id="helpStrengthCaption">شريط لون التقدير</figcaption>
   <div class="help-strength-demo">
     <strong>الوضع العادي</strong>
@@ -382,88 +386,38 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
     <div class="help-strength-preview" dir="ltr"><span>أضعف</span><div class="help-strength-track cb" aria-hidden="true"><i></i></div><span>أقوى</span></div>
   </div>
   <small>مثال توضيحي لشريط التقدير في بطاقة الراوي؛ يُستخدم الشريط الفعلي لضبط لون التقييم.</small>
-</figure>
+</figure><h4>الميلاد والوفاة</h4><p>افتح قسم تاريخ الميلاد والوفاة وأدخل السنوات الهجرية المعلومة فقط. استخدم السالب لما قبل الهجرة مثل -20، واترك المجهول فارغاً، ولا تخمّن تاريخاً لراوٍ مبهم. احفظ الراوي؛ تظهر التواريخ على البطاقة ويصبح العرض الزمني متاحاً.</p>
 </section>
-<section class="help-section" id="help-timeline"><h3 tabindex="-1">الخط الزمني وترتيب الروابط</h3>
-<p>افتح بطاقة الراوي وأدخل سنة الميلاد أو الوفاة بالهجري عند معرفتها. استخدم السالب لما قبل الهجرة (مثلاً -20)، واترك المجهول خالياً. لا تخمّن تاريخاً لراوٍ مبهم.</p>
-<h4>تنبيه التعارض الزمني</h4>
-<p>إذا كانت سنة وفاة الشيخ أسبق من سنة ميلاد تلميذه، يتحول الرابط بينهما فقط إلى خط طويل متقطع مع الاحتفاظ بلون نوع الرواية. يظهر مفتاح خاص داخل الرسم عند وجود تعارض، ويظهر التفسير وسنتا الوفاة والميلاد عند المرور على الرابط. يعمل التنبيه في العرضين الزمني والمضغوط، وفي ملء الشاشة ووضع عمى الألوان والصور المصدّرة.</p>
-<div class="help-table-wrap"><table class="help-table"><thead><tr><th>وفاة الشيخ</th><th>ميلاد التلميذ</th><th>النتيجة</th></tr></thead><tbody><tr><td>80</td><td>90</td><td><span class="help-line chronology" aria-hidden="true"></span> تعارض زمني</td></tr><tr><td>80</td><td>80</td><td>لا تنبيه: السنة نفسها</td></tr><tr><td>80</td><td>70</td><td>لا تنبيه: الميلاد أسبق</td></tr><tr><td>80</td><td>—</td><td>لا تنبيه: التاريخ مجهول</td></tr></tbody></table></div>
-<p>التنبيه يعتمد على السنتين المدخلتين فقط؛ غيابه لا يدل على ثبوت اللقاء أو السماع. لا يغيّر البرنامج نوع الرواية أو تقدير الراوي تلقائياً، وقد يكون التعارض نتيجة خطأ في التاريخ أو هوية الراوي. تحقّق من المصادر قبل الحكم.</p>
-<p>يُرتّب العرض الزمني البطاقات تقريبياً حسب التاريخ المتاح، أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب السند ومنع التداخل. ليس موضع البطاقة تاريخاً للسماع. بدّل إلى العرض المضغوط لإزالة المحور الزمني.</p>
-<h4>إعادة ترتيب الروابط</h4>
-<p>اضغط إعادة ترتيب الروابط لتجربة ترتيبات تقلّل طول الروابط وتقاطعها. يمكن تكرار ذلك؛ يحتفظ البرنامج بالترتيب الأفضل الذي وجده وفق المقياس المستخدم دون ضمان الحل الأمثل، مع احترام اتجاه الإسناد ومنع تداخل البطاقات. لا يغيّر هذا الزر ترتيب الأسماء في الأسانيد المحفوظة.</p>
+<section class="help-section" id="help-analysis"><h3 tabindex="-1">حلّل الشجرة والمدارات</h3>
+<h4>الخط الزمني</h4><p>عند توفر تواريخ الرواة، يرتّب العرض الزمني البطاقات تقريبياً حسب السنة المتاحة أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب الإسناد. موضع البطاقة ليس تاريخ السماع. اضغط عرض مضغوط لإزالة المحور الزمني أو عرض زمني للرجوع إليه.</p><h4>كشف التعارض الزمني</h4><figure class="help-visual"><figcaption>عندما يتوفى الشيخ قبل ميلاد التلميذ</figcaption><div class="help-demo-cases"><div><span class="help-demo-label">تعارض زمني</span><div class="help-demo-node ">وفاة الشيخ: 80 هـ</div><div class="help-demo-pipe conflict" aria-hidden="true"></div><div class="help-demo-node ">ميلاد التلميذ: 90 هـ</div></div><div><span class="help-demo-label">لا تعارض ظاهر</span><div class="help-demo-node ">وفاة الشيخ: 80 هـ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node ">ميلاد التلميذ: 70 هـ</div></div></div><p class="help-visual-caption">الخط الطويل المتقطع تنبيه لمراجعة التاريخ أو الهوية؛ يبقى لون نوع الرواية الأصلي.</p></figure><p>إذا سبقت وفاة الشيخ ميلاد التلميذ يتحول الرابط بينهما فقط إلى خط طويل متقطع. لا تنبيه عند تساوي السنتين أو غياب تاريخ أو إذا كان الميلاد أسبق. يظهر مفتاح التنبيه داخل الرسم عند وجود تعارض؛ مرّر المؤشر على الرابط لقراءة التفسير والتاريخين. يعمل في العرض الزمني والمضغوط وملء الشاشة وعمى الألوان والتصدير، ولا يغيّر التصنيف أو التقييم.</p><p>غياب التنبيه لا يثبت اللقاء أو السماع. تحقّق من التواريخ وهويات الرواة قبل الحكم.</p><h4>المدار والعلو والنزول</h4><figure class="help-visual"><figcaption>كيف تُقرأ ألوان البطاقات</figcaption><div class="help-demo-cases"><div><div class="help-mini-tree"><div class="help-demo-node madar">الشيخ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-tree-branches"><div class="help-tree-branch"><div class="help-demo-node terminal">التلميذ أ</div></div><div class="help-tree-branch"><div class="help-demo-node ">التلميذ ب</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal dark">التلميذ ج</div></div></div></div></div><div class="help-color-key"><div class="help-demo-node madar">المدار: برونزي</div><div class="help-demo-node terminal">نهاية أقصر: أزرق فاتح</div><div class="help-demo-node terminal dark">نهاية أطول: أزرق أغمق</div><div class="help-demo-node terminal both">مدار ونهاية معاً</div><div class="help-demo-node ">راوٍ عادي</div></div></div><p class="help-visual-caption">رسم افتراضي: الشيخ له تلميذان، والطريق الممتد إلى التلميذ ج أطول من الطريق إلى التلميذ أ.</p></figure><p>يقيس مؤشر المدار مدى انتشار الحديث في الأسانيد المعروضة بحسب نسبة الأسانيد المميزة المارة بالراوي وعدد تلاميذه المباشرين. يُحسب السند المتطابق مرة واحدة، ولا يدخل النبي ﷺ أو لفظ الجلالة في الترتيب.</p><div class="help-formula">المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)</div><p>من لا تلميذ له أو له تلميذ واحد درجته صفر. مثال: راوٍ في نصف الأسانيد وله تلميذان يحصل على 25. تبرز أعلى 25٪ من الدرجات الموجبة بالبرونزي (مع المتعادلين عند الحد)، واللون الأغمق للدرجة الأعلى. فعّل مؤشر المدار لإظهار الدرجات وجدول الأسانيد والتلاميذ؛ اضغط الاسم لفتح بطاقته. يبقى التلوين الآلي حتى عند إغلاق الجدول.</p><p>لتحديد مدار باجتهاد الباحث، فعّل تحديد كمدار في البطاقة واحفظها. يظهر ★ مدار يدوي بالبرونزي حتى عند إيقاف المؤشر، ولا تتغير الدرجات المحسوبة. إذا كان الراوي نهاية طريق أيضاً، تبقى البطاقة زرقاء بإطار برونزي. المؤشر إحصائي لا يثبت استقلال الأسانيد أو صحة الرواية.</p><p>تدرّج نهايات الطرق يُظهر العلو والنزول: أفتح لأقل عدد روابط وأغمق لأكثرها. العدد مكتوب داخل البطاقة ويحسب الانتقالات المدخلة دون لفظ الجلالة؛ إذا انتهت عدة طرق براوٍ واحد يظهر أطولها. يتغير التدرج بحسب الطرق المعروضة، وإذا تساوت الأطوال يظهر لون موحد. اللون لا يدل على الصحة.</p><h4>إعادة ترتيب الروابط</h4><p>إذا ازدحمت الفروع أو تقاطعت الروابط اضغط إعادة ترتيب الروابط. يمكن تكرار المحاولة؛ يحتفظ البرنامج بالترتيب الأفضل وفق مقياسه دون ضمان الحل الأمثل. تبقى أسماء الرواة وترتيبهم في الأسانيد المحفوظة دون تغيير.</p>
 </section>
-<section class="help-section" id="help-madar"><h3 tabindex="-1">مؤشر المدار وتفسير الألوان</h3>
-<p>يقيس مؤشر المدار انتشار الحديث في الطرق المعروضة، اعتماداً على نسبة الأسانيد المختلفة التي تمر بالراوي وعدد تلاميذه المباشرين في هذه الطرق. يُعدّ السند المتطابق مرة واحدة، ولا يُحسب النبي ﷺ أو لفظ الجلالة في ترتيب المدارات.</p>
-<p>المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)، ويكون صفراً لمن ليس له تلميذ أو له تلميذ واحد. مثال: راوٍ تمر به نصف الأسانيد وله تلميذان يحصل على 25.</p>
-<p>يمكنك تحديد راوٍ كمدار يدوياً من بطاقته بوضع علامة في مربع تحديد كمدار ثم حفظ الراوي. يظهر بالبرونزي مع علامة ★ مدار يدوي حتى عند إيقاف عرض المؤشر. إذا كان آخر راوٍ في طريق يبقى اللون الأزرق مع إطار برونزي. لا يتغير مؤشر المدار المحسوب، وتُحفظ العلامة مع المشروع وتظهر في التصدير ووضع عمى الألوان.</p>
-<h4>تدرّج العلو والنزول</h4><p>يتدرّج لون آخر راوٍ من الأزرق الفاتح للعلو (عدد روابط أقل) إلى الأزرق الأغمق للنزول (عدد روابط أكثر)، نسبةً إلى أقصر وأطول نهاية في الطرق المعروضة. إذا انتهت عدة طرق بالراوي نفسه، تُعرض قيمة أطول طريق إليه. يُحسب عدد الانتقالات بين الأسماء المدخلة دون لفظ الجلالة؛ لا يُفترض وجود رواة محذوفين. إذا تساوت الأطوال ظهر لون فاتح موحّد. لا يدل اللون على صحة الحديث.</p>
-<p>فعّل مؤشر المدار لترى الدرجات على البطاقات وجدول ترتيب الرواة. عند تغيير الطرق المختارة يعاد حساب الدرجات والألوان. الدرجة إحصاء وصفي، لا إثبات لاستقلال الطرق أو حكم على ثقة الراوي أو صحة الحديث.</p>
-<p>يتضمن جدول المدار عدد الأسانيد المميزة ونسبتها، وعدد التلاميذ المباشرين والدرجة من 100. اضغط اسم الراوي في الجدول لفتح بطاقته. تُلوّن أعلى الدرجات الموجبة بالبرونزي حتى عند إغلاق الجدول؛ زر المؤشر يظهر الأرقام والجدول. المدارات اليدوية لا تدخل في حساب ترتيب الدرجات.</p>
-<div class="help-table-wrap"><table class="help-table"><thead><tr><th>لون البطاقة</th><th>المعنى</th></tr></thead><tbody>
-<tr><td><span class="help-swatch madar" aria-hidden="true"></span> برونزي</td><td>أعلى 25٪ من الدرجات الموجبة، وتشمل المتعادلين عند الحد؛ الدرجة الأعلى أغمق.</td></tr>
-<tr><td><span class="help-swatch terminal" aria-hidden="true"></span> تدرّج أزرق</td><td>آخر راوٍ في كل طريق؛ الأفتح أقصر سنداً والأغمق أطول سنداً.</td></tr>
-<tr><td><span class="help-swatch both" aria-hidden="true"></span> أزرق بإطار برونزي</td><td>الراوي يجمع بين الصفتين.</td></tr>
-<tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td>بقية الرواة.</td></tr>
-</tbody></table></div>
-</section>
-<section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
-<p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار تدرّج بطاقات نهايات الطرق مع إطار متقطع وعدد الروابط المكتوب.</p>
-<h4>التكبير وملاءمة العرض</h4>
-<p>ملاءمة العرض تصغّر الشجرة عند الحاجة لتناسب عرض نافذة الرسم؛ لذلك قد تكون النسبة أقل من 100٪ حتى لو لم تغيّرها بنفسك. اضغط الحجم الفعلي للعودة إلى 100٪، أو اضغط ملاءمة العرض لرؤية الشجرة كاملةً أفقياً. عند التكبير يمكن التمرير أفقيّاً وعموديّاً، ولا يتغير حجم التصدير بسبب التكبير.</p>
-<div class="help-table-wrap"><table class="help-table"><thead><tr><th>التحكم</th><th>الوظيفة</th></tr></thead><tbody><tr><td dir="ltr">+ / −</td><td>زيادة أو تقليل التكبير بنحو 15٪ لكل خطوة.</td></tr><tr><td dir="ltr">Shift + / −</td><td>خطوات أدق بنحو 5٪ عند الضغط مع زر التكبير أو التصغير.</td></tr><tr><td dir="ltr">Ctrl / Cmd +</td><td>عجلة الفأرة فوق الشجرة للتكبير أو التصغير تدريجياً.</td></tr><tr><td dir="ltr">% + Enter</td><td>أدخل نسبة التكبير مباشرة (حتى 800٪).</td></tr><tr><td dir="ltr">Tab, +, −, 0</td><td>ركّز على عارض الشجرة بلوحة المفاتيح؛ استخدم + أو − للتكبير والتصغير و0 لملاءمة العرض.</td></tr></tbody></table></div>
-<h4>حجم خط الرواة</h4>
-<p>حجم خط أسماء الرواة الافتراضي 17 px، ويمكن ضبطه من 14 إلى 40 px بخطوة واحدة. يوجد الشريط بين أزرار التكبير والتصدير وفي وضع ملء الشاشة أيضاً. في الواجهة العربية تكون القيم الأصغر يمين الشريط. الرقم بجانب الشريط هو حجم الخط المحدد قبل تطبيق التكبير، وليس بالضرورة حجمه الظاهر على الشاشة.</p>
-<p>حجم الخط الظاهر داخل العارض = حجم الخط المحدد × نسبة التكبير ÷ 100. مثلاً إذا كان الخط 17 px والتكبير 42٪، يظهر الخط بحجم يقارب 7.14 px داخل العارض؛ عند 100٪ يعود إلى 17 px. تكبير المتصفح وإعدادات النظام قد يغيّران الحجم المادي على الشاشة.</p>
-<div class="help-table-wrap"><table class="help-table"><thead><tr><th>حجم الخط المحدد</th><th>نسبة التكبير</th><th>حجم الخط الظاهر تقريباً</th></tr></thead><tbody><tr><td>17 px</td><td>42%</td><td>7.14 px</td></tr><tr><td>17 px</td><td>100%</td><td>17 px</td></tr><tr><td>24 px</td><td>100%</td><td>24 px</td></tr><tr><td>24 px</td><td>150%</td><td>36 px</td></tr></tbody></table></div>
-<p>تغيير حجم الخط لا يغيّر نسبة التكبير الحالية؛ تتسع البطاقات حسب النص ويظل ترتيب الفروع محفوظاً قدر الإمكان. إذا كنت في وضع ملاءمة العرض، يُثبّت البرنامج نسبة التكبير الحالية عند تغيير الخط حتى لا يصغّر الشجرة تلقائياً مرة أخرى. لإعادة ملاءمة الرسم اضغط ملاءمة العرض. إذا بقي النص صغيراً، اضغط الحجم الفعلي أو ارفع نسبة التكبير.</p>
-<h4>التباين والعدسة المكبرة وملء الشاشة</h4>
-<p>افتح إعدادات العرض لتفعيل التباين العالي أو تغيير سماكة الروابط من 1 إلى 6 px (الافتراضي 2.2 px). يمكن الجمع بين التباين العالي ووضع عمى الألوان. اختر استعادة الإعدادات الافتراضية ثم تطبيق الإعدادات لإعادة ضبط التباين وسماكة الروابط؛ وإعادة الخط إلى 17 px تتم بالشريط.</p>
-<p>اضغط عدسة مكبرة لتفعيل العدسة أو إيقافها. تتبع مؤشر الفأرة في الشجرة أو الراوي الذي ركّزت عليه بلوحة المفاتيح، وتعرض الجزء المحدد بتكبير 4× بالنسبة إلى العرض الحالي دون تغيير تكبير الرسم الأساسي. لا تظهر العدسة في الصور المصدّرة.</p>
-<p>اضغط ملء الشاشة لعرض الرسم وحده دون قائمة الطرق أو أدوات المشروع. يبقى زر إنهاء ملء الشاشة وشريط حجم خط الرواة وزر العدسة المكبرة ظاهرين. استخدم مفاتيح التكبير أو عجلة الفأرة مع Ctrl أو Cmd عند الحاجة. اضغط إنهاء ملء الشاشة أو Escape للعودة. تُحفظ إعدادات القراءة في المتصفح ولا تغيّر بيانات المشروع.</p>
+<section class="help-section" id="help-display"><h3 tabindex="-1">اضبط القراءة والتكبير</h3>
+<figure class="help-visual"><figcaption>التكبير ليس حجم الخط</figcaption><div class="help-toolbar-example"><span class="help-faux-btn">الحجم الفعلي</span><span class="help-faux-btn">−</span><span class="help-faux-btn" dir="ltr">42%</span><span class="help-faux-btn">+</span><span class="help-demo-label">حجم خط الرواة</span><span class="help-demo-range" aria-hidden="true"><i></i></span><strong dir="ltr">17 px</strong></div><div class="help-demo-cases help-zoom-samples"><div><span class="help-demo-label">عند 42٪</span><div class="help-zoom-sample small" lang="ar" dir="rtl">جبير بن نفير</div><strong dir="ltr">7.14 px</strong></div><div><span class="help-demo-label">عند 100٪</span><div class="help-zoom-sample actual" lang="ar" dir="rtl">جبير بن نفير</div><strong dir="ltr">17 px</strong></div></div><p class="help-visual-caption">نفس إعداد الخط (17 px) في المثالين، لكن حجم النص الظاهر مختلف بسبب التكبير.</p></figure><h4>اختر نسبة التكبير أولاً</h4><p>ملاءمة العرض تصغّر الشجرة لتناسب عرض نافذة الرسم عند الحاجة. النسبة قد تكون أقل من 100٪، حتى دون تعديلها. اضغط الحجم الفعلي لعرض الرسم بنسبة 100٪ أو ملاءمة العرض لرؤية العرض الكامل أفقياً. مرّر أفقياً وعمودياً عند التكبير.</p><div class="help-table-wrap"><table class="help-table "><thead><tr><th>التحكم</th><th>الوظيفة</th></tr></thead><tbody><tr><td><span dir='ltr'>+ / −</span></td><td>خطوات تكبير وتصغير 15٪.</td></tr><tr><td><span dir='ltr'>Shift + / −</span></td><td>اضغط Shift مع زر التكبير أو التصغير لخطوة 5٪.</td></tr><tr><td><span dir='ltr'>Ctrl / Cmd +</span></td><td>استخدم عجلة الفأرة فوق الرسم للتكبير التدريجي.</td></tr><tr><td><span dir='ltr'>% + Enter</span></td><td>أدخل نسبة مئوية مباشرة حتى 800٪.</td></tr><tr><td><span dir='ltr'>Tab, +, −, 0</span></td><td>ركّز على عارض الشجرة؛ + و− للتكبير والتصغير و0 لملاءمة العرض.</td></tr></tbody></table></div><h4>ثم اضبط الخط</h4><p>خط أسماء الرواة الافتراضي 17 px؛ اضبطه بالشريط من 14 إلى 40 px بخطوة 1 px. في العربية يبدأ الحد الأدنى من اليمين. الحجم الظاهر = الحجم المحدد × نسبة التكبير ÷ 100. مثلاً 17 px عند 42٪ يساوي 7.14 px تقريباً، و24 px عند 150٪ يساوي 36 px. قد يؤثر تكبير المتصفح أو النظام أيضاً في الحجم الفعلي على الشاشة.</p><p>تغيير الخط يثبّت نسبة التكبير الحالية، حتى إذا كان وضع الملاءمة مفعلاً، ثم يوسّع البطاقات حسب النص مع الحفاظ على ترتيب الفروع قدر الإمكان. لإعادة ملاءمة الرسم اضغط ملاءمة العرض. تغيير الخط يؤثر في حجم النص المصدّر، وتكبير العارض لا يؤثر فيه.</p><h4>ملء الشاشة والعدسة المكبرة</h4><figure class="help-visual"><figcaption>أدوات ملء الشاشة</figcaption><div class="help-fullscreen-demo"><div class="help-toolbar-example"><span class="help-faux-btn">إنهاء ملء الشاشة · Esc</span><span class="help-faux-btn">عدسة مكبرة</span><span class="help-demo-label">حجم خط الرواة</span><span class="help-demo-range" aria-hidden="true"><i></i></span><strong dir="ltr">17 px</strong></div><div class="help-lens-example"><div class="help-mini-tree"><div class="help-demo-node ">الشيخ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-tree-branches"><div class="help-tree-branch"><div class="help-demo-node terminal">التلميذ أ</div></div><div class="help-tree-branch"><div class="help-demo-node ">التلميذ ب</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal dark">التلميذ ج</div></div></div></div><div class="help-lens-circle" aria-hidden="true"><span dir="ltr">4×</span><div class="help-demo-node">التلميذ ب</div></div></div></div><p class="help-visual-caption">تبقى أدوات الخروج وحجم الخط والعدسة متاحة، وتختفي قائمة الطرق وأدوات المشروع.</p></figure><p>العدسة تكبّر موضع المؤشر أو الراوي المحدد بلوحة المفاتيح أربع مرات بالنسبة إلى العرض الحالي، دون تغيير تكبير الرسم. اضغط ملء الشاشة للتركيز على الرسم وحده، ثم زر الإنهاء أو Escape للرجوع. استخدم الاختصارات السابقة للتكبير أثناء ملء الشاشة.</p><p>من إعدادات العرض يمكنك تفعيل التباين العالي وتغيير سماكة الروابط من 1 إلى 6 px؛ الافتراضي 2.2 px. استعادة الإعدادات الافتراضية ثم تطبيق الإعدادات يعيدان التباين والسماكة، وأعد الخط إلى 17 px بالشريط. تُحفظ إعدادات القراءة في المتصفح.</p>
 </section>
 <section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
-<p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
-<h4>أنماط روابط الروايات</h4><p>في هذا الوضع يحمل كل نوع من الروايات نمط خط مميزاً، بحيث يمكن التمييز بين الأنواع دون الاعتماد على اللون وحده.</p>
-<div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>نوع الرواية</th><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
+<p>فعّل وضع عمى الألوان فوق الشجرة أو أوقفه بالزر نفسه. تتغير لوحة الألوان وأنماط الروابط والحدود، لا بيانات الأسانيد؛ ويمكن الجمع بينه وبين التباين العالي. تظهر الألوان المختارة في التصدير أيضاً.</p><h4>الروابط</h4><div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>نوع الرواية</th><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
 <tr><td>موصول</td><td><span class="help-line connected" aria-hidden="true"></span> أخضر متصل</td><td><span class="help-line cb connected" aria-hidden="true"></span> أزرق متصل</td><td>سند متصل ظاهراً بحسب المعلومات المدخلة</td></tr>
 <tr><td>موقوف</td><td><span class="help-line mawquf" aria-hidden="true"></span> أزرق متصل</td><td><span class="help-line cb mawquf" aria-hidden="true"></span> بني ذهبي بشرطة ونقطة متناوبتين</td><td>خبر منسوب إلى غير النبي ﷺ</td></tr>
 <tr><td>مرسل</td><td><span class="help-line mursal" aria-hidden="true"></span> برتقالي متقطع</td><td><span class="help-line cb mursal" aria-hidden="true"></span> بنفسجي متقطع</td><td>رواية تابعي عن النبي ﷺ دون ذكر الصحابي</td></tr>
 <tr><td>غير محدد</td><td><span class="help-line unknown" aria-hidden="true"></span> رمادي منقّط</td><td><span class="help-line cb unknown" aria-hidden="true"></span> رمادي داكن منقّط</td><td>النوع لم يُحدّد بعد</td></tr>
 <tr><td>تعارض زمني</td><td><span class="help-line chronology" aria-hidden="true"></span> شرط طويلة بلون نوع الرواية</td><td><span class="help-line chronology cb" aria-hidden="true"></span> شرط طويلة بلون نوع الرواية</td><td>وفاة الشيخ قبل ميلاد التلميذ؛ لا يغيّر التصنيف.</td></tr>
-</tbody></table></div>
-<h4>ألوان بطاقات الرواة</h4>
-<div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
+</tbody></table></div><h4>البطاقات</h4><div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
 <tr><td><span class="help-swatch madar" aria-hidden="true"></span> برونزي</td><td><span class="help-swatch madar cb" aria-hidden="true"></span> برونزي</td><td>أعلى ربع من درجات المدار الموجبة، واللون الأغمق يدل على الدرجة الأعلى.</td></tr>
 <tr><td><span class="help-swatch terminal" aria-hidden="true"></span> تدرّج أزرق بإطار متصل</td><td><span class="help-swatch terminal cb" aria-hidden="true"></span> تدرّج أزرق بإطار متقطع</td><td>الأفتح أقصر سنداً والأغمق أطول سنداً؛ عدد الروابط مكتوب على البطاقة. الإطار المتقطع يميّز نهاية الطريق ولا يدل على ضعف الرواية أو انقطاعها.</td></tr>
 <tr><td><span class="help-swatch both" aria-hidden="true"></span> تدرّج أزرق بإطار برونزي متصل</td><td><span class="help-swatch both cb" aria-hidden="true"></span> تدرّج أزرق بإطار برونزي متقطع</td><td>راوٍ يجمع بين نهاية طريق ودرجة مدار مرتفعة.</td></tr>
 <tr><td><span class="help-swatch plain" aria-hidden="true"></span> أبيض</td><td><span class="help-swatch plain cb" aria-hidden="true"></span> أبيض</td><td>سائر الرواة.</td></tr>
 <tr><td><span class="help-swatch hover-normal" aria-hidden="true"></span> أخضر فاتح</td><td><span class="help-swatch hover-cb" aria-hidden="true"></span> أزرق فاتح</td><td>إبراز البطاقات العادية في الطرق المارة بالراوي عند المرور عليه.</td></tr>
-</tbody></table></div>
-<h4>تدرّج تقدير الرواة</h4>
-<div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>درجة التقييم</th><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
+</tbody></table></div><h4>تدرّج تقييم الرواة</h4><div class="help-table-wrap"><table class="help-table help-comparison"><thead><tr><th>درجة التقييم</th><th>قبل (الوضع العادي)</th><th>بعد (وضع عمى الألوان)</th><th>المعنى</th></tr></thead><tbody>
 <tr><td>أضعف</td><td><span class="help-swatch assessment-normal weak" aria-hidden="true"></span> أحمر</td><td><span class="help-swatch assessment-cb weak" aria-hidden="true"></span> بني برتقالي</td><td>نهاية المقياس الأضعف.</td></tr>
 <tr><td>وسط التدرج</td><td><span class="help-swatch assessment-normal middle" aria-hidden="true"></span> أصفر مخضر</td><td><span class="help-swatch assessment-cb middle" aria-hidden="true"></span> رمادي</td><td>وسط مقياس التقييم.</td></tr>
 <tr><td>أقوى</td><td><span class="help-swatch assessment-normal strong" aria-hidden="true"></span> أخضر</td><td><span class="help-swatch assessment-cb strong" aria-hidden="true"></span> أزرق</td><td>نهاية المقياس الأقوى.</td></tr>
-</tbody></table></div>
-<p>يتدرّج لون تقييم الراوي من البني البرتقالي عند الضعيف إلى الرمادي في الوسط ثم الأزرق عند الأقوى، بدلاً من تدرّج الأحمر والأخضر. تبقى عبارة التقييم المكتوبة ظاهرة، وهي المرجع الأساسي لفهم التقييم. لا يتغير تقدير الراوي عند تبديل الوضع.</p>
-<p>عند المرور بمؤشر الفأرة على راوٍ، تبرز طرقه بالألوان الملائمة لهذا الوضع وتخفت الطرق الأخرى. يظل إبراز المدار بالبرونزي ونهاية الطريق بالتدرّج الأزرق منفصلاً عن ألوان التقييم.</p></section>
-<section class="help-section" id="help-saving"><h3 tabindex="-1">الحفظ ونسخة العمل والتصدير</h3>
-<p>يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.</p>
-<p>اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.</p>
-<p>يتطلب الحفظ المباشر متصفحاً يدعم الوصول للملفات مثل Chrome أو Edge وإذن الكتابة. قد تحتاج إلى إعادة منح الإذن بعد إعادة التحميل. إذا تغيّر ملف العمل خارج البرنامج فأعد فتحه أو احفظ ملفاً آخر لتجنب فقدان التعديلات.</p>
-<p>اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن تصدير الصور الشجرة المعروضة فقط دون قائمة الطرق والمصادر والملاحظات.</p>
-<p>يحتفظ ملف JSON بكامل الطرق ومصادرها وملاحظاتها وتقديرات الرواة وتواريخهم والمدارات اليدوية، حتى إن كانت بعض الطرق مخفية. لا يحفظ اختيار الطرق أو مرشحات العرض أو مستوى التكبير. أما SVG وPNG فيحتويان على عنوان الرسم وبطاقاته وروابطه ومفاتيح ألوانه كما هي في العرض، دون قائمة الطرق أو أدوات التحكم أو العدسة. تغيير حجم الخط يؤثر في الرسم المصدّر، أما التكبير على الشاشة فلا يؤثر فيه.</p>
-<p>اضغط مشاركة الشجرة لإنشاء رابط يحتوي على نسخة من المشروع والطرق المحددة وإعدادات العرض. انسخ الرابط وأرسله؛ يفتح المستلم الشجرة مباشرة. لا تُرفع البيانات إلى خادم، لكن أي شخص لديه الرابط يمكنه قراءة المشروع كاملاً. لا تغيّر الشجرة المشتركة مشروع المستلم المحلي، ويمكنه تنزيل نسخة JSON لحفظ تعديلاته. قد تكون الروابط الطويلة غير مناسبة لبعض تطبيقات المراسلة.</p>
-<p>لإنشاء رابط أقصر، اضغط إنشاء رابط قصير. يستخدم هذا الخيار خدمة is.gd الخارجية ويرسل إليها الرابط الكامل بما فيه بيانات المشروع. يمكنك دائماً استخدام الرابط الكامل دون هذه الخدمة.</p>
-<p>يُضغط رابط المشاركة الكامل تلقائياً باستخدام gzip عندما يدعمه المتصفح. يحفظ الرابط اختيار الطرق والإخفاء والعرض الزمني أو المضغوط وحالة مؤشر المدار ونسبة التكبير ووضع عمى الألوان، لا إعدادات خط جهازك ولا ملف العمل المرتبط. إذا فشل الرابط أو كانت تطبيقات المراسلة تقصّه، أرسل ملف JSON بدلاً منه. للرجوع من الشجرة المشتركة اضغط العودة إلى مشروعي.</p>
+</tbody></table></div><p>الإطار المتقطع حول نهاية الطريق وسيلة للتمييز البصري، وليس انقطاعاً في الإسناد. تبقى عبارة الجرح والتعديل وعدد روابط الطريق المرجع الأساسي؛ لا تعتمد على اللون وحده.</p>
+</section>
+<section class="help-section" id="help-saving"><h3 tabindex="-1">احفظ مشروعك وشاركه</h3>
+<h4>الحفظ في المتصفح ونسخة العمل</h4><p>يحفظ البرنامج التعديلات المحفوظة في المتصفح تلقائياً حتى عند إيقاف حفظ ملف العمل. هذه النسخة محلية وقد تضيع عند حذف بيانات المتصفح؛ نزّل نسخة JSON احتياطية.</p><ol class="help-steps"><li>اختر حفظ نسخة العمل لتحديد ملف JSON أو تحديث الملف المرتبط نفسه.</li><li>فعّل الحفظ التلقائي لكتابة التعديلات المحفوظة في الملف نفسه، وأوقفه للحفظ اليدوي فقط.</li><li>راجع حالة نسخة العمل. يحتاج الحفظ المباشر إلى متصفح يدعم الوصول للملفات مثل Chrome أو Edge وإذن كتابة. إذا تغيّر الملف خارج البرنامج أعد فتحه أو احفظ نسخة أخرى. قد يلزم تجديد الإذن بعد إعادة التحميل.</li></ol><h4>اختر نوع الملف أو رابط المشاركة</h4><div class="help-table-wrap"><table class="help-table "><thead><tr><th>الأداة</th><th>ما يُحفظ</th><th>الاستخدام</th></tr></thead><tbody><tr><td><span class="help-faux-btn">تنزيل نسخة JSON</span></td><td>المشروع كاملاً، بما في ذلك الطرق المخفية والتقديرات والتواريخ والملاحظات والمدارات اليدوية. لا يحفظ مرشحات العرض أو التكبير.</td><td>نسخة احتياطية قابلة للتحرير.</td></tr><tr><td><span class="help-faux-btn">SVG</span></td><td>الرسم المعروض ومفاتيحه دون قائمة الطرق أو أدوات التحكم.</td><td>صورة متجهية قابلة للتكبير دون فقد الجودة.</td></tr><tr><td><span class="help-faux-btn">PNG</span></td><td>الرسم المعروض فقط كصورة نقطية.</td><td>إدراج الرسم في مستند أو إرساله.</td></tr><tr><td><span class="help-faux-btn">مشاركة الشجرة</span></td><td>المشروع كاملاً مع الطرق المختارة والإخفاء والعرض الزمني أو المضغوط وحالة مؤشر المدار والتكبير وعمى الألوان.</td><td>فتح الشجرة مباشرة بالرابط.</td></tr></tbody></table></div><p>تصدير الصور لا يتضمن قائمة الطرق والمصادر والملاحظات أو العدسة المكبرة؛ التكبير على الشاشة لا يغيّر أبعاد الملف المصدّر. إعدادات الخط المحلية وملف العمل المرتبط لا تنتقل مع رابط المشاركة.</p><h4>خصوصية المشاركة</h4><p>اضغط مشاركة الشجرة ثم انسخ الرابط. يحتوي الرابط على نسخة المشروع بأكمله، بما في ذلك الملاحظات والطرق غير المعروضة، ويُضغط تلقائياً باستخدام gzip عندما يدعمه المتصفح. لا يرفع الرابط الكامل البيانات إلى خادم، لكن أي شخص يملكه يمكنه قراءة المشروع. اختر إنشاء رابط قصير فقط إذا قبلت إرسال الرابط الكامل إلى خدمة is.gd الخارجية.</p><p>الشجرة المشتركة منفصلة عن مشروع المستلم المحلي؛ يمكنه تنزيل JSON لحفظ تعديلاته أو الضغط على العودة إلى مشروعي. إذا كانت الروابط طويلة جداً أو مبتورة في تطبيقات المراسلة فأرسل ملف JSON بدلاً منها.</p>
 </section>
 <section class="help-section" id="help-troubleshooting"><h3 tabindex="-1">حل المشكلات والحدود</h3>
-<p>إذا ظهر راوٍ مرتين بسبب اختلاف الاسم أو الكنية فراجع هويته وادمج الاسمين عند التأكد. إذا ظهر خطأ حلقة في الإسناد فراجع ترتيب الرواة أو ميّز أسماء الأشخاص المختلفين.</p>
-<p>يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في الطريق الواحد. للحفاظ على سهولة القراءة، اعرض مجموعة طرق أصغر عند ازدحام الشجرة.</p>
-<p>إذا كان خط الرواة صغيراً رغم الرقم المحدد بجانب الشريط، راجع نسبة التكبير أولاً. وإذا بدا عدد الطرق أقل في الرسم، تحقق من مربعات الاختيار ومرشحات الرواة ومن اشتراك الطرق في البطاقات نفسها. إذا لم يظهر تنبيه زمني فتحقق من أن وفاة الشيخ وميلاد التلميذ محفوظان في بطاقتيهما وأنهما مرتبطان بطريق معروض.</p>
-<p>البرنامج أداة لتنظيم الأسانيد وتحليلها بصرياً. تبقى مراجعة النصوص وتوثيق الرواة ودراسة العلل والحكم على الروايات من مسؤولية الباحث.</p>
+<div class="help-table-wrap"><table class="help-table "><thead><tr><th>المشكلة</th><th>ما الذي تراجعه؟</th></tr></thead><tbody><tr><td>راوٍ مكرر أو حلقة في الإسناد</td><td>تحقق من الهوية والأسماء المتشابهة وترتيب السند قبل الدمج.</td></tr><tr><td>عدد طرق الرسم أقل مما توقعت</td><td>راجع مربعات الاختيار ومرشحات الرواة وتطابق نهايات الطرق.</td></tr><tr><td>الخط صغير رغم ضبطه</td><td>راجع نسبة التكبير واضغط الحجم الفعلي أو ارفع التكبير.</td></tr><tr><td>التنبيه الزمني لا يظهر</td><td>تأكد من حفظ وفاة الشيخ وميلاد التلميذ وأن الرابط ضمن الطرق المعروضة.</td></tr><tr><td>تعذّر الحفظ أو فتح رابط</td><td>تحقق من الإذن والمتصفح واستخدم تنزيل JSON احتياطياً.</td></tr></tbody></table></div><p>يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في كل طريق. اختر مجموعة طرق أصغر إذا ازدحمت الشجرة. تبقى مراجعة المصادر وتوثيق الرواة ودراسة العلل والحكم على الروايات مسؤولية الباحث؛ لا يقوم البرنامج بالتحقيق تلقائياً.</p>
 </section>
 <div class="help-page-footer"><button type="button" id="backToProjectBottom" class="primary">العودة إلى المشروع</button></div></article></main>
 <script>
@@ -750,7 +704,170 @@ const en=new Map([
 ["نهاية المقياس الأقوى.", "Stronger end of the assessment scale."],
 ["شريط لون التقدير", "Assessment color bar"],
 ["الوضع العادي", "Normal mode"],
-["مثال توضيحي لشريط التقدير في بطاقة الراوي؛ يُستخدم الشريط الفعلي لضبط لون التقييم.", "Illustration of the narrator-card slider; use the actual slider to adjust the assessment color."]
+["مثال توضيحي لشريط التقدير في بطاقة الراوي؛ يُستخدم الشريط الفعلي لضبط لون التقييم.", "Illustration of the narrator-card slider; use the actual slider to adjust the assessment color."],
+["المصدر والموضع","Source and reference"],
+["الرواة بالترتيب","Narrators in order"],
+["أضف الطريق","Add path"],
+["شجرة الإسناد أداة لتنظيم طرق الحديث ومقارنتها بصرياً. ابدأ بمثال حديث الجبن للتعرّف على الواجهة، أو اختر مشروع فارغ وأدخل عنوان الحديث. اختر English أو العربية من أعلى الصفحة في أي وقت؛ تبقى أسماء الرواة والمصادر كما أدخلتها.","Isnad Studio organizes and compares hadith transmission routes visually. Open the Cheese hadith example to explore the interface, or choose New project and enter your hadith title. Switch between English and Arabic at any time at the top of the page; narrator names and sources remain as entered."],
+["إن كانت لديك شجرة محفوظة، اختر فتح مشروع وحدد ملف JSON.","If you already have a saved tree, click Open project and select a JSON file."],
+["للبدء من الصفر، اختر مشروع فارغ. احفظ نسخة من المشروع القديم قبل استبداله.","To start from scratch, click New project. Save a copy of the previous project before replacing it."],
+["يمكنك منذ البداية ربط ملف العمل وتفعيل الحفظ التلقائي؛ انظر قسم الحفظ والمشاركة.","You can link a working file and enable autosave from the start; see Saving and sharing below."],
+["اكتب اسم المصدر ورقم الحديث أو الجزء والصفحة في حقل المصدر والموضع.","Enter the source and hadith number or volume/page in Source and reference."],
+["اكتب اسماً واحداً في كل سطر دون عبارات التحديث. للحديث المرفوع يمكن إدخال النبي ﷺ أولاً أو آخراً؛ يضعه البرنامج في الأعلى. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.","Enter one narrator per line without transmission phrases. For a prophetic report, enter the Prophet ﷺ first or last; the app places him at the top. For a mawquf report, begin with the compiler and end with the attributed source."],
+["أضف رقم المصدر ونص التنبيه أو اختلاف الألفاظ في الملاحظة عند الحاجة، ثم اضغط أضف الطريق.","Add any source detail, textual variation or research note as needed in the Note field, then click Add path."],
+["من قائمة الأسماء إلى الشجرة","From names to the graph"],
+["مثال من مسند أحمد: يظهر اتجاه الرواية من صاحب الخبر في الأعلى إلى المخرّج في الأسفل.","An example from Musnad Ahmad: transmission runs from the attributed source at the top to the compiler at the bottom."],
+["افصل الأسانيد المختلفة ولو تكرر المرجع، ولا تُضف راوياً ساقطاً أو مخرّجاً غير ثابت. يمكن إدخال أكثر من طريق من المصدر نفسه؛ الأسماء المتطابقة تندمج في الرسم. عند إدخال لفظ الجلالة المعروف في حديث قدسي يظهر فوق النبي ﷺ.","Enter distinct chains separately even if their source repeats. Do not add missing narrators or unverified compilers. Multiple paths may share a reference; matching names merge in the graph. In a hadith qudsi, a recognized divine name appears above the Prophet ﷺ."],
+["نوع الرواية","Report type"],
+["اختر النوع في نموذج الإضافة أو القائمة المنسدلة بجانب الطريق. اتركه فارغاً أو اختر تلقائي ليُصنّف السند حسب طبقة الراوي المباشر عن النبي ﷺ: صحابي = موصول ظاهراً؛ تابعي دون ذكر صحابي = مرسل؛ وما لا يمكن تحديده يبقى غير محدد. عيّن الموقوف يدوياً عند الحاجة. يبقى اختيارك اليدوي حتى تعيده إلى تلقائي.","Set the type in the entry form or dropdown beside a path. Leave it blank or choose Auto to classify by the direct narrator from the Prophet ﷺ: Companion = apparently connected; Successor with no Companion mentioned = mursal; indeterminate cases remain Unknown. Set mawquf manually where appropriate. A manual choice persists until changed to Auto."],
+["قد يظهر رابط مشترك بخطوط متجاورة إذا اختلفت أنواع الطرق المارة به. هذه الأنواع تصف الإسناد ولا تثبت صحته أو وقوع السماع.","A shared link may have parallel lines when its paths have different report types. These classifications describe the isnad, not its authenticity or proof of hearing."],
+["طريق واحد","One path"],
+["الطريق 1","Path 1"],
+["الطريق 2","Path 2"],
+["الشيخ","Teacher"],
+["التلميذ أ","Student A"],
+["التلميذ ب","Student B"],
+["التلميذ ج","Student C"],
+["عدة طرق","Multiple paths"],
+["عرض طريق واحد أو عدة طرق","View one or multiple paths"],
+["رسم توضيحي: الطريق غير المختار لا يظهر في الشجرة الفعلية؛ أُبقي باهتاً هنا للمقارنة.","Illustration: an unchecked branch is absent in the actual viewer; it is shown faded here for comparison."],
+["اضغط عرض هذا الطريق فقط بجانب المصدر لعزل طريق. تظهر تسمية المصدر فوق الشجرة.","Click Show only this path beside a source to isolate it. Its source title appears above the tree."],
+["حدد مربعات في العرض لإضافة طرق أخرى. تنتقل الطرق المختارة مؤقتاً إلى أعلى القائمة دون تغيير أرقامها. اضغط عرض جميع الطرق للرجوع إلى الشجرة الكاملة.","Check In view for additional paths. Selected paths temporarily move to the top of the list without changing their numbers. Click Show all paths to restore the full tree."],
+["استخدم تعديل لتغيير السند أو المصدر أو الملاحظة؛ حذف يزيل الطريق نهائياً بعد التأكيد، بينما إلغاء التحديد يخفيه فقط.","Use Edit to change a chain, source or note. Delete removes a path after confirmation; unchecking only hides it."],
+["إبراز الطرق من بطاقة الراوي","Highlight paths through a narrator"],
+["مرّر المؤشر على راوٍ أو ركّز عليه بزر Tab لإبراز الطرق المعروضة التي تمر به والروابط والبطاقات والمصادر المرتبطة بها. تخفت العناصر الأخرى. أبعد المؤشر أو اضغط خارج البطاقات لإلغاء الإبراز دون تغيير اختيار الطرق. لا ينشئ الإبراز طرقاً افتراضية بدمج الفروع.","Hover over a narrator or focus it with Tab to highlight all displayed paths containing that narrator, including their links, cards and source entries. Other elements fade. Move away or tap outside to clear the highlight without changing selection. Highlighting does not invent routes by joining branches."],
+["انقر أو اضغط Enter/المسافة على بطاقة الراوي لفتحها. على الهاتف اضغط خارج نافذة التعديل أو إلغاء لإغلاقها.","Click a narrator card, or press Enter/Space, to open its editor. On mobile, tap outside the editor or Cancel to dismiss it."],
+["تصفية الطرق بحسب الراوي","Filter paths by narrator"],
+["من بطاقة الراوي اختر طريقاً في القائمة ثم اعرضه وحده أو أضفه إلى العرض. استخدم عرض جميع طرق الراوي لرؤية كل الطرق التي تحتوي اسمه، حتى غير المختارة، ما عدا المستبعدة بمرشحات الرواة.","In the narrator card, choose a path from the list and isolate it or add it to the current view. Use Show all paths through narrator to display every path containing that name, including unselected paths, except those excluded by narrator filters."],
+["إخفاء طرق الراوي يستبعد كل أسانيده كاملةً من الرسم، لا البطاقة وحدها. بقية الأسانيد تبقى كما هي. استعد طرق راوٍ من القائمة أعلى الرسم أو اضغط استعادة جميع الطرق المخفية؛ عرض جميع الطرق يلغي التصفية والاختيار معاً.","Hide narrator's paths excludes every entire chain containing that narrator, not merely the card. Other chains remain intact. Restore a narrator's paths from the list above the graph or restore all hidden paths; Show all paths clears both selection and filters."],
+["عداد الطرق يختلف عن عدد العقد أو البطاقات النهائية؛ فقد تتطابق عدة أسانيد أو تنتهي بالراوي نفسه. يعاد حساب الرسم والمؤشرات عند تغيير العرض، دون حذف البيانات الأصلية.","The path count differs from the number of nodes or terminal cards: multiple chains can be identical or end at the same narrator. The graph and metrics recalculate when the view changes without deleting original data."],
+["الاسم في جميع الطرق","Name in all paths"],
+["طبقة الراوي","Generation"],
+["تابعي","Successor"],
+["تقدير الراوي","Narrator assessment"],
+["ثقة","Thiqah"],
+["سنة الميلاد (هـ)","Birth year (AH)"],
+["سنة الوفاة (هـ)","Death year (AH)"],
+["تحديد كمدار","Mark as Madar"],
+["حفظ الراوي","Save narrator"],
+["بطاقة الراوي","The narrator editor"],
+["نموذج توضيحي لأهم حقول البطاقة؛ التواريخ اختيارية ولا تُملأ بالتخمين.","Illustration of the main narrator-card fields; dates are optional and should not be guessed."],
+["الاسم والطبقة","Identity and generation"],
+["تتطابق الأسماء حرفياً في الرسم؛ ليس هذا تحقيقاً لهوية الراوي. وحّد الكنى والأسماء المختصرة عند التحقق من الهوية، وميّز المتشابهين. لتغيير اسم إلى اسم موجود، فعّل خيار الدمج فقط إذا تطابقت الهويتان. يُطبّق حفظ الراوي على جميع مواضع الاسم في المشروع.","Matching names merge in the graph; this does not establish identity. Standardize kunyas and abbreviated names only after verification and distinguish namesakes. When renaming to an existing name, enable Merge only if both identities match. Saving applies to every occurrence of the name in the project."],
+["حدّد الطبقة: صحابي، تابعي أو غير محددة. يمكن تعريف اسم غير معروف للبرنامج بأنه اسم النبي ﷺ عبر مربع صاحب الخبر. تؤثر الطبقة على التصنيف التلقائي للطرق.","Set the generation to Companion, Successor or Unknown. Use the Prophet ﷺ source checkbox for an unrecognized prophetic name. Generation affects automatic report classification."],
+["الجرح والتعديل","Jarh wa-taʿdil"],
+["اختر تقديراً مثل ثقة، صدوق أو ضعيف، أو اكتب وصفاً مخصّصاً. اضبط لونه بالشريط من أضعف إلى أقوى. تظهر العبارة ولونها على البطاقة؛ بلا تقدير يزيلها ولا يعني أن الراوي مجهول. لا يضع البرنامج حكماً آلياً على الحديث.","Select an assessment such as thiqah, truthful, or weak, or enter a custom description. Adjust its color from weaker to stronger. The label and color appear on the card. No assessment removes it and does not mean the narrator is unknown. The app does not automatically grade hadiths."],
+["الميلاد والوفاة","Birth and death"],
+["افتح قسم تاريخ الميلاد والوفاة وأدخل السنوات الهجرية المعلومة فقط. استخدم السالب لما قبل الهجرة مثل -20، واترك المجهول فارغاً، ولا تخمّن تاريخاً لراوٍ مبهم. احفظ الراوي؛ تظهر التواريخ على البطاقة ويصبح العرض الزمني متاحاً.","Open the optional birth/death section and enter known Hijri years only. Use a negative number for before Hijrah, e.g. -20. Leave unknown values blank; do not guess dates for ambiguous narrators. Save the narrator to show the dates on the card and make timeline view available."],
+["الخط الزمني","Timeline"],
+["عند توفر تواريخ الرواة، يرتّب العرض الزمني البطاقات تقريبياً حسب السنة المتاحة أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب الإسناد. موضع البطاقة ليس تاريخ السماع. اضغط عرض مضغوط لإزالة المحور الزمني أو عرض زمني للرجوع إليه.","With narrator dates available, timeline view positions cards approximately by the available year or the mean of birth and death when both are known, respecting chain order. A card's position is not a date of hearing. Toggle Compact view to remove the timeline or Timeline view to restore it."],
+["كشف التعارض الزمني","Detect chronology conflicts"],
+["تعارض زمني","Chronology conflict"],
+["وفاة الشيخ: 80 هـ","Teacher dies: 80 AH"],
+["ميلاد التلميذ: 90 هـ","Student born: 90 AH"],
+["لا تعارض ظاهر","No apparent conflict"],
+["ميلاد التلميذ: 70 هـ","Student born: 70 AH"],
+["عندما يتوفى الشيخ قبل ميلاد التلميذ","When the teacher dies before the student's birth"],
+["الخط الطويل المتقطع تنبيه لمراجعة التاريخ أو الهوية؛ يبقى لون نوع الرواية الأصلي.","A long-dashed link flags dates or identity for review; the original report-type color remains."],
+["إذا سبقت وفاة الشيخ ميلاد التلميذ يتحول الرابط بينهما فقط إلى خط طويل متقطع. لا تنبيه عند تساوي السنتين أو غياب تاريخ أو إذا كان الميلاد أسبق. يظهر مفتاح التنبيه داخل الرسم عند وجود تعارض؛ مرّر المؤشر على الرابط لقراءة التفسير والتاريخين. يعمل في العرض الزمني والمضغوط وملء الشاشة وعمى الألوان والتصدير، ولا يغيّر التصنيف أو التقييم.","Only the affected link becomes long-dashed when a teacher died before the student's birth. Equal or missing years, or an earlier birth, do not trigger it. A graph legend appears when conflicts exist; hover over the link for the explanation and years. It works in timeline, compact, fullscreen, colorblind and export views without changing classification or assessments."],
+["غياب التنبيه لا يثبت اللقاء أو السماع. تحقّق من التواريخ وهويات الرواة قبل الحكم.","Absence of the warning does not establish meeting or hearing. Verify dates and narrator identities before judging."],
+["المدار والعلو والنزول","Madar, ʿuluww and nuzūl"],
+["المدار: برونزي","Madar: bronze"],
+["نهاية أقصر: أزرق فاتح","Shorter end: lighter blue"],
+["نهاية أطول: أزرق أغمق","Longer end: darker blue"],
+["مدار ونهاية معاً","Both Madar and terminal"],
+["راوٍ عادي","Ordinary narrator"],
+["كيف تُقرأ ألوان البطاقات","Reading narrator-card colors"],
+["رسم افتراضي: الشيخ له تلميذان، والطريق الممتد إلى التلميذ ج أطول من الطريق إلى التلميذ أ.","Illustrative graph: the teacher has two direct students; the path ending at Student C is longer than the one ending at Student A."],
+["يقيس مؤشر المدار مدى انتشار الحديث في الأسانيد المعروضة بحسب نسبة الأسانيد المميزة المارة بالراوي وعدد تلاميذه المباشرين. يُحسب السند المتطابق مرة واحدة، ولا يدخل النبي ﷺ أو لفظ الجلالة في الترتيب.","The Madar index measures dissemination in displayed chains using the share of distinct isnads passing through a narrator and the number of direct students. Identical chains count once; the Prophet ﷺ and divine source are excluded."],
+["المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)","Index = 100 × distinct-chain fraction × (1 − 1 ÷ direct students)"],
+["من لا تلميذ له أو له تلميذ واحد درجته صفر. مثال: راوٍ في نصف الأسانيد وله تلميذان يحصل على 25. تبرز أعلى 25٪ من الدرجات الموجبة بالبرونزي (مع المتعادلين عند الحد)، واللون الأغمق للدرجة الأعلى. فعّل مؤشر المدار لإظهار الدرجات وجدول الأسانيد والتلاميذ؛ اضغط الاسم لفتح بطاقته. يبقى التلوين الآلي حتى عند إغلاق الجدول.","A narrator with zero or one student scores zero. A narrator in half the chains with two direct students scores 25. The top 25% of positive scores are bronze (including ties at the cutoff); darker means higher. Enable Madar index for scores and the chain/student table; click a name to open its card. Automatic highlighting remains even when the table is closed."],
+["لتحديد مدار باجتهاد الباحث، فعّل تحديد كمدار في البطاقة واحفظها. يظهر ★ مدار يدوي بالبرونزي حتى عند إيقاف المؤشر، ولا تتغير الدرجات المحسوبة. إذا كان الراوي نهاية طريق أيضاً، تبقى البطاقة زرقاء بإطار برونزي. المؤشر إحصائي لا يثبت استقلال الأسانيد أو صحة الرواية.","To record your own Madar identification, check Mark as Madar in the card and save. The ★ Manual Madar bronze mark remains when the index is off and does not change computed scores. A narrator also ending a path stays blue with a bronze border. The index is descriptive, not proof of independence or authenticity."],
+["تدرّج نهايات الطرق يُظهر العلو والنزول: أفتح لأقل عدد روابط وأغمق لأكثرها. العدد مكتوب داخل البطاقة ويحسب الانتقالات المدخلة دون لفظ الجلالة؛ إذا انتهت عدة طرق براوٍ واحد يظهر أطولها. يتغير التدرج بحسب الطرق المعروضة، وإذا تساوت الأطوال يظهر لون موحد. اللون لا يدل على الصحة.","Terminal-node shading shows ʿuluww and nuzūl: lighter means fewer links, darker more links. The count on the card is based on entered transitions excluding the divine source; if routes share an endpoint, its longest route is shown. The gradient adapts to displayed paths, or is uniform when lengths are equal. It is not an authenticity grade."],
+["إعادة ترتيب الروابط","Reorder links"],
+["إذا ازدحمت الفروع أو تقاطعت الروابط اضغط إعادة ترتيب الروابط. يمكن تكرار المحاولة؛ يحتفظ البرنامج بالترتيب الأفضل وفق مقياسه دون ضمان الحل الأمثل. تبقى أسماء الرواة وترتيبهم في الأسانيد المحفوظة دون تغيير.","If branches become crowded or links cross, click Reorder links. Repeat as needed; the app retains the best arrangement found under its scoring rule without guaranteeing a global optimum. Saved narrator names and chain order do not change."],
+["الحجم الفعلي","Actual size"],
+["حجم خط الرواة","Narrator font size"],
+["عند 42٪","At 42%"],
+["عند 100٪","At 100%"],
+["التكبير ليس حجم الخط","Graph zoom is not font size"],
+["نفس إعداد الخط (17 px) في المثالين، لكن حجم النص الظاهر مختلف بسبب التكبير.","The same 17 px font setting in both examples; the visible text differs because of graph zoom."],
+["اختر نسبة التكبير أولاً","Set graph zoom first"],
+["ملاءمة العرض تصغّر الشجرة لتناسب عرض نافذة الرسم عند الحاجة. النسبة قد تكون أقل من 100٪، حتى دون تعديلها. اضغط الحجم الفعلي لعرض الرسم بنسبة 100٪ أو ملاءمة العرض لرؤية العرض الكامل أفقياً. مرّر أفقياً وعمودياً عند التكبير.","Fit view shrinks the graph to the viewport width when necessary. Zoom may be below 100% even without adjusting it. Click Actual size for 100%, or Fit view to see the full width. Scroll horizontally and vertically when zoomed in."],
+["التحكم","Control"],
+["الوظيفة","Action"],
+["خطوات تكبير وتصغير 15٪.","Zoom in/out in 15% steps."],
+["اضغط Shift مع زر التكبير أو التصغير لخطوة 5٪.","Hold Shift when clicking a zoom button for 5% steps."],
+["استخدم عجلة الفأرة فوق الرسم للتكبير التدريجي.","Use the mouse wheel over the graph for gradual zoom."],
+["أدخل نسبة مئوية مباشرة حتى 800٪.","Enter an exact percentage up to 800%."],
+["ركّز على عارض الشجرة؛ + و− للتكبير والتصغير و0 لملاءمة العرض.","Focus the viewer; + / − zoom, 0 fits the view."],
+["ثم اضبط الخط","Then adjust the font"],
+["خط أسماء الرواة الافتراضي 17 px؛ اضبطه بالشريط من 14 إلى 40 px بخطوة 1 px. في العربية يبدأ الحد الأدنى من اليمين. الحجم الظاهر = الحجم المحدد × نسبة التكبير ÷ 100. مثلاً 17 px عند 42٪ يساوي 7.14 px تقريباً، و24 px عند 150٪ يساوي 36 px. قد يؤثر تكبير المتصفح أو النظام أيضاً في الحجم الفعلي على الشاشة.","Narrator names default to 17 px, adjustable from 14 to 40 px in 1 px steps. In Arabic, the minimum is at the right. Effective font size = configured size × zoom ÷ 100. For example, 17 px at 42% is about 7.14 px; 24 px at 150% is 36 px. Browser and system zoom can also affect physical screen size."],
+["تغيير الخط يثبّت نسبة التكبير الحالية، حتى إذا كان وضع الملاءمة مفعلاً، ثم يوسّع البطاقات حسب النص مع الحفاظ على ترتيب الفروع قدر الإمكان. لإعادة ملاءمة الرسم اضغط ملاءمة العرض. تغيير الخط يؤثر في حجم النص المصدّر، وتكبير العارض لا يؤثر فيه.","Changing the font locks the current zoom even if Fit view was active, then expands cards to fit the text while preserving branch order as far as possible. Press Fit view to refit. Font size affects exported text; graph zoom does not."],
+["ملء الشاشة والعدسة المكبرة","Fullscreen and magnifier"],
+["إنهاء ملء الشاشة · Esc","Exit fullscreen · Esc"],
+["عدسة مكبرة","Magnifier"],
+["أدوات ملء الشاشة","Fullscreen controls"],
+["تبقى أدوات الخروج وحجم الخط والعدسة متاحة، وتختفي قائمة الطرق وأدوات المشروع.","Exit, font size and magnifier remain available; the paths list and project tools are hidden."],
+["العدسة تكبّر موضع المؤشر أو الراوي المحدد بلوحة المفاتيح أربع مرات بالنسبة إلى العرض الحالي، دون تغيير تكبير الرسم. اضغط ملء الشاشة للتركيز على الرسم وحده، ثم زر الإنهاء أو Escape للرجوع. استخدم الاختصارات السابقة للتكبير أثناء ملء الشاشة.","The magnifier enlarges the pointer location or keyboard-focused narrator to 4× the current view without changing graph zoom. Click Fullscreen to focus on the tree, then the exit button or Escape to return. Use the earlier zoom shortcuts in fullscreen."],
+["من إعدادات العرض يمكنك تفعيل التباين العالي وتغيير سماكة الروابط من 1 إلى 6 px؛ الافتراضي 2.2 px. استعادة الإعدادات الافتراضية ثم تطبيق الإعدادات يعيدان التباين والسماكة، وأعد الخط إلى 17 px بالشريط. تُحفظ إعدادات القراءة في المتصفح.","In Display settings, enable high contrast or set link thickness from 1 to 6 px (default 2.2 px). Restore defaults and Apply resets contrast and thickness; use the font slider to return to 17 px. Reading preferences are saved in the browser."],
+["فعّل وضع عمى الألوان فوق الشجرة أو أوقفه بالزر نفسه. تتغير لوحة الألوان وأنماط الروابط والحدود، لا بيانات الأسانيد؛ ويمكن الجمع بينه وبين التباين العالي. تظهر الألوان المختارة في التصدير أيضاً.","Toggle Colorblind mode above the graph. It changes colors, link patterns and borders, not isnad data. It can be combined with high contrast and is reflected in exports."],
+["الروابط","Links"],
+["البطاقات","Cards"],
+["تدرّج تقييم الرواة","Narrator assessment gradient"],
+["الإطار المتقطع حول نهاية الطريق وسيلة للتمييز البصري، وليس انقطاعاً في الإسناد. تبقى عبارة الجرح والتعديل وعدد روابط الطريق المرجع الأساسي؛ لا تعتمد على اللون وحده.","A dashed terminal-card border provides a visual distinction, not an interruption in the isnad. Read the written assessment and link count rather than relying on color alone."],
+["الحفظ في المتصفح ونسخة العمل","Browser recovery and working file"],
+["يحفظ البرنامج التعديلات المحفوظة في المتصفح تلقائياً حتى عند إيقاف حفظ ملف العمل. هذه النسخة محلية وقد تضيع عند حذف بيانات المتصفح؛ نزّل نسخة JSON احتياطية.","The app automatically stores saved edits in the browser even when working-file autosave is off. This local copy may be lost when clearing browser data; download a JSON backup."],
+["اختر حفظ نسخة العمل لتحديد ملف JSON أو تحديث الملف المرتبط نفسه.","Choose Save working file to select a JSON file or update the already linked one."],
+["فعّل الحفظ التلقائي لكتابة التعديلات المحفوظة في الملف نفسه، وأوقفه للحفظ اليدوي فقط.","Enable Autosave to write saved edits to that same file; turn it off for manual saving."],
+["راجع حالة نسخة العمل. يحتاج الحفظ المباشر إلى متصفح يدعم الوصول للملفات مثل Chrome أو Edge وإذن كتابة. إذا تغيّر الملف خارج البرنامج أعد فتحه أو احفظ نسخة أخرى. قد يلزم تجديد الإذن بعد إعادة التحميل.","Check working-file status. Direct saving needs a supported browser such as Chrome or Edge and write permission. If the file changes externally, reopen it or save another copy. Permission may need renewal after reload."],
+["اختر نوع الملف أو رابط المشاركة","Choose a file or share link"],
+["الأداة","Tool"],
+["ما يُحفظ","What it preserves"],
+["الاستخدام","Use"],
+["تنزيل نسخة JSON","Download JSON copy"],
+["المشروع كاملاً، بما في ذلك الطرق المخفية والتقديرات والتواريخ والملاحظات والمدارات اليدوية. لا يحفظ مرشحات العرض أو التكبير.","Complete project, including hidden paths, assessments, dates, notes and manual Madars. No view filters or zoom."],
+["نسخة احتياطية قابلة للتحرير.","Editable backup."],
+["SVG","SVG"],
+["الرسم المعروض ومفاتيحه دون قائمة الطرق أو أدوات التحكم.","Displayed graph and legends, without path list or controls."],
+["صورة متجهية قابلة للتكبير دون فقد الجودة.","Scalable vector image."],
+["PNG","PNG"],
+["الرسم المعروض فقط كصورة نقطية.","Displayed graph as a raster image."],
+["إدراج الرسم في مستند أو إرساله.","Insert into a document or send."],
+["مشاركة الشجرة","Share tree"],
+["المشروع كاملاً مع الطرق المختارة والإخفاء والعرض الزمني أو المضغوط وحالة مؤشر المدار والتكبير وعمى الألوان.","Complete project with selected paths, hidden narrators, timeline/compact view, Madar display, zoom and colorblind mode."],
+["فتح الشجرة مباشرة بالرابط.","Open the tree directly via link."],
+["تصدير الصور لا يتضمن قائمة الطرق والمصادر والملاحظات أو العدسة المكبرة؛ التكبير على الشاشة لا يغيّر أبعاد الملف المصدّر. إعدادات الخط المحلية وملف العمل المرتبط لا تنتقل مع رابط المشاركة.","Image exports omit the list of paths, sources and notes, and the magnifier; screen zoom does not change export dimensions. Local font preferences and the working-file association are not included in share links."],
+["خصوصية المشاركة","Sharing and privacy"],
+["اضغط مشاركة الشجرة ثم انسخ الرابط. يحتوي الرابط على نسخة المشروع بأكمله، بما في ذلك الملاحظات والطرق غير المعروضة، ويُضغط تلقائياً باستخدام gzip عندما يدعمه المتصفح. لا يرفع الرابط الكامل البيانات إلى خادم، لكن أي شخص يملكه يمكنه قراءة المشروع. اختر إنشاء رابط قصير فقط إذا قبلت إرسال الرابط الكامل إلى خدمة is.gd الخارجية.","Click Share tree and copy the link. It contains the entire project, including notes and undisplayed routes, automatically gzip-compressed when the browser supports it. The full link does not upload project data to a server, but anyone with it can read the project. Create a short link only if you accept sending the full link to external service is.gd."],
+["الشجرة المشتركة منفصلة عن مشروع المستلم المحلي؛ يمكنه تنزيل JSON لحفظ تعديلاته أو الضغط على العودة إلى مشروعي. إذا كانت الروابط طويلة جداً أو مبتورة في تطبيقات المراسلة فأرسل ملف JSON بدلاً منها.","A shared tree is separate from the recipient's local project; they can download JSON to keep edits or click Return to my project. If messaging apps truncate long links, send JSON instead."],
+["المشكلة","Problem"],
+["ما الذي تراجعه؟","What to check"],
+["راوٍ مكرر أو حلقة في الإسناد","Duplicate narrator or cycle"],
+["تحقق من الهوية والأسماء المتشابهة وترتيب السند قبل الدمج.","Verify identity, namesakes and chain ordering before merging."],
+["عدد طرق الرسم أقل مما توقعت","Fewer paths in the graph than expected"],
+["راجع مربعات الاختيار ومرشحات الرواة وتطابق نهايات الطرق.","Check selections, narrator filters and shared terminal nodes."],
+["الخط صغير رغم ضبطه","Font still looks small"],
+["راجع نسبة التكبير واضغط الحجم الفعلي أو ارفع التكبير.","Check zoom and use Actual size or increase magnification."],
+["التنبيه الزمني لا يظهر","Chronology warning is absent"],
+["تأكد من حفظ وفاة الشيخ وميلاد التلميذ وأن الرابط ضمن الطرق المعروضة.","Confirm that both relevant years are saved and the link is visible."],
+["تعذّر الحفظ أو فتح رابط","Save or share link failed"],
+["تحقق من الإذن والمتصفح واستخدم تنزيل JSON احتياطياً.","Check permissions and browser support; use a JSON backup."],
+["يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في كل طريق. اختر مجموعة طرق أصغر إذا ازدحمت الشجرة. تبقى مراجعة المصادر وتوثيق الرواة ودراسة العلل والحكم على الروايات مسؤولية الباحث؛ لا يقوم البرنامج بالتحقيق تلقائياً.","Projects support up to 200 paths, with 2–60 names per path. If the tree is crowded, select fewer paths. Source verification, narrator identification, defect analysis and hadith grading remain the researcher's responsibility; the tool does not perform criticism automatically."],
+["ابدأ مشروعك","Start a project"],
+["أدخل الأسانيد وصنّفها","Enter and classify chains"],
+["استكشف الطرق وقارن بينها","Explore and compare paths"],
+["حرّر بطاقات الرواة","Edit narrator cards"],
+["حلّل الشجرة والمدارات","Analyze the tree and common links"],
+["اضبط القراءة والتكبير","Adjust reading and zoom"],
+["وضع عمى الألوان","Colorblind mode"],
+["احفظ مشروعك وشاركه","Save and share your project"],
+["حل المشكلات والحدود","Troubleshooting and limits"],
+["من إدخال الإسناد إلى حفظ شجرة قابلة للمشاركة","From entering an isnad to saving a shareable tree"],
+["☑ الطريق 1","☑ Path 1"],
+["☑ الطريق 2","☑ Path 2"],
+["☐ الطريق 2","☐ Path 2"],
+["☐ تحديد كمدار","☐ Mark as Madar"]
 ]);
 function tr(text) {
  if(!english||typeof text!=='string')return text;
