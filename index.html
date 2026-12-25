@@ -176,6 +176,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 .route.path-related{background:#eaf4ec;border-radius:7px;box-shadow:inset 3px 0 var(--green);padding-inline:.5rem}
 @media(prefers-reduced-motion:reduce){.graph [data-routes]{transition:none}}
 .route-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem}.route-heading strong{overflow-wrap:anywhere}.route-kind-select{width:auto;max-width:100%;font-size:.82rem;padding:.35rem .55rem;font-weight:bold;color:var(--green);border-color:currentColor}.route-kind-select.mawquf{color:#315c9b}.route-kind-select.mursal{color:var(--gold)}.route-kind-select.unknown{color:#65736d}@media(max-width:420px){.route-heading{grid-template-columns:1fr}.route-kind-select{justify-self:start}}
+.grade-filter[hidden]{display:none}.grade-filter{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}.grade-filter label{margin:0}.grade-filter select{width:auto;min-width:10rem;max-width:100%}.route-grade-select{width:auto;max-width:100%;font-size:.82rem}.route-grade-control{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.3rem;margin:0;font-size:.82rem}.route-grade-control select{min-width:7rem}
 .route-controls{display:flex;align-items:center;justify-content:flex-end;gap:.65rem;flex-wrap:wrap}.route-in-view{display:inline-flex;align-items:center;gap:.3rem;margin:0;font-size:.82rem;white-space:nowrap;cursor:pointer}.route-in-view input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--green)}.view-selection{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;margin:.65rem 0}.view-selection span{border:1px solid var(--line);border-radius:6px;padding:.3rem .5rem;font-size:.87rem;background:#edf4ed;overflow-wrap:anywhere;max-width:100%}@media(max-width:600px){.route-heading{grid-template-columns:1fr}.route-controls{justify-content:flex-start}}
 .date-fields{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.date-fields input{direction:ltr;text-align:center}.date-details{margin-top:.8rem}.date-details summary{cursor:pointer;font-weight:bold;font-size:.9rem}.node-route-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.node-route-picker select,.node-route-picker #showAllNodeRoutes,.node-route-picker #hideNode{grid-column:1/-1}#hiddenNodeChoice{width:auto;max-width:100%;min-width:0}#hiddenNodesPanel label{margin:0}
 .legend .unknown::before{border-top:3px dotted #65736d}.tag.unknown{color:#65736d}
@@ -252,6 +253,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
       <label for="narrationType">نوع الرواية</label>
       <input id="narrationType" type="text" dir="auto" maxlength="24" aria-describedby="typeHelp" placeholder="موصول، موقوف، مرسل، غير محدد">
       <small id="typeHelp">اترك الحقل فارغاً للتصنيف التلقائي.</small>
+      <label for="routeGrade">حكم الطريق (اختياري)</label><select id="routeGrade"><option value="">بلا حكم</option><option value="sahih">صحيح</option><option value="sahih-li-ghayrihi">صحيح لغيره</option><option value="hasan">حسن</option><option value="hasan-li-ghayrihi">حسن لغيره</option><option value="qawi">قوي</option><option value="daif">ضعيف</option><option value="very-weak">ضعيف جدا</option><option value="munkar">منكر</option><option value="not-authentic">لا يصح</option><option value="mawdu">موضوع</option><option value="disputed">مختلف فيه</option></select>
       <label for="chain">الرواة بالترتيب</label>
       <small id="chainHelp">اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.</small>
       <textarea id="chain" dir="auto" rows="7" required aria-describedby="chainHelp" placeholder="أبو داود&#10;يحيى بن موسى البلخي&#10;إبراهيم بن عيينة"></textarea>
@@ -293,7 +295,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
     <div class="graph-stage"><div id="graph" class="graph fit" tabindex="0" aria-label="عارض الشجرة"></div>
       <div id="graphMagnifier" aria-hidden="true" hidden><strong><span>عدسة مكبرة</span> <span dir="ltr">4×</span></strong><div id="magnifierContent" style="flex:1;min-height:0;display:flex"></div></div>
     </div>
-    <div class="pad" id="routeListPanel"><div class="bar"><h2>الطرق والمصادر</h2><small id="counts"></small></div><div id="routes"></div></div>
+    <div class="pad" id="routeListPanel"><div class="bar"><h2>الطرق والمصادر</h2><small id="counts"></small></div><div id="gradeFilterPanel" class="grade-filter"><label for="routeGradeFilter">تصفية الطرق حسب الحكم</label><select id="routeGradeFilter"><option value="all">جميع الأحكام</option><option value="ungraded">بلا حكم</option><option value="sahih">صحيح</option><option value="sahih-li-ghayrihi">صحيح لغيره</option><option value="hasan">حسن</option><option value="hasan-li-ghayrihi">حسن لغيره</option><option value="qawi">قوي</option><option value="daif">ضعيف</option><option value="very-weak">ضعيف جدا</option><option value="munkar">منكر</option><option value="not-authentic">لا يصح</option><option value="mawdu">موضوع</option><option value="disputed">مختلف فيه</option></select></div><div id="routes"></div></div>
   </section>
 </main>
 <dialog id="accessibilityDialog" aria-labelledby="accessibilityHeading">
@@ -388,7 +390,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 <p>شجرة الإسناد أداة لتنظيم طرق الحديث ومقارنتها بصرياً. ابدأ بـ"مثال حديث الجبن" للتعرّف على الواجهة، أو اختر "مشروع فارغ" وأدخل عنوان الحديث. اختر "English" أو "العربية" من أعلى الصفحة في أي وقت؛ تبقى أسماء الرواة والمصادر كما أدخلتها.</p><ol class="help-steps"><li>إن كانت لديك شجرة محفوظة، اختر "فتح مشروع" وحدد ملف JSON.</li><li>للبدء من الصفر، اختر "مشروع فارغ". احفظ نسخة من المشروع القديم قبل استبداله.</li><li>يمكنك منذ البداية ربط ملف العمل وتفعيل "الحفظ التلقائي"؛ انظر قسم "احفظ مشروعك وشاركه".</li></ol>
 </section>
 <section class="help-section" id="help-paths"><h3 tabindex="-1">أدخل الأسانيد وصنّفها</h3>
-<ol class="help-steps"><li>اكتب اسم المصدر ورقم الحديث أو الجزء والصفحة في حقل "المصدر والموضع".</li><li>اكتب اسماً واحداً في كل سطر دون عبارات التحديث. للحديث المرفوع يمكن إدخال النبي ﷺ أولاً أو آخراً؛ يضعه البرنامج في الأعلى. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.</li><li>أضف رقم المصدر ونص التنبيه أو اختلاف الألفاظ في حقل "ملاحظة" عند الحاجة، ثم اضغط "أضف الطريق".</li></ol><figure class="help-visual"><figcaption>من قائمة الأسماء إلى الشجرة</figcaption><div class="help-input-demo"><div class="help-demo-form"><span class="help-demo-label">المصدر والموضع</span><div class="help-mock-input" dir="auto">مسند أحمد</div><span class="help-demo-label">الرواة بالترتيب</span><div class="help-mock-input help-mock-textarea" dir="rtl" lang="ar">رسول الله ﷺ<br>أبو الدرداء<br>جبير بن نفير<br>زيد بن أرطاة<br>عبد الرحمن بن يزيد بن جابر<br>يحيى بن حمزة<br>إسحاق بن عيسى<br>أحمد بن حنبل</div><span class="help-faux-btn">أضف الطريق</span></div><span class="help-demo-arrow" aria-hidden="true">→</span><div class="help-mini-stack" dir="rtl" lang="ar"><div class="help-demo-node">رسول الله ﷺ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">أبو الدرداء</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">جبير بن نفير</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">زيد بن أرطاة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">عبد الرحمن بن يزيد بن جابر</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">يحيى بن حمزة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">إسحاق بن عيسى</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal">أحمد بن حنبل</div></div></div><p class="help-visual-caption">مثال من مسند أحمد: يظهر اتجاه الرواية من صاحب الخبر في الأعلى إلى المخرّج في الأسفل.</p></figure><p>افصل الأسانيد المختلفة ولو تكرر المرجع، ولا تُضف راوياً ساقطاً أو مخرّجاً غير ثابت. يمكن إدخال أكثر من طريق من المصدر نفسه؛ الأسماء المتطابقة تندمج في الرسم. عند إدخال لفظ الجلالة المعروف في حديث قدسي يظهر فوق النبي ﷺ.</p><h4>متون الطرق</h4><p>أدخل متن الحديث لكل طريق في حقل متن الحديث (اختياري). افتح جدول اختلاف المتون فوق الشجرة واختر متن المرجع. يظهر كل طريق في صف مستقل مع نصه ونسبة تشابه ألفاظه، حتى لو اشتركت الطرق في المخرّج. اكتب عبارة وحدد احتواءها أو عدم احتوائها أو المطابقة الكاملة، ثم طبّق المرشح لعرض الطرق المطابقة فقط. لا تُعدّ الطرق التي لم يُدخل متنها مخالفة للعبارة. أزل المرشح لاستعادة اختيار الطرق السابق. لا تظهر النسب داخل الشجرة.</p><p>تُحسب النسبة من الكلمات المشتركة مع احتساب التكرار وإهمال التشكيل والترقيم وترتيب الكلمات؛ 100٪ لا تعني تطابق النص حرفياً ولا صحة الرواية أو عدمها.</p><h4>نوع الرواية</h4><p>اختر النوع في نموذج الإضافة أو القائمة المنسدلة بجانب الطريق. اتركه فارغاً أو اختر "تلقائي" ليُصنّف السند حسب طبقة الراوي المباشر عن النبي ﷺ: صحابي = موصول ظاهراً؛ تابعي دون ذكر صحابي = مرسل؛ وما لا يمكن تحديده يبقى غير محدد. عيّن الموقوف يدوياً عند الحاجة. يبقى اختيارك اليدوي حتى تعيده إلى "تلقائي".</p><div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط العادي</th><th>المعنى</th></tr></thead><tbody>
+<ol class="help-steps"><li>اكتب اسم المصدر ورقم الحديث أو الجزء والصفحة في حقل "المصدر والموضع".</li><li>اكتب اسماً واحداً في كل سطر دون عبارات التحديث. للحديث المرفوع يمكن إدخال النبي ﷺ أولاً أو آخراً؛ يضعه البرنامج في الأعلى. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.</li><li>أضف رقم المصدر ونص التنبيه أو اختلاف الألفاظ في حقل "ملاحظة" عند الحاجة، ثم اضغط "أضف الطريق".</li></ol><figure class="help-visual"><figcaption>من قائمة الأسماء إلى الشجرة</figcaption><div class="help-input-demo"><div class="help-demo-form"><span class="help-demo-label">المصدر والموضع</span><div class="help-mock-input" dir="auto">مسند أحمد</div><span class="help-demo-label">الرواة بالترتيب</span><div class="help-mock-input help-mock-textarea" dir="rtl" lang="ar">رسول الله ﷺ<br>أبو الدرداء<br>جبير بن نفير<br>زيد بن أرطاة<br>عبد الرحمن بن يزيد بن جابر<br>يحيى بن حمزة<br>إسحاق بن عيسى<br>أحمد بن حنبل</div><span class="help-faux-btn">أضف الطريق</span></div><span class="help-demo-arrow" aria-hidden="true">→</span><div class="help-mini-stack" dir="rtl" lang="ar"><div class="help-demo-node">رسول الله ﷺ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">أبو الدرداء</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">جبير بن نفير</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">زيد بن أرطاة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">عبد الرحمن بن يزيد بن جابر</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">يحيى بن حمزة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">إسحاق بن عيسى</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal">أحمد بن حنبل</div></div></div><p class="help-visual-caption">مثال من مسند أحمد: يظهر اتجاه الرواية من صاحب الخبر في الأعلى إلى المخرّج في الأسفل.</p></figure><p>افصل الأسانيد المختلفة ولو تكرر المرجع، ولا تُضف راوياً ساقطاً أو مخرّجاً غير ثابت. يمكن إدخال أكثر من طريق من المصدر نفسه؛ الأسماء المتطابقة تندمج في الرسم. عند إدخال لفظ الجلالة المعروف في حديث قدسي يظهر فوق النبي ﷺ.</p><h4>متون الطرق</h4><p>أدخل متن الحديث لكل طريق في حقل متن الحديث (اختياري). افتح جدول اختلاف المتون فوق الشجرة واختر المتن المرجعي. يظهر كل طريق في صف مستقل مع نصه ونسبة تشابه ألفاظه، حتى لو اشتركت الطرق في المخرّج. اكتب عبارة وحدد احتواءها أو عدم احتوائها أو المطابقة الكاملة، ثم طبّق المرشح لعرض الطرق المطابقة فقط. لا تُعدّ الطرق التي لم يُدخل متنها مخالفة للعبارة. أزل المرشح لاستعادة اختيار الطرق السابق. لا تظهر النسب داخل الشجرة.</p><p>تُحسب النسبة من الكلمات المشتركة مع احتساب التكرار وإهمال التشكيل والترقيم وترتيب الكلمات؛ 100٪ لا تعني تطابق النص حرفياً ولا صحة الرواية أو عدمها.</p><h4>أحكام الطرق</h4><p>اختر حكم الطريق من قائمة الإضافة أو من القائمة المنسدلة في قائمة الطرق والمصادر. الأحكام اختيارية ويضعها الباحث يدوياً، ولا يستنتجها البرنامج من أحكام الرواة أو صيغ الأداء. اختر تصفية الطرق حسب الحكم لعرض الطرق المطابقة في القائمة والشجرة فقط؛ تعمل التصفية مع مرشح المتن واختيار الطرق، ولا تحذف أي طريق. اختر جميع الأحكام لإلغاء تصفية الحكم.</p><h4>نوع الرواية</h4><p>اختر النوع في نموذج الإضافة أو القائمة المنسدلة بجانب الطريق. اتركه فارغاً أو اختر "تلقائي" ليُصنّف السند حسب طبقة الراوي المباشر عن النبي ﷺ: صحابي = موصول ظاهراً؛ تابعي دون ذكر صحابي = مرسل؛ وما لا يمكن تحديده يبقى غير محدد. عيّن الموقوف يدوياً عند الحاجة. يبقى اختيارك اليدوي حتى تعيده إلى "تلقائي".</p><div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط العادي</th><th>المعنى</th></tr></thead><tbody>
 <tr><td>موصول</td><td><span class="help-line connected" aria-hidden="true"></span> أخضر متصل</td><td>سند متصل ظاهراً بحسب المعلومات المدخلة</td></tr>
 <tr><td>موقوف</td><td><span class="help-line mawquf" aria-hidden="true"></span> أزرق متصل</td><td>خبر منسوب إلى غير النبي ﷺ</td></tr>
 <tr><td>مرسل</td><td><span class="help-line mursal" aria-hidden="true"></span> برتقالي متقطع</td><td>رواية تابعي عن النبي ﷺ دون ذكر الصحابي</td></tr>
@@ -946,9 +948,10 @@ const en=new Map([
 ["راجع نسبة التكبير واضغط \"الحجم الفعلي\" أو ارفع التكبير.","Check zoom and use \"Actual size\" or increase magnification."]
 ]);
 for(const [key,value] of [["صيغ التحمل والأداء (اختياري)", "Transmission modes (optional)"], ["صيغة الأداء", "Transmission wording"], ["بلا صيغة", "Not recorded"], ["صيغة مخصصة…", "Custom wording…"], ["نص الصيغة", "Custom wording"], ["دلالة أقل صراحة", "Less explicit"], ["دلالة أكثر صراحة", "More explicit"], ["لون صيغة الأداء", "Transmission color"], ["ألوان صيغ الأداء", "Transmission colors"], ["ألوان أنواع الروايات", "Report-type colors"], ["غير مسجل", "Not recorded"], ["لا توجد روابط مباشرة لهذا الراوي.", "No direct narrator links."], ["الشيخ", "Teacher"], ["التلميذ", "Student"], ["سمعت", "Heard (سمعت)"], ["حدثني", "Told me (حدثني)"], ["حدثنا", "Told us (حدثنا)"], ["أخبرني", "Informed me (أخبرني)"], ["أخبرنا", "Informed us (أخبرنا)"], ["قرأت على", "Read to (قرأت على)"], ["قرئ عليه وأنا أسمع", "Read to him while I listened"], ["أنبأني", "Reported to me (أنبأني)"], ["أنبأنا", "Reported to us (أنبأنا)"], ["عن", "From (عن)"], ["قال", "Said (قال)"], ["أجازني", "Authorized me (ijazah)"], ["كتب إلي", "Wrote to me"], ["وجدت", "I found (wijadah)"], ["تختلف صيغ الأداء للرابط بعد الدمج. وحّدها قبل الدمج.", "Transmission wordings would conflict after merging. Reconcile them first."], ["تعذّرت قراءة صيغ الأداء من ملف المشروع.", "Could not read transmission modes from the project."], ["اختر صيغة رواية هذا الراوي عن كل شيخ من شيوخه المباشرين واضبط لون دلالتها على التحمل. يُطبّق على الرابط المشترك بين الاسمين في جميع الطرق، ولا يثبت السماع أو صحة الحديث.", "Choose how this narrator reports from each direct teacher and adjust its reception-explicitness color. It applies to the shared link between these names across all paths and does not establish hearing or authenticity."], ["صيغ التحمل والأداء", "Modes of transmission"], ["افتح قسم صيغ التحمل والأداء في بطاقة أي راوٍ، واختر الصيغة لكل شيخ مباشر روى عنه هذا الراوي مثل سمعت، حدثني، قرأت على، عن أو قال. اضبط لون الصيغة بالشريط أو أدخل نصاً مخصصاً. احفظ البطاقة لتظهر الألوان على الروابط.", "Open “Transmission modes” on any narrator card and choose the wording used by this narrator for each direct teacher, such as heard, told me, read to, from, or said. Adjust the color with the slider or enter custom wording. Save the card to show the link colors."], ["بدّل بين ألوان صيغ الأداء وألوان أنواع الروايات فوق الشجرة. في عرض الصيغ، تميّز أنماط الخطوط نوع الرواية، واللون الرمادي يعني عدم تسجيل الصيغة. تُظهر تلميحات الروابط اللفظ، ويظل التعارض الزمني بخط طويل متقطع. في وضع عمى الألوان يتحول التدرج إلى برتقالي–رمادي–أزرق.", "Switch between “Transmission colors” and “Report-type colors” above the graph. In transmission view, line patterns identify report types, gray means wording not recorded, and link tooltips show the wording. Chronology conflicts retain long dashes. In colorblind mode the gradient changes to orange–gray–blue."], ["هذه الألوان تصف صراحة اللفظ لا ثبوت اللقاء أو صحة الرواية، وتُحفظ الصيغة للرابط المشترك بين الشيخ والتلميذ لا لكل طريق على حدة.", "These colors describe the explicitness of wording, not established contact or authenticity; wording is saved for the shared teacher–student link, not separately for each path."], ["تدرج صيغ الأداء", "Transmission wording scale"]]) if(!en.has(key))en.set(key,value);
-for(const [key,value] of [["متن الحديث (اختياري)", "Matn (optional)"], ["مرجع مقارنة المتون", "Reference matn"], ["مؤشر اختلاف المتون", "Matn variant indicator"], ["تشابه الألفاظ", "Word similarity"], ["لم يُدخل متن", "No matn entered"], ["متن المرجع", "Reference matn"], ["متون الطرق", "Route matns"], ["أدخل متن الحديث لكل طريق في حقل متن الحديث (اختياري). افتح جدول اختلاف المتون فوق الشجرة واختر متن المرجع. يظهر كل طريق في صف مستقل مع نصه ونسبة تشابه ألفاظه، حتى لو اشتركت الطرق في المخرّج. اكتب عبارة وحدد احتواءها أو عدم احتوائها أو المطابقة الكاملة، ثم طبّق المرشح لعرض الطرق المطابقة فقط. لا تُعدّ الطرق التي لم يُدخل متنها مخالفة للعبارة. أزل المرشح لاستعادة اختيار الطرق السابق. لا تظهر النسب داخل الشجرة.", "Enter the text for each path in the optional “Matn” field. Open the matn variant table above the tree and choose a reference matn. Each path has its own row with its text and word-similarity score, including paths sharing a compiler. Enter a phrase, choose containing, not containing, or exact full wording, and apply the filter to show matching routes only. Routes without a recorded matn are not treated as disproving a phrase. Clear the filter to restore your previous route selection. Scores do not appear in the graph."], ["تُحسب النسبة من الكلمات المشتركة مع احتساب التكرار وإهمال التشكيل والترقيم وترتيب الكلمات؛ 100٪ لا تعني تطابق النص حرفياً ولا صحة الرواية أو عدمها.", "The percentage uses shared words, counting repetitions and ignoring diacritics, punctuation, and word order. 100% does not necessarily mean identical text, nor does the score establish authenticity."], ["تعذّرت قراءة متن الحديث من ملف المشروع.", "Could not read the matn from the project."]]) if(!en.has(key))en.set(key,value);
+for(const [key,value] of [["متن الحديث (اختياري)", "Matn (optional)"], ["مرجع مقارنة المتون", "Reference matn"], ["مؤشر اختلاف المتون", "Matn variant indicator"], ["تشابه الألفاظ", "Word similarity"], ["لم يُدخل متن", "No matn entered"], ["المتن المرجعي", "Reference matn"], ["متون الطرق", "Route matns"], ["أدخل متن الحديث لكل طريق في حقل متن الحديث (اختياري). افتح جدول اختلاف المتون فوق الشجرة واختر المتن المرجعي. يظهر كل طريق في صف مستقل مع نصه ونسبة تشابه ألفاظه، حتى لو اشتركت الطرق في المخرّج. اكتب عبارة وحدد احتواءها أو عدم احتوائها أو المطابقة الكاملة، ثم طبّق المرشح لعرض الطرق المطابقة فقط. لا تُعدّ الطرق التي لم يُدخل متنها مخالفة للعبارة. أزل المرشح لاستعادة اختيار الطرق السابق. لا تظهر النسب داخل الشجرة.", "Enter the text for each path in the optional “Matn” field. Open the matn variant table above the tree and choose a reference matn. Each path has its own row with its text and word-similarity score, including paths sharing a compiler. Enter a phrase, choose containing, not containing, or exact full wording, and apply the filter to show matching routes only. Routes without a recorded matn are not treated as disproving a phrase. Clear the filter to restore your previous route selection. Scores do not appear in the graph."], ["تُحسب النسبة من الكلمات المشتركة مع احتساب التكرار وإهمال التشكيل والترقيم وترتيب الكلمات؛ 100٪ لا تعني تطابق النص حرفياً ولا صحة الرواية أو عدمها.", "The percentage uses shared words, counting repetitions and ignoring diacritics, punctuation, and word order. 100% does not necessarily mean identical text, nor does the score establish authenticity."], ["تعذّرت قراءة متن الحديث من ملف المشروع.", "Could not read the matn from the project."]]) if(!en.has(key))en.set(key,value);
 for(const [key,value] of [["جدول اختلاف المتون", "Matn variant table"], ["عبارة المتن", "Matn phrase"], ["يحتوي على العبارة", "Contains phrase"], ["لا يحتوي على العبارة", "Does not contain phrase"], ["مطابقة المتن كاملاً", "Exact full wording"], ["تطبيق المرشح", "Apply filter"], ["إزالة المرشح", "Clear filter"], ["الاستبعاد بمرشح المتن", "Excluded by matn filter"], ["لا توجد طرق معروضة مطابقة لمرشح المتن. أزل المرشح أو غيّر اختيار الطرق.", "No displayed routes match the matn filter. Clear the filter or change the route selection."], ["الطريق", "Path"], ["المتن", "Matn"], ["حالة العرض", "View status"], ["مطابق", "Matches"], ["غير مطابق", "Does not match"], ["في العرض", "In view"], ["خارج العرض", "Not in view"], ["تجاهل التشكيل وعلامات الترقيم عند مطابقة الكلمات بالترتيب.", "Phrase matching ignores diacritics and punctuation but preserves word order."], ["عدد الطرق المطابقة", "Matching paths"], ["المرشح غير مفعّل", "No active filter"], ["المرشح المفعّل", "Active filter"]]) if(!en.has(key))en.set(key,value);
 en.set("نوع المطابقة","Match type");
+for(const [key,value] of [["حكم الطريق (اختياري)", "Path authenticity grade (optional)"], ["حكم الطريق", "Path grade"], ["بلا حكم", "Ungraded"], ["جميع الأحكام", "All grades"], ["تصفية الطرق حسب الحكم", "Filter paths by grade"], ["الاستبعاد بمرشح الحكم", "Excluded by grade filter"], ["لا توجد طرق معروضة مطابقة لمرشح الحكم. غيّر الحكم المختار أو أزل المرشح.", "No displayed paths match the grading filter. Change or clear the grade filter."], ["حُدِّث حكم الطريق.", "Path grade updated."], ["تعذّرت قراءة حكم الطريق من ملف المشروع.", "Could not read the path grade from the project."], ["أحكام الطرق", "Path authenticity grades"], ["اختر حكم الطريق من قائمة الإضافة أو من القائمة المنسدلة في قائمة الطرق والمصادر. الأحكام اختيارية ويضعها الباحث يدوياً، ولا يستنتجها البرنامج من أحكام الرواة أو صيغ الأداء. اختر تصفية الطرق حسب الحكم لعرض الطرق المطابقة في القائمة والشجرة فقط؛ تعمل التصفية مع مرشح المتن واختيار الطرق، ولا تحذف أي طريق. اختر جميع الأحكام لإلغاء تصفية الحكم.", "Choose a path grade in the add/edit form or using the dropdown in the paths list. Grades are optional and assigned manually by the researcher, not inferred from narrator assessments or transmission wording. Filter paths by grade to show matching paths in both the list and graph; the filter works together with the matn filter and path selection, without deleting any path. Select All grades to clear the grade filter."], ["صحيح", "Sahih"], ["صحيح لغيره", "Sahih li-ghayrihi"], ["حسن", "Hasan"], ["حسن لغيره", "Hasan li-ghayrihi"], ["قوي", "Qawi"], ["ضعيف", "Weak"], ["ضعيف جدا", "Very weak"], ["منكر", "Munkar"], ["لا يصح", "Not authentic"], ["موضوع", "Fabricated"], ["مختلف فيه", "Disputed"]]) if(!en.has(key))en.set(key,value);
 function tr(text) {
  if(!english||typeof text!=='string')return text;
  if(en.has(text))return en.get(text);
@@ -1092,6 +1095,13 @@ function matnFilterMatches(route,filter=project.matnFilter){
  return filter.mode==='excludes'?!found:found;
 }
 function matnRouteMatches(index){return matnFilterMatches(project.routes[index]);}
+const routeGradeLabels=Object.freeze({"sahih": "صحيح", "sahih-li-ghayrihi": "صحيح لغيره", "hasan": "حسن", "hasan-li-ghayrihi": "حسن لغيره", "qawi": "قوي", "daif": "ضعيف", "very-weak": "ضعيف جدا", "munkar": "منكر", "not-authentic": "لا يصح", "mawdu": "موضوع", "disputed": "مختلف فيه"});
+const routeGradeLabel=grade=>grade&&Object.hasOwn(routeGradeLabels,grade)?tr(routeGradeLabels[grade]):tr('بلا حكم');
+const validRouteGrade=grade=>grade===''||Object.hasOwn(routeGradeLabels,grade);
+function gradeRouteMatches(index){
+ const filter=project.gradeFilter??'all',grade=project.routes[index]?.authenticityGrade??'';
+ return filter==='all'||(filter==='ungraded'?!grade:grade===filter);
+}
 const assessmentOf = (name,assessments) => Object.hasOwn(assessments,name) ? assessments[name] : null;
 const assessmentPresets = [
   ['متروك',6,'abandoned'], ['ضعيف جدا',13,'very weak'], ['ضعيف',23,'weak'],
@@ -1267,11 +1277,13 @@ function validate(data) {
     }
     const narrationType = route.narrationType ?? '';
     if (!limited(narrationType,24) || (clean(narrationType) && !typedKind(narrationType))) throw new Error(typeError);
+    const authenticityGrade=route.authenticityGrade??"";
+    if(typeof authenticityGrade!=="string"||!validRouteGrade(authenticityGrade))throw new Error("تعذّرت قراءة حكم الطريق من ملف المشروع.");
     const matn=route.matn??"";
     if(!limited(matn,20000))throw new Error("تعذّرت قراءة متن الحديث من ملف المشروع.");
     const chain = route.chain.map(clean);
     return {source:clean(route.source),narrationType:clean(narrationType),
-      kind:typedKind(narrationType) ?? classify(chain,narratorRoles),chain,note:clean(route.note),matn:matn.trim()};
+      kind:typedKind(narrationType) ?? classify(chain,narratorRoles),chain,note:clean(route.note),matn:matn.trim(),authenticityGrade};
   });
   const marks=data.manualMadars??[];
   if(!Array.isArray(marks)||marks.length>12000||marks.some(name=>!limited(name,160)||!clean(name))) throw new Error('تعذّر قراءة المدارات المحددة يدوياً.');
@@ -1288,7 +1300,7 @@ function validate(data) {
   const transmissions=[...transmissionMap.values()];
   const linkColorMode=data.linkColorMode==='report'?'report':data.linkColorMode==='transmission'||transmissions.length?'transmission':'report';
   buildGraph(routes.entries(),narratorRoles);
-  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments,narratorDates,manualMadars,transmissions,linkColorMode,matnFilter:typeof data.matnFilter?.phrase==="string"&&data.matnFilter.phrase.length<=20000&&matnWords(data.matnFilter.phrase).length&&routes.some(r=>matnWords(r.matn).length)?{phrase:data.matnFilter.phrase.trim(),mode:["contains","excludes","exact"].includes(data.matnFilter.mode)?data.matnFilter.mode:"contains"}:null,matnReference:Number.isInteger(data.matnReference)&&routes[data.matnReference]?.matn?data.matnReference:null};
+  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments,narratorDates,manualMadars,transmissions,linkColorMode,gradeFilter:data.gradeFilter==="ungraded"||Object.hasOwn(routeGradeLabels,data.gradeFilter)?data.gradeFilter:"all",matnFilter:typeof data.matnFilter?.phrase==="string"&&data.matnFilter.phrase.length<=20000&&matnWords(data.matnFilter.phrase).length&&routes.some(r=>matnWords(r.matn).length)?{phrase:data.matnFilter.phrase.trim(),mode:["contains","excludes","exact"].includes(data.matnFilter.mode)?data.matnFilter.mode:"contains"}:null,matnReference:Number.isInteger(data.matnReference)&&routes[data.matnReference]?.matn?data.matnReference:null};
 }
 
 function status(message='', error=false) {
@@ -1830,10 +1842,10 @@ function routeHidden(index) {
   return project.routes[index]?.chain.some(name=>hiddenNodes.has(name))??false;
 }
 function routeIncluded(index) {
-  return routeSelected(index) && !routeHidden(index) && matnRouteMatches(index);
+  return routeSelected(index) && !routeHidden(index) && matnRouteMatches(index) && gradeRouteMatches(index);
 }
 function setRouteIncluded(index,included) {
-  if (!Number.isInteger(index) || index<0 || index>=project.routes.length || routeHidden(index) || !matnRouteMatches(index)) return;
+  if (!Number.isInteger(index) || index<0 || index>=project.routes.length || routeHidden(index) || !matnRouteMatches(index) || !gradeRouteMatches(index)) return;
   if (selectedRoutes===null) {
     if (included) return;
     selectedRoutes=new Set(project.routes.keys());
@@ -1851,7 +1863,7 @@ function narratorRouteIndices(name) {
   return project.routes.flatMap((route,index)=>route.chain.includes(name)?[index]:[]);
 }
 function showRoutes(indices) {
-  const valid=indices.filter(index=>Number.isInteger(index)&&index>=0&&index<project.routes.length&&!routeHidden(index)&&matnRouteMatches(index));
+  const valid=indices.filter(index=>Number.isInteger(index)&&index>=0&&index<project.routes.length&&!routeHidden(index)&&matnRouteMatches(index)&&gradeRouteMatches(index));
   if (!valid.length) return;
   selectedRoutes = new Set(valid);
   normalizeSelection();
@@ -1860,6 +1872,24 @@ function showRoutes(indices) {
   $('treeTitle').scrollIntoView({block:'nearest'});
 }
 function showRoute(index) { showRoutes([index]); }
+function changeRouteGrade(index,value){
+ if(!validRouteGrade(value)||!project.routes[index])return;
+ project=validate({...project,routes:project.routes.map((r,i)=>i===index?{...r,authenticityGrade:value}:r)});
+ if(editing===index)$('routeGrade').value=value;
+ render();persist('حُدِّث حكم الطريق.');
+ $('route-grade-'+index)?.focus({preventScroll:true});
+}
+function routeGradeControl(index,route){
+ const label=element('label','','route-grade-control'),select=element('select','','route-grade-select');
+ select.id='route-grade-'+index;
+ select.setAttribute('aria-label',tr('حكم الطريق')+': '+route.source);
+ select.add(new Option(tr('بلا حكم'),''));
+ for(const [value,wording] of Object.entries(routeGradeLabels))select.add(new Option(tr(wording),value));
+ select.value=route.authenticityGrade??'';
+ select.onchange=()=>changeRouteGrade(index,select.value);
+ label.append(element('span',tr('حكم الطريق')),select);
+ return label;
+}
 function changeRouteKind(index, value) {
   if (value!=='' && !Object.hasOwn(labels,value)) return;
   const narrationType=value ? labels[value] : '';
@@ -2002,18 +2032,18 @@ function renderMatnVariants(entries,ref,scores){
  $('matnFilterStatus').textContent=filter?tr('المرشح المفعّل')+': '+tr(filter.mode==='excludes'?'لا يحتوي على العبارة':filter.mode==='exact'?'مطابقة المتن كاملاً':'يحتوي على العبارة')+' · '+filter.phrase+' · '+tr('عدد الطرق المطابقة')+': '+matched+'/'+entries.length:tr('المرشح غير مفعّل');
  const wrap=$('matnVariantTable');wrap.replaceChildren();if(ref<0)return;
  const table=element('table','','matn-table'),head=element('thead',''),hrow=element('tr',''),body=element('tbody','');
- for(const label of ['الطريق','تشابه الألفاظ','المتن','حالة العرض']){const th=element('th',tr(label));th.scope='col';hrow.append(th);}
+ for(const label of ['الطريق','تشابه الألفاظ','المتن','حالة العرض','حكم الطريق']){const th=element('th',tr(label));th.scope='col';hrow.append(th);}
  head.append(hrow);table.append(head,body);
  for(const [i,route] of entries){
    const match=matnRouteMatches(i),row=element('tr','',i===ref?'matn-ref-row':!match?'matn-filtered-row':'');
    const source=element('td',(i+1)+'. '+route.source);source.dir='auto';
    const score=element('td',scores.has(i)?scores.get(i)+'%':'—');score.dir='ltr';
-   if(i===ref)score.append(element('div',tr('متن المرجع'),'muted'));
+   if(i===ref)score.append(element('div',tr('المتن المرجعي'),'muted'));
    const matn=element('td',route.matn||tr('لم يُدخل متن'));matn.dir='auto';
    const status=element('td',tr(routeIncluded(i)?'في العرض':'خارج العرض'));
    if(filter)status.append(element('span',tr(!scores.has(i)?'لم يُدخل متن':match?'مطابق':'غير مطابق'),'matn-match-status'));
-   const show=action(tr('عرض هذا الطريق فقط'),()=>showRoute(i));show.type='button';show.disabled=!match||routeHidden(i);status.append(show);
-   row.append(source,score,matn,status);body.append(row);
+   const show=action(tr('عرض هذا الطريق فقط'),()=>showRoute(i));show.type='button';show.disabled=!match||routeHidden(i)||!gradeRouteMatches(i);status.append(show);
+   row.append(source,score,matn,status,element('td',routeGradeLabel(route.authenticityGrade)));body.append(row);
  }
  wrap.append(table);
 }
@@ -2025,13 +2055,17 @@ function render(refineLayout=false,preserveFontLayout=false) {
   const visible = entries.filter(([index])=>routeIncluded(index));
   const hiddenCount=entries.filter(([index])=>routeSelected(index)&&routeHidden(index)).length;
   drawing = makeDrawing(visible,(refineLayout||preserveFontLayout)?drawing?.layout:null,hiddenCount,preserveFontLayout);
-  $('allRoutes').hidden = selectedRoutes===null && !hiddenNodes.size && !project.matnFilter;
+  const gradeActive=(project.gradeFilter??'all')!=='all';
+  $('routeGradeFilter').value=project.gradeFilter??'all';
+  $('gradeFilterPanel').hidden=!entries.length;
+  $('allRoutes').hidden = selectedRoutes===null && !hiddenNodes.size && !project.matnFilter && !gradeActive;
   $('treeTitle').textContent = tr(visible.length===1 ? 'عرض الطريق' : selectedRoutes===null ? 'الشجرة' : 'الطرق المختارة');
   const summary = $('viewSelection');
   summary.replaceChildren();
-  summary.hidden = selectedRoutes===null && !hiddenNodes.size && !project.matnFilter && visible.length!==1;
+  summary.hidden = selectedRoutes===null && !hiddenNodes.size && !project.matnFilter && !gradeActive && visible.length!==1;
   if (!summary.hidden) {
     summary.append(element('small',tr(`عرض ${visible.length} من ${entries.length} طريق:`)));
+    if(gradeActive)summary.append(element('span',tr('حكم الطريق')+': '+routeGradeLabel(project.gradeFilter)));
     for (const [index,route] of visible) {
       const source = element('span',`${index+1}. ${route.source}`);
       source.dir='auto';
@@ -2073,7 +2107,7 @@ function render(refineLayout=false,preserveFontLayout=false) {
       });
     });
   } else {
-    const empty = element('p',tr(project.matnFilter?'لا توجد طرق معروضة مطابقة لمرشح المتن. أزل المرشح أو غيّر اختيار الطرق.':hiddenCount?'جميع الطرق المختارة مستبعدة بسبب إخفاء طرق الرواة. استعد الطرق المخفية لاستعادة العرض.':entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
+    const empty = element('p',tr(gradeActive?'لا توجد طرق معروضة مطابقة لمرشح الحكم. غيّر الحكم المختار أو أزل المرشح.':project.matnFilter?'لا توجد طرق معروضة مطابقة لمرشح المتن. أزل المرشح أو غيّر اختيار الطرق.':hiddenCount?'جميع الطرق المختارة مستبعدة بسبب إخفاء طرق الرواة. استعد الطرق المخفية لاستعادة العرض.':entries.length?'لم يُحدَّد أي طريق. حدّد مربع الاختيار بجانب الطريق أو اعرض جميع الطرق.':
       'أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.'),'pad muted');
     empty.dir = english?'ltr':'rtl';
     $('graph').append(empty);
@@ -2082,7 +2116,7 @@ function render(refineLayout=false,preserveFontLayout=false) {
   list.replaceChildren();
   $('counts').textContent = tr(`${visible.length} / ${entries.length} طريق · ${drawing?.names.length??0} عقدة`);
   // Display selected routes first; retain canonical indices for labels, edits and exports.
-  const sidebarEntries = [...visible, ...entries.filter(([index])=>!routeIncluded(index))];
+  const sidebarEntries = [...visible, ...entries.filter(([index])=>!routeIncluded(index)&&gradeRouteMatches(index))];
   for (const [index,route] of sidebarEntries) {
     const card = element('article','','route');
     card.dataset.routeNumber=String(index+1);
@@ -2094,18 +2128,18 @@ function render(refineLayout=false,preserveFontLayout=false) {
     const checkbox = element('input','');
     checkbox.type='checkbox';
     checkbox.id=`visibility-${index}`;
-    const hiddenByNarrator=routeHidden(index),excludedByMatn=!matnRouteMatches(index),excluded=hiddenByNarrator||excludedByMatn;
+    const hiddenByNarrator=routeHidden(index),excludedByMatn=!matnRouteMatches(index),excludedByGrade=!gradeRouteMatches(index),excluded=hiddenByNarrator||excludedByMatn||excludedByGrade;
     checkbox.checked=routeIncluded(index);
     checkbox.disabled=excluded;
-    if(excluded) include.title=tr(excludedByMatn?'الاستبعاد بمرشح المتن':'استعد طرق الراوي المخفية أولاً لتضمين هذا الطريق.');
+    if(excluded) include.title=tr(excludedByGrade?'الاستبعاد بمرشح الحكم':excludedByMatn?'الاستبعاد بمرشح المتن':'استعد طرق الراوي المخفية أولاً لتضمين هذا الطريق.');
     checkbox.setAttribute('aria-label',tr('تضمين الطريق في العرض: '+route.source));
     checkbox.addEventListener('change',()=>{
       setRouteIncluded(index,checkbox.checked);
       render();
       $(`visibility-${index}`)?.focus({preventScroll:true});
     });
-    include.append(checkbox,element('span',tr(excludedByMatn?'الاستبعاد بمرشح المتن':hiddenByNarrator?'مستبعد بسبب الراوي':'في العرض')));
-    controls.append(routeKindSelect(index,route),include);
+    include.append(checkbox,element('span',tr(excludedByGrade?'الاستبعاد بمرشح الحكم':excludedByMatn?'الاستبعاد بمرشح المتن':hiddenByNarrator?'مستبعد بسبب الراوي':'في العرض')));
+    controls.append(routeKindSelect(index,route),routeGradeControl(index,route),include);
     heading.append(title,controls);
     const sequence = element('p',route.chain.map(name=>'\u2068'+name+'\u2069').join(' · '));
     card.append(heading,sequence);
@@ -2151,6 +2185,7 @@ function editRoute(index) {
   const route = project.routes[index];
   $('narrationType').setCustomValidity('');
   $('narrationType').value = route.narrationType;
+  $('routeGrade').value=route.authenticityGrade??'';
   $('source').value = route.source;
   $('chain').value = route.chain.join('\n');
   $('note').value = route.note;
@@ -2226,7 +2261,7 @@ function openNode(name) {
   $('nodeMadar').textContent=stat?tr(`مؤشر المدار: ${madarScore(stat)} / 100 · الأسانيد المميزة: ${stat.chains}/${drawing.madar.total} (${Math.round(stat.coverage*100)}%) · التلاميذ المباشرون: ${stat.students.size}`):'';
   if(stat?.students.size) $('nodeMadar').title=[...stat.students].join('، ');
   else $('nodeMadar').title='';
-  const indices=narratorRouteIndices(name).filter(index=>!routeHidden(index)&&matnRouteMatches(index));
+  const indices=narratorRouteIndices(name).filter(index=>!routeHidden(index)&&matnRouteMatches(index)&&gradeRouteMatches(index));
   const routeChoices=indices.map(index=>{
     const route=project.routes[index];
     return new Option(`${index+1}. ${route.source} · ${routeLabel(route)}`,index);
@@ -2298,7 +2333,7 @@ $('addNodeRoute').onclick = ()=>{
   render();
 };
 $('showAllNodeRoutes').onclick = ()=>{
-  const indices=narratorRouteIndices(selectedName).filter(index=>!routeHidden(index)&&matnRouteMatches(index));
+  const indices=narratorRouteIndices(selectedName).filter(index=>!routeHidden(index)&&matnRouteMatches(index)&&gradeRouteMatches(index));
   if(!indices.length) return;
   $('nodeDialog').close();
   showRoutes(indices);
@@ -2332,7 +2367,7 @@ $('nodeDialog').addEventListener('close',()=>{
 $('cancelNode').onclick = ()=>$('nodeDialog').close();
 $('cancelRoute').onclick = resetForm;
 $('narrationType').oninput = ()=>$('narrationType').setCustomValidity('');
-$('allRoutes').onclick = ()=>{selectedRoutes=null;hiddenNodes.clear();const hadFilter=!!project.matnFilter;project.matnFilter=null;render();if(hadFilter)persist();};
+$('allRoutes').onclick = ()=>{selectedRoutes=null;hiddenNodes.clear();const hadFilter=!!project.matnFilter||(project.gradeFilter??'all')!=='all';project.matnFilter=null;project.gradeFilter='all';render();if(hadFilter)persist();};
 $('timelineToggle').onclick=()=>{timelineEnabled=!timelineEnabled;render();};
 $('recalculateLayout').onclick=()=>{
   if(!drawing) return;
@@ -2602,7 +2637,7 @@ $('routeForm').onsubmit = event => {
     return;
   }
   try {
-    const route = {source:$('source').value,narrationType,note:$('note').value,matn:$('routeMatn').value,
+    const route = {source:$('source').value,narrationType,note:$('note').value,matn:$('routeMatn').value,authenticityGrade:$('routeGrade').value,
       chain:$('chain').value.split(/\r?\n/u).map(clean).filter(Boolean)};
     const routes = [...project.routes];
     routes[editing ?? routes.length] = route;
@@ -3040,6 +3075,7 @@ $('languageToggle').onclick=()=>{
   $('submitRoute').textContent=tr(editing===null?'أضف الطريق':'حفظ الطريق');
   $('zoom').textContent=tr($('graph').classList.contains('fit')?'الحجم الفعلي':'ملاءمة العرض');
 };
+$('routeGradeFilter').onchange=()=>{project.gradeFilter=$('routeGradeFilter').value;render();persist();};
 $('matnFilterForm').onsubmit=event=>{
  event.preventDefault();const phrase=$('matnPhrase').value.trim(),mode=$('matnFilterMode').value;
  project.matnFilter=matnWords(phrase).length?{phrase,mode}:null;
@@ -3228,7 +3264,7 @@ function startTour(){
    syncHelpPage(false);
  }
  const graph=$('graph');
- const draft=Object.fromEntries(['projectTitle','source','chain','note','narrationType','routeMatn'].map(id=>[id,$(id).value]));
+ const draft=Object.fromEntries(['projectTitle','source','chain','note','narrationType','routeMatn','routeGrade'].map(id=>[id,$(id).value]));
  tourSession={step:0,original:{project,editing,selectedName,selectedRoutes:selectedRoutes===null?null:new Set(selectedRoutes),hidden:[...hiddenNodes],timelineEnabled,madarEnabled,graphZoom,fit:graph.classList.contains('fit'),a11y:{...a11y},colorblind,drawing,draft,sharedNotice:$('sharedNotice').hidden,scroll:window.scrollY,graphLeft:graph.scrollLeft,graphTop:graph.scrollTop,status:$('status').textContent,statusError:$('status').classList.contains('error')}};
  $('sharedNotice').hidden=true;
  timelineEnabled=true;madarEnabled=false;graphZoom=1;graph.classList.add('fit');
