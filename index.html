@@ -147,10 +147,6 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 #graphMagnifier{position:absolute;inset-block-end:1rem;inset-inline-end:1rem;width:min(220px,58%);height:145px;max-height:50%;pointer-events:none;background:white;border:3px solid #18362e;border-radius:10px;overflow:hidden;box-shadow:0 4px 16px #0004;z-index:2;display:flex;flex-direction:column}
 #graphMagnifier strong{background:#18362e;color:#fff;padding:.25rem .45rem;font-size:.85rem}
 #graphMagnifier svg{flex:1;min-height:0;width:100%;height:100%;display:block;background:white}
-:root.ui-large #studioView,:root.ui-large #helpPage{grid-template-columns:minmax(0,1fr)}
-:root.ui-large .workspace{grid-row:1}
-:root.ui-large .help-nav{position:static}
-:root.ui-large .route-heading{grid-template-columns:minmax(0,1fr)}
 body.high-contrast{--ink:#101010;--muted:#222;--line:#333;--paper:#fff;--green:#12483b;--gold:#713600;background:#fff}
 body.high-contrast .graph{background:#fff}
 body.high-contrast header{background:#111;color:#fff}
@@ -166,13 +162,13 @@ body.tree-fullscreen #studioView{padding:0;margin:0}
 body.tree-fullscreen .workspace{position:fixed;inset:0;z-index:30;border:0;border-radius:0;display:flex;flex-direction:column;min-width:0;max-width:none;background:white}
 body.tree-fullscreen .workspace>.pad:first-child{display:none}
 #fullscreenExitBar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;flex:none;padding:.5rem .75rem;background:#fff;border-bottom:1px solid var(--line)}
-.fullscreen-font{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;max-width:100%;color:var(--ink)}
-.fullscreen-font label{margin:0;font-weight:bold}
-.fullscreen-font button{min-width:44px;min-height:44px;font-size:1.15rem;font-weight:bold;border:1px solid #52665b}
-.fullscreen-font input[type=range]{width:clamp(4.5rem,12vw,9rem);min-height:44px;padding:0;border:0;accent-color:var(--green)}
-.fullscreen-font output{min-width:3.2rem;font-weight:bold;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
-.fullscreen-font :is(button,input):focus-visible{outline:3px solid #005a9c;outline-offset:2px}
-@media(max-width:520px){#fullscreenExitBar{padding:.4rem .5rem}.fullscreen-font{gap:.25rem}.fullscreen-font input[type=range]{width:5rem}.fullscreen-font label{font-size:.85rem}}
+.font-slider{display:inline-flex;align-items:center;gap:.35rem;flex-wrap:wrap;max-width:100%;color:var(--ink);min-height:44px}
+.font-slider label{white-space:nowrap}
+.font-slider label{margin:0;font-weight:bold}
+.font-slider input[type=range]{width:clamp(4.5rem,12vw,9rem);min-height:44px;padding:0;border:0;accent-color:var(--green)}
+.font-slider output{min-width:3.2rem;font-weight:bold;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
+.font-slider input:focus-visible{outline:3px solid #005a9c;outline-offset:2px}
+@media(max-width:520px){#fullscreenExitBar{padding:.4rem .5rem}.font-slider{gap:.25rem}.font-slider input[type=range]{width:5rem}.font-slider label{font-size:.85rem}}
 #fullscreenExit{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.5rem .9rem;background:#18362e;color:#fff;border:2px solid #18362e;font-weight:bold;font-size:1rem}
 #fullscreenExit kbd{font:inherit;font-size:.85em;background:#fff;color:#18362e;border-radius:4px;padding:.15em .35em}
 #fullscreenExit:focus-visible{outline:3px solid #005a9c;outline-offset:3px}
@@ -215,7 +211,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إعدادات الخط</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إعدادات العرض</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="narratorFontSize">حجم خط الرواة</label><input id="narratorFontSize" type="range" min="14" max="40" step="1" value="17"><output id="narratorFontValue" for="narratorFontSize" aria-live="polite">17 px</output></div><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
       <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
@@ -236,7 +232,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
       </section>
       <p id="status" class="message" role="status"></p>
     </div>
-    <div id="fullscreenExitBar" hidden><div class="fullscreen-font" role="group" aria-label="حجم خط الرواة"><label for="fullscreenFontSize">حجم خط الرواة</label><button type="button" id="fullscreenFontDown" aria-label="تصغير خط الرواة" title="تصغير خط الرواة">−</button><input id="fullscreenFontSize" type="range" min="14" max="40" step="1" value="17"><output id="fullscreenFontValue" for="fullscreenFontSize" aria-live="polite">17 px</output><button type="button" id="fullscreenFontUp" aria-label="تكبير خط الرواة" title="تكبير خط الرواة">+</button></div><button id="fullscreenMagnifierToggle" type="button" aria-pressed="false" aria-controls="graphMagnifier"><span>عدسة مكبرة</span> <span dir="ltr">4×</span></button><button id="fullscreenExit" type="button"><span>إنهاء ملء الشاشة</span><kbd>Esc</kbd></button></div>
+    <div id="fullscreenExitBar" hidden><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="fullscreenFontSize">حجم خط الرواة</label><input id="fullscreenFontSize" type="range" min="14" max="40" step="1" value="17"><output id="fullscreenFontValue" for="fullscreenFontSize" aria-live="polite">17 px</output></div><button id="fullscreenMagnifierToggle" type="button" aria-pressed="false" aria-controls="graphMagnifier"><span>عدسة مكبرة</span> <span dir="ltr">4×</span></button><button id="fullscreenExit" type="button"><span>إنهاء ملء الشاشة</span><kbd>Esc</kbd></button></div>
     <div class="graph-stage"><div id="graph" class="graph fit" tabindex="0" aria-label="عارض الشجرة"></div>
       <div id="graphMagnifier" aria-hidden="true" hidden><strong><span>عدسة مكبرة</span> <span dir="ltr">4×</span></strong><div id="magnifierContent" style="flex:1;min-height:0;display:flex"></div></div>
     </div>
@@ -245,15 +241,10 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 </main>
 <dialog id="accessibilityDialog" aria-labelledby="accessibilityHeading">
   <form id="accessibilityForm">
-    <h2 id="accessibilityHeading">إعدادات الخط</h2>
+    <h2 id="accessibilityHeading">إعدادات العرض</h2>
     <div class="accessibility-fields">
-      <div class="setting-row"><label for="narratorFontSize">حجم خط الرواة</label><output id="narratorFontValue" for="narratorFontSize"></output></div><input id="narratorFontSize" type="range" min="14" max="40" step="1">
-      <div class="setting-row"><label for="minNarratorFontSize">الحد الأدنى لحجم الخط عند الملاءمة</label><output id="minNarratorFontValue" for="minNarratorFontSize"></output></div><input id="minNarratorFontSize" type="range" min="0" max="24" step="1">
-      <label for="interfaceFontScale">حجم خط الواجهة</label><select id="interfaceFontScale"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select>
-      <label class="check"><input id="boldNarrators" type="checkbox">خط عريض لأسماء الرواة</label>
       <label class="check"><input id="highContrast" type="checkbox">تباين عالٍ</label>
       <div class="setting-row"><label for="linkThickness">سماكة الروابط</label><output id="linkThicknessValue" for="linkThickness"></output></div><input id="linkThickness" type="range" min="1" max="6" step=".2">
-      <label class="check"><input id="magnifierMode" type="checkbox">عدسة مكبرة</label>
     </div>
     <p class="muted">تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.</p>
     <div class="actions"><button class="primary" type="submit">تطبيق الإعدادات</button><button id="restoreAccessibility" type="button">استعادة الإعدادات الافتراضية</button><button id="cancelAccessibility" type="button">إلغاء</button></div>
@@ -405,7 +396,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 </section>
 <section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
 <p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار تدرّج بطاقات نهايات الطرق مع إطار متقطع وعدد الروابط المكتوب.</p>
-<p>افتح إعدادات الخط لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص. تُعاد حسابات الروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
+<p>استخدم شريط حجم خط الرواة بين التكبير وأزرار التصدير، وافتح إعدادات العرض لتغيير سماكة الروابط أو التباين العالي. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص. تُعاد حسابات الروابط تلقائياً. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
 </section>
 <section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
 <p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
@@ -451,8 +442,8 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
-["افتح إعدادات الخط لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص. تُعاد حسابات الروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Open Font settings to change narrator and interface font sizes and link thickness. Narrator names change size at the current zoom level; cards grow only as needed for the text and links rearrange automatically. A minimum font size allows scrolling instead of shrinking text in Fit view. High contrast and colorblind mode can be combined. The compact magnifier follows the pointer or keyboard-focused narrator at exactly 4× the current tree view. Use Fullscreen to display the graph without the path list. The narrator font size control and 4× magnifier stay available beside Exit fullscreen; select Exit fullscreen or press Escape to return. Preferences are saved in your browser."],
-['إعدادات الخط','Font settings'],['ملء الشاشة','Fullscreen'],['إنهاء ملء الشاشة','Exit fullscreen'],['عدسة مكبرة','Magnifier'],['حجم خط الرواة','Narrator font size'],['تصغير خط الرواة','Decrease narrator font size'],['تكبير خط الرواة','Increase narrator font size'],['الحد الأدنى لحجم الخط عند الملاءمة','Minimum font size in fit view'],['حجم خط الواجهة','Interface font size'],['خط عريض لأسماء الرواة','Bold narrator names'],['تباين عالٍ','High contrast'],['سماكة الروابط','Link thickness'],['تطبيق الإعدادات','Apply settings'],['استعادة الإعدادات الافتراضية','Restore defaults'],['متوقف','Off'],['تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.','These settings are saved in your browser and do not change isnad data.'],
+["استخدم شريط حجم خط الرواة بين التكبير وأزرار التصدير، وافتح إعدادات العرض لتغيير سماكة الروابط أو التباين العالي. تتغيّر أسماء الرواة مع المحافظة على مستوى التكبير الحالي، وتتوسّع البطاقات فقط بالقدر اللازم للنص. تُعاد حسابات الروابط تلقائياً. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. تتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح، وتكبّر العرض الحالي أربع مرات. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة والعدسة المكبرة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Use the Narrator font size slider between zoom and export controls. Open Display settings to change link thickness or high contrast. Narrator names change size at the current zoom level; cards grow only as needed for the text and links rearrange automatically. High contrast and colorblind mode can be combined. The compact magnifier follows the pointer or keyboard-focused narrator at exactly 4× the current tree view. Use Fullscreen to display the graph without the path list. The narrator font size control and 4× magnifier stay available beside Exit fullscreen; select Exit fullscreen or press Escape to return. Preferences are saved in your browser."],
+['إعدادات العرض','Display settings'],['ملء الشاشة','Fullscreen'],['إنهاء ملء الشاشة','Exit fullscreen'],['عدسة مكبرة','Magnifier'],['حجم خط الرواة','Narrator font size'],['تباين عالٍ','High contrast'],['سماكة الروابط','Link thickness'],['تطبيق الإعدادات','Apply settings'],['استعادة الإعدادات الافتراضية','Restore defaults'],['متوقف','Off'],['تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.','These settings are saved in your browser and do not change isnad data.'],
 ["تحديد كمدار", "Mark as Madar"],
 ["★ مدار يدوي", "★ Manual madar"],
 ["تعذّر قراءة المدارات المحددة يدوياً.", "Could not read manually marked madars."],
@@ -847,16 +838,14 @@ let drawing = null, timelineEnabled = true, madarEnabled = false;
 let graphZoom=1;
 const MIN_GRAPH_ZOOM=.01, MAX_GRAPH_ZOOM=8, ZOOM_STEP=1.15, FINE_ZOOM_STEP=1.05;
 let zoomEditing=false;
-const a11yDefaults=Object.freeze({fontSize:17,minFont:0,uiScale:100,bold:true,contrast:false,thickness:2.2,magnifier:false});
+const a11yDefaults=Object.freeze({fontSize:17,contrast:false,thickness:2.2,magnifier:false});
 let a11y={...a11yDefaults};
 const a11yKey=storageKey+'-accessibility';
 function validatedA11y(raw={}){
   const num=(value,min,max,fallback)=>Number.isFinite(value)?Math.min(max,Math.max(min,value)):fallback;
-  return {fontSize:Math.round(num(raw.fontSize,14,40,17)),minFont:Math.round(num(raw.minFont,0,24,0)),uiScale:[100,125,150,200].includes(raw.uiScale)?raw.uiScale:100,bold:raw.bold!==false,contrast:raw.contrast===true,thickness:num(raw.thickness,1,6,2.2),magnifier:raw.magnifier===true};
+  return {fontSize:Math.round(num(raw.fontSize,14,40,17)),contrast:raw.contrast===true,thickness:num(raw.thickness,1,6,2.2),magnifier:raw.magnifier===true};
 }
 function applyA11yAppearance(){
-  document.documentElement.style.fontSize=a11y.uiScale+'%';
-  document.documentElement.classList.toggle('ui-large',a11y.uiScale>=150);
   document.body.classList.toggle('high-contrast',a11y.contrast);
   document.documentElement.style.setProperty('--highlight-link-width',Math.max(3.7,a11y.thickness+1.5));
 }
@@ -1275,7 +1264,7 @@ const hiddenDrawingLabel=count=>english?`${count} path(s) excluded by narrator f
 function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
   const {nodes,edges,order} = buildGraph(entries,project.narratorRoles);
   // Font sizing changes text and required card bounds, not graph magnification.
-  const nameSize=a11y.fontSize, nameLine=Math.ceil(nameSize*1.35), detailSize=12, detailLine=18, boldNames=a11y.bold, lineThickness=a11y.thickness;
+  const nameSize=a11y.fontSize, nameLine=Math.ceil(nameSize*1.35), detailSize=12, detailLine=18, boldNames=true, lineThickness=a11y.thickness;
   const linkSpacing=Math.max(8,lineThickness+6);
   const graphColors=a11y.contrast?(colorblind?{connected:'#00487f',mawquf:'#773e00',mursal:'#492469',unknown:'#161616'}:{connected:'#104d3c',mawquf:'#244c86',mursal:'#793700',unknown:'#272727'}):colors;
   if (!nodes.size) return null;
@@ -1858,7 +1847,7 @@ $('recalculateLayout').onclick=()=>{
 };
 $('madarToggle').onclick=()=>{madarEnabled=!madarEnabled;render();};
 function syncViewerButtons(){
-  syncFullscreenFont();
+  syncNarratorFont();
   for(const id of ['magnifierToggle','fullscreenMagnifierToggle']){
     $(id).setAttribute('aria-pressed',String(a11y.magnifier));
     $(id).disabled=!drawing;
@@ -1897,32 +1886,39 @@ $('graph').addEventListener('focusin',event=>{
   const rect=node.getBoundingClientRect();magnetPoint={x:rect.left+rect.width/2,y:rect.top+rect.height/2};updateMagnifier();
 });
 $('graph').addEventListener('scroll',updateMagnifier,{passive:true});
-function syncFullscreenFont(value=a11y.fontSize){
-  $('fullscreenFontSize').value=value;
-  const sizeText=value+' px';
-  if($('fullscreenFontValue').textContent!==sizeText)$('fullscreenFontValue').textContent=sizeText;
-  $('fullscreenFontDown').disabled=value<=14;
-  $('fullscreenFontUp').disabled=value>=40;
+function syncNarratorFont(value=a11y.fontSize){
+  for(const [id,out] of [['narratorFontSize','narratorFontValue'],['fullscreenFontSize','fullscreenFontValue']]){
+    $(id).value=value;
+    const text=value+' px';
+    if($(out).textContent!==text)$(out).textContent=text;
+  }
 }
-function changeFullscreenFont(value){
+function changeNarratorFont(value){
   if(!Number.isFinite(value))return;
   const fontSize=Math.max(14,Math.min(40,Math.round(value)));
-  if(fontSize===a11y.fontSize){syncFullscreenFont();return;}
+  if(fontSize===a11y.fontSize){syncNarratorFont();return;}
   setA11y({...a11y,fontSize});
 }
-$('fullscreenFontSize').addEventListener('input',()=>syncFullscreenFont(Number($('fullscreenFontSize').value)));
-$('fullscreenFontSize').addEventListener('change',()=>changeFullscreenFont(Number($('fullscreenFontSize').value)));
-$('fullscreenFontDown').onclick=()=>changeFullscreenFont(a11y.fontSize-1);
-$('fullscreenFontUp').onclick=()=>changeFullscreenFont(a11y.fontSize+1);
+let fontSliderTimer;
+for(const id of ['narratorFontSize','fullscreenFontSize']){
+  $(id).addEventListener('input',()=>{
+    const value=Number($(id).value);
+    syncNarratorFont(value);
+    clearTimeout(fontSliderTimer);
+    fontSliderTimer=setTimeout(()=>changeNarratorFont(value),120);
+  });
+  $(id).addEventListener('change',()=>{
+    clearTimeout(fontSliderTimer);
+    changeNarratorFont(Number($(id).value));
+  });
+}
 function syncA11yValues(){
-  $('narratorFontValue').textContent=$('narratorFontSize').value+' px';
-  $('minNarratorFontValue').textContent=Number($('minNarratorFontSize').value)?$('minNarratorFontSize').value+' px':tr('متوقف');
   $('linkThicknessValue').textContent=$('linkThickness').value+' px';
 }
 function fillA11yForm(values=a11y){
-  $('narratorFontSize').value=values.fontSize;$('minNarratorFontSize').value=values.minFont;$('interfaceFontScale').value=values.uiScale;
-  $('boldNarrators').checked=values.bold;$('highContrast').checked=values.contrast;$('linkThickness').value=values.thickness;
-  $('magnifierMode').checked=values.magnifier;syncA11yValues();
+  $('highContrast').checked=values.contrast;
+  $('linkThickness').value=values.thickness;
+  syncA11yValues();
 }
 function captureFontAnchor(){
   const graph=$('graph'), view=graph.getBoundingClientRect(), cx=view.left+graph.clientWidth/2, cy=view.top+graph.clientHeight/2;
@@ -1960,11 +1956,11 @@ function setA11y(next){
   a11y=updated;
   applyA11yAppearance();saveA11y();render();restoreFontAnchor(anchor);
 }
-for(const id of ['narratorFontSize','minNarratorFontSize','linkThickness'])$(id).addEventListener('input',syncA11yValues);
+$('linkThickness').addEventListener('input',syncA11yValues);
 $('accessibilityButton').onclick=()=>{fillA11yForm();$('accessibilityDialog').showModal();};
 $('accessibilityForm').onsubmit=event=>{
   event.preventDefault();
-  setA11y({fontSize:Number($('narratorFontSize').value),minFont:Number($('minNarratorFontSize').value),uiScale:Number($('interfaceFontScale').value),bold:$('boldNarrators').checked,contrast:$('highContrast').checked,thickness:Number($('linkThickness').value),magnifier:$('magnifierMode').checked});
+  setA11y({...a11y,contrast:$('highContrast').checked,thickness:Number($('linkThickness').value)});
   $('accessibilityDialog').close();
 };
 $('restoreAccessibility').onclick=()=>fillA11yForm(a11yDefaults);
@@ -2035,7 +2031,6 @@ function applyGraphZoom(){
   if(svg&&drawing){
     svg.style.width=graph.classList.contains('fit')?'':drawing.width*graphZoom+'px';
     svg.style.height=graph.classList.contains('fit')?'':'auto';
-    svg.style.minWidth=graph.classList.contains('fit')&&a11y.minFont?drawing.width*a11y.minFont/a11y.fontSize+'px':'';
   }
   updateZoomControls();
   updateMagnifier();
