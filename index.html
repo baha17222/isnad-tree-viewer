@@ -171,7 +171,12 @@ body.tree-fullscreen{overflow:hidden}
 body.tree-fullscreen header,body.tree-fullscreen #studioView>aside,body.tree-fullscreen #routeListPanel{display:none}
 body.tree-fullscreen #studioView{padding:0;margin:0}
 body.tree-fullscreen .workspace{position:fixed;inset:0;z-index:30;border:0;border-radius:0;display:flex;flex-direction:column;min-width:0;max-width:none;background:white}
-body.tree-fullscreen .workspace>.pad:first-child{flex:0 1 auto;max-height:48vh;overflow:auto;overscroll-behavior:contain}
+body.tree-fullscreen .workspace>.pad:first-child{display:none}
+#fullscreenExitBar{display:flex;justify-content:flex-end;flex:none;padding:.5rem .75rem;background:#fff;border-bottom:1px solid var(--line)}
+#fullscreenExit{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.5rem .9rem;background:#18362e;color:#fff;border:2px solid #18362e;font-weight:bold;font-size:1rem}
+#fullscreenExit kbd{font:inherit;font-size:.85em;background:#fff;color:#18362e;border-radius:4px;padding:.15em .35em}
+#fullscreenExit:focus-visible{outline:3px solid #005a9c;outline-offset:3px}
+body.tree-fullscreen #readingView,body.tree-fullscreen #graphMagnifier{display:none!important}
 body.tree-fullscreen .graph-stage{flex:1;min-height:0;display:flex;flex-direction:column}
 body.tree-fullscreen .graph,body.tree-fullscreen #readingView{flex:1;min-height:0;max-height:none}
 @media(max-width:810px){#readingView{max-height:54vh}#graphMagnifier{height:155px;width:min(260px,72%)}}
@@ -232,6 +237,7 @@ body.tree-fullscreen .graph,body.tree-fullscreen #readingView{flex:1;min-height:
       </section>
       <p id="status" class="message" role="status"></p>
     </div>
+    <div id="fullscreenExitBar" hidden><button id="fullscreenExit" type="button"><span>إنهاء ملء الشاشة</span><kbd>Esc</kbd></button></div>
     <div class="graph-stage"><div id="graph" class="graph fit" tabindex="0" aria-label="عارض الشجرة"></div>
       <section id="readingView" tabindex="0" aria-label="عرض نصي" hidden></section>
       <div id="graphMagnifier" aria-hidden="true" hidden><strong>عدسة مكبرة</strong><div id="magnifierContent" style="flex:1;min-height:0;display:flex"></div></div>
@@ -402,7 +408,7 @@ body.tree-fullscreen .graph,body.tree-fullscreen #readingView{flex:1;min-height:
 </section>
 <section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
 <p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار تدرّج بطاقات نهايات الطرق مع إطار متقطع وعدد الروابط المكتوب.</p>
-<p>افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة ثم إنهاء ملء الشاشة أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
+<p>افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة لعرض الشجرة فقط دون قائمة الطرق أو أدوات التحكم، ثم إنهاء ملء الشاشة أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
 </section>
 <section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
 <p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
@@ -448,7 +454,7 @@ body.tree-fullscreen .graph,body.tree-fullscreen #readingView{flex:1;min-height:
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
-["افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة ثم إنهاء ملء الشاشة أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Open Accessibility to change narrator and interface font sizes and link thickness. Cards and links automatically rearrange. A minimum font size allows scrolling instead of shrinking text in Fit view. High contrast and colorblind mode can be combined. Text-only view lists selected chains, and the magnifier follows the pointer or keyboard-focused narrator. Use Fullscreen and Exit fullscreen or Escape to return. Preferences are saved in your browser."],
+["افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة لعرض الشجرة فقط دون قائمة الطرق أو أدوات التحكم، ثم إنهاء ملء الشاشة أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Open Accessibility to change narrator and interface font sizes and link thickness. Cards and links automatically rearrange. A minimum font size allows scrolling instead of shrinking text in Fit view. High contrast and colorblind mode can be combined. Text-only view lists selected chains, and the magnifier follows the pointer or keyboard-focused narrator. Use Fullscreen to display just the graph without the path list or toolbar, then Exit fullscreen or Escape to return. Preferences are saved in your browser."],
 ['إمكانية الوصول','Accessibility'],['إعدادات إمكانية الوصول','Accessibility settings'],['ملء الشاشة','Fullscreen'],['إنهاء ملء الشاشة','Exit fullscreen'],['عرض نصي','Text-only view'],['عرض الشجرة','Tree view'],['عدسة مكبرة','Magnifier'],['حجم خط الرواة','Narrator font size'],['الحد الأدنى لحجم الخط عند الملاءمة','Minimum font size in fit view'],['حجم خط الواجهة','Interface font size'],['خط عريض لأسماء الرواة','Bold narrator names'],['تباين عالٍ','High contrast'],['سماكة الروابط','Link thickness'],['تطبيق الإعدادات','Apply settings'],['استعادة الإعدادات الافتراضية','Restore defaults'],['متوقف','Off'],['تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.','These settings are saved in your browser and do not change isnad data.'],
 ["تحديد كمدار", "Mark as Madar"],
 ["★ مدار يدوي", "★ Manual madar"],
@@ -1853,12 +1859,13 @@ function syncViewerButtons(){
   $('fullscreenToggle').textContent=tr(treeFullscreen?'إنهاء ملء الشاشة':'ملء الشاشة');
   $('fullscreenToggle').setAttribute('aria-pressed',String(treeFullscreen));
 }
+function viewerReading(){return a11y.reading&&!treeFullscreen;}
 function renderReadingView(visible){
-  $('graph').hidden=a11y.reading;
+  $('graph').hidden=viewerReading();
   const view=$('readingView');
-  view.hidden=!a11y.reading;
+  view.hidden=!viewerReading();
   view.replaceChildren();
-  if(!a11y.reading)return;
+  if(!viewerReading())return;
   if(!visible.length){view.append(element('p',tr('أضف طريقاً أو افتح مثال حديث الجبن لعرض الشجرة.')));return;}
   for(const [index,route] of visible){
     const article=element('article','');
@@ -1883,7 +1890,7 @@ function renderReadingView(visible){
 }
 let magnetPoint=null;
 function updateMagnifier(){
-  if(!drawing||!a11y.magnifier||a11y.reading)return;
+  if(!drawing||!a11y.magnifier||viewerReading()||treeFullscreen)return;
   const svg=$('graph').querySelector('svg'), lens=$('magnifierContent').querySelector('svg');
   if(!svg||!lens)return;
   const rect=svg.getBoundingClientRect(), scale=rect.width/drawing.width;
@@ -1897,7 +1904,7 @@ function updateMagnifier(){
 }
 function refreshMagnifier(){
   const panel=$('graphMagnifier'), content=$('magnifierContent');
-  panel.hidden=!drawing||!a11y.magnifier||a11y.reading;
+  panel.hidden=!drawing||!a11y.magnifier||viewerReading()||treeFullscreen;
   content.replaceChildren();
   if(panel.hidden)return;
   content.innerHTML=drawing.svg().replace(/id="([^"]+)"/g,'id="magnified-$1"').replace(/url\(#([^)]+)\)/g,'url(#magnified-$1)');
@@ -1943,7 +1950,12 @@ let treeFullscreen=false,nativeTreeFullscreen=false;
 function setTreeFullscreen(enabled){
   treeFullscreen=enabled;
   document.body.classList.toggle('tree-fullscreen',enabled);
+  $('fullscreenExitBar').hidden=!enabled;
+  renderReadingView([...project.routes.entries()].filter(([index])=>routeIncluded(index)));
+  applyGraphZoom();
+  refreshMagnifier();
   syncViewerButtons();
+  (enabled?$('fullscreenExit'):$('fullscreenToggle')).focus({preventScroll:true});
   requestAnimationFrame(()=>{updateZoomControls();updateMagnifier();});
 }
 async function enterTreeFullscreen(){
@@ -1957,6 +1969,7 @@ function exitTreeFullscreen(){
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
 }
 $('fullscreenToggle').onclick=()=>treeFullscreen?exitTreeFullscreen():enterTreeFullscreen();
+$('fullscreenExit').onclick=exitTreeFullscreen;
 document.addEventListener('fullscreenchange',()=>{
   if(document.fullscreenElement){nativeTreeFullscreen=treeFullscreen;}
   else if(nativeTreeFullscreen){nativeTreeFullscreen=false;setTreeFullscreen(false);}
@@ -1966,7 +1979,7 @@ document.addEventListener('keydown',event=>{
 });
 function displayedGraphZoom(){
   const svg=$('graph').querySelector('svg');
-  return svg&&drawing&&!a11y.reading ? svg.getBoundingClientRect().width/drawing.width : graphZoom;
+  return svg&&drawing&&!viewerReading() ? svg.getBoundingClientRect().width/drawing.width : graphZoom;
 }
 function graphZoomMin(){
   return Math.min(MIN_GRAPH_ZOOM,displayedGraphZoom()||MIN_GRAPH_ZOOM);
@@ -1974,7 +1987,7 @@ function graphZoomMin(){
 function updateZoomControls(){
   const graph=$('graph'), scale=displayedGraphZoom();
   const percentage=drawing?Math.max(1,Math.round(scale*100)):null;
-  const noZoom=!drawing||a11y.reading;
+  const noZoom=!drawing||viewerReading();
   $('zoomLevel').disabled=noZoom;
   if(!zoomEditing) $('zoomLevel').value=percentage??'';
   const status=percentage===null?'':percentage+'%';
@@ -1995,7 +2008,7 @@ function applyGraphZoom(){
   updateMagnifier();
 }
 function setGraphZoom(scale,clientX,clientY,fit=false){
-  if(!drawing||a11y.reading) return;
+  if(!drawing||viewerReading()) return;
   const graph=$('graph'), svg=graph.querySelector('svg');
   if(!svg) return;
   const viewport=graph.getBoundingClientRect(), before=svg.getBoundingClientRect();
@@ -2010,7 +2023,7 @@ function setGraphZoom(scale,clientX,clientY,fit=false){
   graph.scrollTop+=after.top+ry*after.height-y;
 }
 function stepGraphZoom(direction,x,y){
-  if(!drawing||a11y.reading) return;
+  if(!drawing||viewerReading()) return;
   const scale=displayedGraphZoom();
   setGraphZoom(Math.max(graphZoomMin(),Math.min(MAX_GRAPH_ZOOM,scale*ZOOM_STEP**direction)),x,y);
 }
