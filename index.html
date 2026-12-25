@@ -51,7 +51,7 @@ main{max-width:1750px;margin:auto;padding:clamp(.75rem,2vw,2rem);display:grid;gr
 .zoom-controls button:focus-visible,.zoom-controls input:focus-visible,#zoom:focus-visible,.graph:focus-visible{outline:3px solid #005a9c;outline-offset:2px}
 #zoom{min-height:44px;border-color:#52665b}
 .zoom-controls .zoom-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:none}
+body.help-view header .actions > :not(#languageToggle):not(#helpButton):not(#startTutorial){display:none}
 #helpPage{max-width:1280px;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:1.1rem;margin:auto}
 .help-nav{padding:1rem;position:sticky;top:1rem}
 .help-nav h2{margin-bottom:.6rem}.help-nav button{display:block;text-align:start;width:100%;margin:.15rem 0;border:0;background:transparent;padding:.55rem .65rem;font-size:.88rem}
@@ -123,6 +123,18 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton){display:
 .help-lens-example{position:relative;padding:1rem;min-height:145px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.75rem}.help-lens-circle{background:white;border:3px solid #216755;border-radius:50%;width:clamp(75px,14vw,130px);aspect-ratio:1;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-weight:700;box-shadow:0 3px 10px #18362e18}.help-lens-circle .help-demo-node{font-size:1.05rem;white-space:nowrap;padding:.3rem}
 @media(max-width:560px){.help-input-demo{grid-template-columns:1fr;gap:.4rem}.help-demo-arrow{transform:rotate(90deg);text-align:center}.help-page:dir(rtl) .help-demo-arrow{transform:rotate(90deg)}.help-demo-cases{gap:.6rem}.help-demo-node{padding:.35rem;font-size:.76rem}.help-toolbar-example{justify-content:flex-start}.help-lens-example{padding:.6rem}}
 
+
+/* Optional live walkthrough, kept out of the project and of image exports. */
+.tour-coach{position:fixed;inset-inline-end:1rem;bottom:1rem;width:min(390px,calc(100vw - 2rem));z-index:1000;border:2px solid #216755;border-radius:13px;padding:1rem;background:#fff;color:#18362e;box-shadow:0 10px 34px #142f2940;max-height:min(50vh,440px);overflow:auto}
+.tour-coach[hidden]{display:none}.tour-coach.tour-top-position{bottom:auto;top:1rem}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}.tour-count{font-size:.8rem;font-weight:bold;color:#216755}.tour-top button{border:none;background:transparent;font-size:.85rem;padding:.3rem .45rem}
+.tour-coach progress{display:block;width:100%;height:7px;margin:.45rem 0 .7rem;accent-color:#216755}
+.tour-coach h2{font-size:1.1rem;margin:.3rem 0}.tour-coach p{font-size:.9rem;line-height:1.55;margin:.45rem 0 .7rem}.tour-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
+.tour-hint{font-size:.8rem;line-height:1.5;color:#52665b;background:#f2f5ee;border-radius:6px;padding:.5rem;margin:.6rem 0}
+.tour-target{outline:3px solid #0075b5!important;outline-offset:4px;box-shadow:0 0 0 5px #d0edff!important;scroll-margin:1.5rem}
+svg .tour-target{outline:none!important;box-shadow:none!important}svg .tour-target>rect{stroke:#0075b5!important;stroke-width:4!important}
+dialog .tour-coach{position:sticky;top:auto;bottom:0;width:100%;max-height:none;margin-top:1rem;box-shadow:0 -5px 20px #142f2922;z-index:1}
+@media(max-width:540px){.tour-coach{inset-inline-end:.5rem;bottom:.5rem;width:calc(100vw - 1rem);padding:.8rem;max-height:45vh}.tour-coach.tour-top-position{top:.5rem}.tour-actions button{min-height:42px}}
 .help-page-footer{display:flex;justify-content:flex-end;padding-top:1rem}
 @media(max-width:810px){#helpPage{grid-template-columns:1fr}.help-nav{position:static}.help-nav button{display:inline-block;width:auto}.help-article{padding:1rem}}
 .working-status{color:#e1eee7;flex-basis:100%;text-align:end;overflow-wrap:anywhere}
@@ -216,7 +228,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 <header>
   <div><h1>شجرة الإسناد</h1><p lang="en" dir="ltr">Isnad Studio</p></div>
   <div class="actions">
-    <button id="languageToggle" lang="en">English</button><button id="helpButton" aria-controls="helpPage">كيفية الاستخدام</button><button id="example">مثال حديث الجبن</button><button id="newProject">مشروع فارغ</button>
+    <button id="languageToggle" lang="en">English</button><button id="helpButton" aria-controls="helpPage">كيفية الاستخدام</button><button id="startTutorial" type="button">جولة تعليمية</button><button id="example">مثال حديث الجبن</button><button id="newProject">مشروع فارغ</button>
     <button id="saveProject">حفظ نسخة العمل</button><button id="autosaveToggle" aria-pressed="false">الحفظ التلقائي: متوقف</button>
     <button id="shareTree">مشاركة الشجرة</button><button id="saveCopy">تنزيل نسخة JSON</button><button id="openProject">فتح مشروع</button>
     <small id="workingStatus" role="status" class="working-status"></small>
@@ -361,6 +373,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 <article class="help-article panel">
 <div class="help-page-header"><div><h2 id="helpHeading" tabindex="-1">كيفية الاستخدام</h2><p>من إدخال الإسناد إلى حفظ شجرة قابلة للمشاركة</p></div><button class="primary" id="backToProject">العودة إلى المشروع</button></div>
 <section class="help-section" id="help-start"><h3 tabindex="-1">ابدأ مشروعك</h3>
+<p>تعرّف على الأدوات عملياً من زر "جولة تعليمية". تعمل الجولة على مشروع تدريبي مستقل وتعيد مشروعك عند الخروج؛ لا تُحفظ بيانات التدريب إلى ملف العمل.</p>
 <p>شجرة الإسناد أداة لتنظيم طرق الحديث ومقارنتها بصرياً. ابدأ بـ"مثال حديث الجبن" للتعرّف على الواجهة، أو اختر "مشروع فارغ" وأدخل عنوان الحديث. اختر "English" أو "العربية" من أعلى الصفحة في أي وقت؛ تبقى أسماء الرواة والمصادر كما أدخلتها.</p><ol class="help-steps"><li>إن كانت لديك شجرة محفوظة، اختر "فتح مشروع" وحدد ملف JSON.</li><li>للبدء من الصفر، اختر "مشروع فارغ". احفظ نسخة من المشروع القديم قبل استبداله.</li><li>يمكنك منذ البداية ربط ملف العمل وتفعيل "الحفظ التلقائي"؛ انظر قسم "احفظ مشروعك وشاركه".</li></ol>
 </section>
 <section class="help-section" id="help-paths"><h3 tabindex="-1">أدخل الأسانيد وصنّفها</h3>
@@ -389,7 +402,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 </figure><h4>الميلاد والوفاة</h4><p>افتح قسم تاريخ الميلاد والوفاة وأدخل السنوات الهجرية المعلومة فقط. استخدم السالب لما قبل الهجرة مثل -20، واترك المجهول فارغاً، ولا تخمّن تاريخاً لراوٍ مبهم. احفظ الراوي؛ تظهر التواريخ على البطاقة ويصبح العرض الزمني متاحاً.</p>
 </section>
 <section class="help-section" id="help-analysis"><h3 tabindex="-1">حلّل الشجرة والمدارات</h3>
-<h4>الخط الزمني</h4><p>عند توفر تواريخ الرواة، يرتّب العرض الزمني البطاقات تقريبياً حسب السنة المتاحة أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب الإسناد. موضع البطاقة ليس تاريخ السماع. اضغط "عرض مضغوط" لإزالة المحور الزمني أو "عرض زمني" للرجوع إليه.</p><h4>كشف التعارض الزمني</h4><figure class="help-visual"><figcaption>عندما يتوفى الشيخ قبل ميلاد التلميذ</figcaption><div class="help-demo-cases"><div><span class="help-demo-label">تعارض زمني</span><div class="help-demo-node ">وفاة الشيخ: 80 هـ</div><div class="help-demo-pipe conflict" aria-hidden="true"></div><div class="help-demo-node ">ميلاد التلميذ: 90 هـ</div></div><div><span class="help-demo-label">لا تعارض ظاهر</span><div class="help-demo-node ">وفاة الشيخ: 80 هـ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node ">ميلاد التلميذ: 70 هـ</div></div></div><p class="help-visual-caption">الخط الطويل المتقطع تنبيه لمراجعة التاريخ أو الهوية؛ يبقى لون نوع الرواية الأصلي.</p></figure><p>إذا سبقت وفاة الشيخ ميلاد التلميذ يتحول الرابط بينهما فقط إلى خط طويل متقطع. لا تنبيه عند تساوي السنتين أو غياب تاريخ أو إذا كان الميلاد أسبق. يظهر مفتاح التنبيه داخل الرسم عند وجود تعارض؛ مرّر المؤشر على الرابط لقراءة التفسير والتاريخين. يعمل في العرض الزمني والمضغوط وملء الشاشة وعمى الألوان والتصدير، ولا يغيّر التصنيف أو التقييم.</p><p>غياب التنبيه لا يثبت اللقاء أو السماع. تحقّق من التواريخ وهويات الرواة قبل الحكم.</p><h4>المدار والعلو والنزول</h4><figure class="help-visual"><figcaption>كيف تُقرأ ألوان البطاقات</figcaption><div class="help-demo-cases"><div><div class="help-mini-tree"><div class="help-demo-node madar">الشيخ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-tree-branches"><div class="help-tree-branch"><div class="help-demo-node terminal">التلميذ أ</div></div><div class="help-tree-branch"><div class="help-demo-node ">التلميذ ب</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal dark">التلميذ ج</div></div></div></div></div><div class="help-color-key"><div class="help-demo-node madar">المدار: برونزي</div><div class="help-demo-node terminal">نهاية أقصر: أزرق فاتح</div><div class="help-demo-node terminal dark">نهاية أطول: أزرق أغمق</div><div class="help-demo-node terminal both">مدار ونهاية معاً</div><div class="help-demo-node ">راوٍ عادي</div></div></div><p class="help-visual-caption">رسم افتراضي: الشيخ له تلميذان، والطريق الممتد إلى التلميذ ج أطول من الطريق إلى التلميذ أ.</p></figure><p>يقيس مؤشر المدار مدى انتشار الحديث في الأسانيد المعروضة بحسب نسبة الأسانيد المميزة المارة بالراوي وعدد تلاميذه المباشرين. يُحسب السند المتطابق مرة واحدة، ولا يدخل النبي ﷺ أو لفظ الجلالة في الترتيب.</p><div class="help-formula">المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)</div><p>من لا تلميذ له أو له تلميذ واحد درجته صفر. مثال: راوٍ في نصف الأسانيد وله تلميذان يحصل على 25. تبرز أعلى 25٪ من الدرجات الموجبة بالبرونزي (مع المتعادلين عند الحد)، واللون الأغمق للدرجة الأعلى. فعّل "مؤشر المدار" لإظهار الدرجات وجدول الأسانيد والتلاميذ؛ اضغط الاسم لفتح بطاقته. يبقى التلوين الآلي حتى عند إغلاق الجدول.</p><p>لتحديد مدار باجتهاد الباحث، فعّل "تحديد كمدار" في البطاقة واحفظها. يظهر ★ مدار يدوي بالبرونزي حتى عند إيقاف المؤشر، ولا تتغير الدرجات المحسوبة. إذا كان الراوي نهاية طريق أيضاً، تبقى البطاقة زرقاء بإطار برونزي. المؤشر إحصائي لا يثبت استقلال الأسانيد أو صحة الرواية.</p><p>تدرّج نهايات الطرق يُظهر العلو والنزول: أفتح لأقل عدد روابط وأغمق لأكثرها. العدد مكتوب داخل البطاقة ويحسب الانتقالات المدخلة دون لفظ الجلالة؛ إذا انتهت عدة طرق براوٍ واحد يظهر أطولها. يتغير التدرج بحسب الطرق المعروضة، وإذا تساوت الأطوال يظهر لون موحد. اللون لا يدل على الصحة.</p><h4>إعادة ترتيب الروابط</h4><p>إذا ازدحمت الفروع أو تقاطعت الروابط اضغط "إعادة ترتيب الروابط". يمكن تكرار المحاولة؛ يحتفظ البرنامج بالترتيب الأفضل وفق مقياسه دون ضمان الحل الأمثل. تبقى أسماء الرواة وترتيبهم في الأسانيد المحفوظة دون تغيير.</p>
+<h4>الخط الزمني</h4><p>عند توفر تواريخ الرواة، يرتّب العرض الزمني البطاقات تقريبياً حسب السنة المتاحة أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب الإسناد. موضع البطاقة ليس تاريخ السماع. اضغط "عرض مضغوط" لإزالة المحور الزمني أو "عرض زمني" للرجوع إليه.</p><p>لا تظهر علامات السنوات إلا للمواضع الموافقة للتواريخ المدخلة. تميّز البطاقات غير المؤرخة بعبارة تواريخ مجهولة، والبطاقات التي اضطر ترتيب الإسناد إلى إزاحتها بعبارة موضع معدّل. لا تستنتج سنة من موضع بطاقة غير مؤرخة.</p><h4>كشف التعارض الزمني</h4><figure class="help-visual"><figcaption>عندما يتوفى الشيخ قبل ميلاد التلميذ</figcaption><div class="help-demo-cases"><div><span class="help-demo-label">تعارض زمني</span><div class="help-demo-node ">وفاة الشيخ: 80 هـ</div><div class="help-demo-pipe conflict" aria-hidden="true"></div><div class="help-demo-node ">ميلاد التلميذ: 90 هـ</div></div><div><span class="help-demo-label">لا تعارض ظاهر</span><div class="help-demo-node ">وفاة الشيخ: 80 هـ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node ">ميلاد التلميذ: 70 هـ</div></div></div><p class="help-visual-caption">الخط الطويل المتقطع تنبيه لمراجعة التاريخ أو الهوية؛ يبقى لون نوع الرواية الأصلي.</p></figure><p>إذا سبقت وفاة الشيخ ميلاد التلميذ يتحول الرابط بينهما فقط إلى خط طويل متقطع. لا تنبيه عند تساوي السنتين أو غياب تاريخ أو إذا كان الميلاد أسبق. يظهر مفتاح التنبيه داخل الرسم عند وجود تعارض؛ مرّر المؤشر على الرابط لقراءة التفسير والتاريخين. يعمل في العرض الزمني والمضغوط وملء الشاشة وعمى الألوان والتصدير، ولا يغيّر التصنيف أو التقييم.</p><p>غياب التنبيه لا يثبت اللقاء أو السماع. تحقّق من التواريخ وهويات الرواة قبل الحكم.</p><h4>المدار والعلو والنزول</h4><figure class="help-visual"><figcaption>كيف تُقرأ ألوان البطاقات</figcaption><div class="help-demo-cases"><div><div class="help-mini-tree"><div class="help-demo-node madar">الشيخ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-tree-branches"><div class="help-tree-branch"><div class="help-demo-node terminal">التلميذ أ</div></div><div class="help-tree-branch"><div class="help-demo-node ">التلميذ ب</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal dark">التلميذ ج</div></div></div></div></div><div class="help-color-key"><div class="help-demo-node madar">المدار: برونزي</div><div class="help-demo-node terminal">نهاية أقصر: أزرق فاتح</div><div class="help-demo-node terminal dark">نهاية أطول: أزرق أغمق</div><div class="help-demo-node terminal both">مدار ونهاية معاً</div><div class="help-demo-node ">راوٍ عادي</div></div></div><p class="help-visual-caption">رسم افتراضي: الشيخ له تلميذان، والطريق الممتد إلى التلميذ ج أطول من الطريق إلى التلميذ أ.</p></figure><p>يقيس مؤشر المدار مدى انتشار الحديث في الأسانيد المعروضة بحسب نسبة الأسانيد المميزة المارة بالراوي وعدد تلاميذه المباشرين. يُحسب السند المتطابق مرة واحدة، ولا يدخل النبي ﷺ أو لفظ الجلالة في الترتيب.</p><div class="help-formula">المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)</div><p>من لا تلميذ له أو له تلميذ واحد درجته صفر. مثال: راوٍ في نصف الأسانيد وله تلميذان يحصل على 25. تبرز أعلى 25٪ من الدرجات الموجبة بالبرونزي (مع المتعادلين عند الحد)، واللون الأغمق للدرجة الأعلى. فعّل "مؤشر المدار" لإظهار الدرجات وجدول الأسانيد والتلاميذ؛ اضغط الاسم لفتح بطاقته. يبقى التلوين الآلي حتى عند إغلاق الجدول.</p><p>لتحديد مدار باجتهاد الباحث، فعّل "تحديد كمدار" في البطاقة واحفظها. يظهر ★ مدار يدوي بالبرونزي حتى عند إيقاف المؤشر، ولا تتغير الدرجات المحسوبة. إذا كان الراوي نهاية طريق أيضاً، تبقى البطاقة زرقاء بإطار برونزي. المؤشر إحصائي لا يثبت استقلال الأسانيد أو صحة الرواية.</p><p>تدرّج نهايات الطرق يُظهر العلو والنزول: أفتح لأقل عدد روابط وأغمق لأكثرها. العدد مكتوب داخل البطاقة ويحسب الانتقالات المدخلة دون لفظ الجلالة؛ إذا انتهت عدة طرق براوٍ واحد يظهر أطولها. يتغير التدرج بحسب الطرق المعروضة، وإذا تساوت الأطوال يظهر لون موحد. اللون لا يدل على الصحة.</p><h4>إعادة ترتيب الروابط</h4><p>إذا ازدحمت الفروع أو تقاطعت الروابط اضغط "إعادة ترتيب الروابط". يمكن تكرار المحاولة؛ يحتفظ البرنامج بالترتيب الأفضل وفق مقياسه دون ضمان الحل الأمثل. تبقى أسماء الرواة وترتيبهم في الأسانيد المحفوظة دون تغيير.</p>
 </section>
 <section class="help-section" id="help-display"><h3 tabindex="-1">اضبط القراءة والتكبير</h3>
 <figure class="help-visual"><figcaption>التكبير ليس حجم الخط</figcaption><div class="help-toolbar-example"><span class="help-faux-btn">الحجم الفعلي</span><span class="help-faux-btn">−</span><span class="help-faux-btn" dir="ltr">42%</span><span class="help-faux-btn">+</span><span class="help-demo-label">حجم خط الرواة</span><span class="help-demo-range" aria-hidden="true"><i></i></span><strong dir="ltr">17 px</strong></div><div class="help-demo-cases help-zoom-samples"><div><span class="help-demo-label">عند 42٪</span><div class="help-zoom-sample small" lang="ar" dir="rtl">جبير بن نفير</div><strong dir="ltr">7.14 px</strong></div><div><span class="help-demo-label">عند 100٪</span><div class="help-zoom-sample actual" lang="ar" dir="rtl">جبير بن نفير</div><strong dir="ltr">17 px</strong></div></div><p class="help-visual-caption">نفس إعداد الخط (17 px) في المثالين، لكن حجم النص الظاهر مختلف بسبب التكبير.</p></figure><h4>اختر نسبة التكبير أولاً</h4><p>"ملاءمة العرض" تصغّر الشجرة لتناسب عرض نافذة الرسم عند الحاجة. النسبة قد تكون أقل من 100٪، حتى دون تعديلها. اضغط "الحجم الفعلي" لعرض الرسم بنسبة 100٪ أو "ملاءمة العرض" لرؤية العرض الكامل أفقياً. مرّر أفقياً وعمودياً عند التكبير.</p><div class="help-table-wrap"><table class="help-table "><thead><tr><th>التحكم</th><th>الوظيفة</th></tr></thead><tbody><tr><td><span dir='ltr'>+ / −</span></td><td>خطوات تكبير وتصغير 15٪.</td></tr><tr><td><span dir='ltr'>Shift + / −</span></td><td>اضغط Shift مع زر التكبير أو التصغير لخطوة 5٪.</td></tr><tr><td><span dir='ltr'>Ctrl / Cmd +</span></td><td>استخدم عجلة الفأرة فوق الرسم للتكبير التدريجي.</td></tr><tr><td><span dir='ltr'>% + Enter</span></td><td>أدخل نسبة مئوية مباشرة حتى 800٪.</td></tr><tr><td><span dir='ltr'>Tab, +, −, 0</span></td><td>ركّز على عارض الشجرة؛ + و− للتكبير والتصغير و0 لملاءمة العرض.</td></tr></tbody></table></div><h4>ثم اضبط الخط</h4><p>خط أسماء الرواة الافتراضي 17 px؛ اضبطه بالشريط من 14 إلى 40 px بخطوة 1 px. في العربية يبدأ الحد الأدنى من اليمين. الحجم الظاهر = الحجم المحدد × نسبة التكبير ÷ 100. مثلاً 17 px عند 42٪ يساوي 7.14 px تقريباً، و24 px عند 150٪ يساوي 36 px. قد يؤثر تكبير المتصفح أو النظام أيضاً في الحجم الفعلي على الشاشة.</p><p>تغيير الخط يثبّت نسبة التكبير الحالية، حتى إذا كان وضع الملاءمة مفعلاً، ثم يوسّع البطاقات حسب النص مع الحفاظ على ترتيب الفروع قدر الإمكان. لإعادة ملاءمة الرسم اضغط "ملاءمة العرض". تغيير الخط يؤثر في حجم النص المصدّر، وتكبير العارض لا يؤثر فيه.</p><h4>ملء الشاشة والعدسة المكبرة</h4><figure class="help-visual"><figcaption>أدوات ملء الشاشة</figcaption><div class="help-fullscreen-demo"><div class="help-toolbar-example"><span class="help-faux-btn">إنهاء ملء الشاشة · Esc</span><span class="help-faux-btn">عدسة مكبرة</span><span class="help-demo-label">حجم خط الرواة</span><span class="help-demo-range" aria-hidden="true"><i></i></span><strong dir="ltr">17 px</strong></div><div class="help-lens-example"><div class="help-mini-tree"><div class="help-demo-node ">الشيخ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-tree-branches"><div class="help-tree-branch"><div class="help-demo-node terminal">التلميذ أ</div></div><div class="help-tree-branch"><div class="help-demo-node ">التلميذ ب</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal dark">التلميذ ج</div></div></div></div><div class="help-lens-circle" aria-hidden="true"><span dir="ltr">4×</span><div class="help-demo-node">التلميذ ب</div></div></div></div><p class="help-visual-caption">تبقى أدوات الخروج وحجم الخط والعدسة متاحة، وتختفي قائمة الطرق وأدوات المشروع.</p></figure><p>العدسة تكبّر موضع المؤشر أو الراوي المحدد بلوحة المفاتيح أربع مرات بالنسبة إلى العرض الحالي، دون تغيير تكبير الرسم. اضغط "ملء الشاشة" للتركيز على الرسم وحده، ثم زر "إنهاء ملء الشاشة" أو Escape للرجوع. استخدم الاختصارات السابقة للتكبير أثناء ملء الشاشة.</p><p>من "إعدادات العرض" يمكنك تفعيل "تباين عالٍ" وتغيير "سماكة الروابط" من 1 إلى 6 px؛ الافتراضي 2.2 px. "استعادة الإعدادات الافتراضية" ثم "تطبيق الإعدادات" يعيدان التباين والسماكة، وأعد الخط إلى 17 px بالشريط. تُحفظ إعدادات القراءة في المتصفح.</p>
@@ -420,11 +433,31 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 <div class="help-table-wrap"><table class="help-table "><thead><tr><th>المشكلة</th><th>ما الذي تراجعه؟</th></tr></thead><tbody><tr><td>راوٍ مكرر أو حلقة في الإسناد</td><td>تحقق من الهوية والأسماء المتشابهة وترتيب السند قبل الدمج.</td></tr><tr><td>عدد طرق الرسم أقل مما توقعت</td><td>راجع مربعات الاختيار ومرشحات الرواة وتطابق نهايات الطرق.</td></tr><tr><td>الخط صغير رغم ضبطه</td><td>راجع نسبة التكبير واضغط "الحجم الفعلي" أو ارفع التكبير.</td></tr><tr><td>التنبيه الزمني لا يظهر</td><td>تأكد من حفظ وفاة الشيخ وميلاد التلميذ وأن الرابط ضمن الطرق المعروضة.</td></tr><tr><td>تعذّر الحفظ أو فتح رابط</td><td>تحقق من الإذن والمتصفح واستخدم تنزيل JSON احتياطياً.</td></tr></tbody></table></div><p>يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في كل طريق. اختر مجموعة طرق أصغر إذا ازدحمت الشجرة. تبقى مراجعة المصادر وتوثيق الرواة ودراسة العلل والحكم على الروايات مسؤولية الباحث؛ لا يقوم البرنامج بالتحقيق تلقائياً.</p>
 </section>
 <div class="help-page-footer"><button type="button" id="backToProjectBottom" class="primary">العودة إلى المشروع</button></div></article></main>
+<aside id="tourPanel" class="tour-coach" hidden role="region" aria-labelledby="tourHeading" aria-live="polite">
+  <div class="tour-top"><span id="tourCount" class="tour-count"></span><button type="button" id="tourExit">إنهاء الجولة</button></div>
+  <progress id="tourProgress" max="1" value="0" aria-label="تقدم الجولة"></progress>
+  <h2 id="tourHeading" tabindex="-1"></h2><p id="tourText"></p>
+  <div id="tourHint" class="tour-hint" hidden></div>
+  <div class="tour-actions"><button type="button" id="tourBack">السابق</button><button type="button" id="tourFill" hidden>تعبئة المثال</button><button type="button" id="tourNext" class="primary">التالي</button></div>
+</aside>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
+["تواريخ مجهولة · موضع مستنتج","Dates unknown · inferred position"],
+["موضع معدّل لترتيب السند","Position adjusted for chain order"],
+["محور هجري تقريبي · علامات للتواريخ المدخلة فقط","Approximate Hijri axis · entered date anchors only"],
+["جولة تعليمية","Guided tutorial"],
+["إنهاء الجولة","Exit tutorial"],
+["تقدم الجولة","Tutorial progress"],
+["السابق","Back"],
+["التالي","Next"],
+["تعبئة المثال","Fill example"],
+["مشروع تدريبي مؤقت · لا يُحفظ إلى ملف العمل","Temporary practice project · working-file saving paused"],
+["تعرّف على الأدوات عملياً من زر \"جولة تعليمية\". تعمل الجولة على مشروع تدريبي مستقل وتعيد مشروعك عند الخروج؛ لا تُحفظ بيانات التدريب إلى ملف العمل.","Use \"Guided tutorial\" for a hands-on, step-by-step tour. It uses a separate practice project and restores yours on exit; practice changes are not saved to the working file."],
+["لا تظهر علامات السنوات إلا للمواضع الموافقة للتواريخ المدخلة. تميّز البطاقات غير المؤرخة بعبارة تواريخ مجهولة، والبطاقات التي اضطر ترتيب الإسناد إلى إزاحتها بعبارة موضع معدّل. لا تستنتج سنة من موضع بطاقة غير مؤرخة.","Year ticks appear only at matching entered-date anchors. Undated cards are marked Dates unknown, and cards displaced by chain order are marked Position adjusted. Do not infer a date from an undated card's location."],
+
 ["اجعل كل طريق مستقلاً ولو تكرر المصدر؛ افصل الفروع عند تعدد الشيوخ في السند. لا تضف اسماً للمخرّج أو راوياً ساقطاً إلا إذا ثبت في الطريق الذي توثّقه. يُسمح بوجود أكثر من طريق من المصدر نفسه، وتُدمج الأسماء المشتركة في الرسم.","Enter each transmission route separately, even when sources repeat; split branches when a chain has multiple teachers. Do not add a compiler or missing narrator unless they are established in the route you are documenting. Multiple routes may share a source, and identical narrator names merge on the graph."],
 ["إذا أردت تمثيل حديث قدسي بذكر الله تعالى، يوضع لفظ الجلالة المعروف أعلى النبي ﷺ تلقائياً. ويمكن تعريف اسم غير معروف للبرنامج على أنه النبي ﷺ من بطاقة الاسم.","To represent a hadith qudsi with Allah as a source, a recognized divine name is placed above the Prophet ﷺ automatically. To identify an unrecognized name as the Prophet ﷺ, use the source checkbox on that card."],
 ["يعرض العداد عدد الطرق المعروضة من مجموع الطرق وعدد العقد. قد تشترك عدة طرق في نهاية واحدة أو تتطابق أسانيدها؛ لذا لا يساوي عدد البطاقات النهائية بالضرورة عدد الطرق المسجلة. إلغاء تحديد طريق يخفيه فقط، أما زر حذف فيزيله من المشروع.","The counter shows displayed paths out of all paths and the number of nodes. Several paths may share a terminal narrator or have identical chains, so the number of terminal cards need not equal the number of recorded paths. Unchecking a path only hides it; Delete removes it from the project."],
@@ -1058,6 +1091,7 @@ const escaped = value => String(value).replace(/[&<>"']/g, char =>
 const font = 'Tahoma, Arial, sans-serif';
 const measure = document.createElement('canvas').getContext('2d');
 let project = structuredClone(example), editing = null, selectedName = '';
+let tourSession=null, tourRefreshPending=false;
 // null means all routes; a Set contains the explicitly selected route indices.
 let selectedRoutes = null;
 const hiddenNodes = new Set();
@@ -1076,7 +1110,7 @@ function applyA11yAppearance(){
   document.body.classList.toggle('high-contrast',a11y.contrast);
   document.documentElement.style.setProperty('--highlight-link-width',Math.max(3.7,a11y.thickness+1.5));
 }
-function saveA11y(){try{localStorage.setItem(a11yKey,JSON.stringify(a11y));}catch{}}
+function saveA11y(){if(tourSession)return;try{localStorage.setItem(a11yKey,JSON.stringify(a11y));}catch{}}
 function restoreA11y(){
   try{a11y=validatedA11y(JSON.parse(localStorage.getItem(a11yKey)||'{}')||{});}catch{a11y={...a11yDefaults};}
   applyA11yAppearance();
@@ -1190,6 +1224,7 @@ function status(message='', error=false) {
   $('status').classList.toggle('error',error);
 }
 function persist(message='') {
+  if(tourSession){status(message);return;}
   if(sharedSession) {
     sharedDirty=true;status(message);
     if(working?.autosave) enqueueWorkingSave(working);
@@ -1246,7 +1281,7 @@ function compactRanks(nodes, edges) {
 // Discrete, uniformly spaced Hijri-year levels. Dates are anchors, not inferred
 // transmission dates; topology and the minimum row gap take priority.
 function timelineRanks(nodes, order) {
-  const all=[...nodes.values()], dated=all.filter(n=>!n.divine && n.year!==null);
+  const all=[...nodes.values()], dated=all.filter(n=>!n.divine && Number.isFinite(n.year));
   if (!dated.length) return null;
   const min=Math.min(...dated.map(n=>n.year)), max=Math.max(...dated.map(n=>n.year));
   const step=[5,10,15,20,25,50,100,200,500].find(x=>x>=Math.max(5,(max-min)/36))??500;
@@ -1271,7 +1306,16 @@ function timelineRanks(nodes, order) {
       n.rank=Number.isFinite(limit)&&limit>low ? Math.round((low+limit)/2) : low;
     }
   }
-  return {origin,step};
+  const anchors=new Map();
+  for(const n of all){
+    if(n.divine)continue;
+    n.timelineStatus=!Number.isFinite(n.year)?'unknown':n.rank===preferred.get(n)?'anchored':'adjusted';
+    if(n.timelineStatus==='anchored'){
+      if(!anchors.has(n.rank))anchors.set(n.rank,[]);
+      anchors.get(n.rank).push(n.year);
+    }
+  }
+  return {origin,step,anchors};
 }
 
 function compactRows(rows, edges, gap, rowStep, halfHeight=21, previous=null, rowDistances=null, preserveOrder=false) {
@@ -1534,13 +1578,16 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     hasStrengths ||= node.assessment!==null;
     const assessmentWidth = node.assessment ? textWidth(tr(node.assessment.label),detailSize,true)+54 : 0;
     node.dateText=dateLabel(node.dates);
+    node.timelineNote=timeline&&node.timelineStatus==='unknown'?tr('تواريخ مجهولة · موضع مستنتج'):
+      timeline&&node.timelineStatus==='adjusted'?tr('موضع معدّل لترتيب السند'):'';
+
     const stat=madar.stats.get(node.name);
     const scoreText=madarEnabled&&stat?(english?'Madar: ':'مدار: ')+madarScore(stat):'';
     node.manualMadar=manualMarked.has(node.name);
     node.madarText=node.manualMadar?[tr('★ مدار يدوي'),scoreText].filter(Boolean).join(' · '):scoreText;
     node.terminalText=terminals.has(node.name)?terminalCountLabel(terminals.get(node.name)):'';
-    node.width = Math.ceil(Math.max(112,node.terminalText?textWidth(node.terminalText,detailSize,true)+30:0,textWidth(node.name,nameSize,boldNames)+30,assessmentWidth,node.dateText?textWidth(node.dateText,detailSize)+30:0,node.madarText?textWidth(node.madarText,detailSize,true)+30:0));
-    const details=[node.assessment,node.dateText,node.madarText,node.terminalText].filter(Boolean).length;
+    node.width = Math.ceil(Math.max(112,node.terminalText?textWidth(node.terminalText,detailSize,true)+30:0,textWidth(node.name,nameSize,boldNames)+30,assessmentWidth,node.dateText?textWidth(node.dateText,detailSize)+30:0,node.madarText?textWidth(node.madarText,detailSize,true)+30:0,node.timelineNote?textWidth(node.timelineNote,detailSize,true)+30:0));
+    const details=[node.assessment,node.dateText,node.timelineNote,node.madarText,node.terminalText].filter(Boolean).length;
     node.contentHeight=nameLine+details*detailLine;
     node.halfHeight=Math.ceil(Math.max(42,node.contentHeight+16)/2);
     add(node);
@@ -1612,12 +1659,18 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     : '';
   const axis=timeline ? (() => {
     const x=90, end=firstRowY+(rows.length-1)*rowStep;
-    let result=svgText(tr('السنوات الهجرية · موضع تقريبي حسب الميلاد والوفاة'),width/2,(hasStrengths?140:112)+terminalSpace,13,{color:'#52665b'})
-      +`<path d="M${x} ${firstRowY} V${end}" stroke="#a6b8af" stroke-width="1.5"/>`;
-    for(let i=0;i<rows.length;i++) {
-      const y=firstRowY+i*rowStep, year=Math.round(timeline.origin+i*timeline.step);
-      result+=`<path d="M${x-6} ${y} H${x+6}" stroke="#a6b8af"/><path d="M${x+12} ${y} H${width-padding}" stroke="#dce4dc" stroke-dasharray="3 5"/>`
-        +svgText(yearLabel(year),x-10,y+4,12,{anchor:'start',color:'#52665b'});
+    let result=svgText(tr('محور هجري تقريبي · علامات للتواريخ المدخلة فقط'),width/2,(hasStrengths?140:112)+terminalSpace,13,{color:'#52665b'})
+      +`<path d="M${x} ${firstRowY} V${end}" stroke="#a6b8af" stroke-width="1.5" stroke-dasharray="4 5"/>`;
+    // Only genuine, unshifted dates produce axis labels. No fabricated years on undated levels.
+    for(const [rank,years] of timeline.anchors) {
+      const y=rowYs[rank], year=Math.round(timeline.origin+rank*timeline.step);
+      const approximate=years.some(v=>v!==year);
+      result+=`<path d="M${x-6} ${y} H${x+6}" stroke="#a6b8af"/>`
+        +svgText((approximate?'≈ ':'')+yearLabel(year),x-10,y+4,12,{anchor:english?'end':'start',color:'#52665b'});
+      for(const node of rows[rank].filter(n=>n.timelineStatus==='anchored')){
+        const endX=node.x-node.width/2-4;
+        if(endX>x+12)result+=`<path d="M${endX-8} ${y} H${endX}" stroke="#7f9b89" stroke-width="2"/>`;
+      }
     }
     return result;
   })() : '';
@@ -1634,6 +1687,8 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     if(assessment)detailY+=detailLine;
     const dates=node.dateText?svgText(node.dateText,x,detailY,detailSize,{color:'#52665b'}):'';
     if(node.dateText)detailY+=detailLine;
+    const timelineNote=node.timelineNote?svgText(node.timelineNote,x,detailY,detailSize,{bold:true,color:'#52665b'}):'';
+    if(node.timelineNote)detailY+=detailLine;
     const madarBadge=node.madarText?svgText(node.madarText,x,detailY,detailSize,{bold:true,color:'#6b4a2b'}):'';
     if(node.madarText)detailY+=detailLine;
     const high=highlights.get(node.name), terminal=terminals.has(node.name);
@@ -1644,8 +1699,8 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     const marked=terminal||high;
     const highlightAttrs=marked?` data-highlight="${terminal&&high?'both':terminal?'terminal':'madar'}" style="--highlight-fill:${fill};--highlight-stroke:${stroke}"`:'';
     const terminalBadge=terminal?svgText(node.terminalText,x,detailY,detailSize,{bold:true,color:'#18362e'}):'';
-    return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${cardTop}" width="${node.width}" height="${node.halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${node.manualMadar||terminal&&high?2.8:1.6}"`:''}/>`
-      + svgText(node.name,x,nameY,nameSize,{bold:boldNames}) + strengthBadge + dates + madarBadge + terminalBadge + '</g>';
+    return `<g data-node="${index}"${timeline&&node.timelineStatus?` data-timeline-status="${node.timelineStatus}"`: ''} data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${cardTop}" width="${node.width}" height="${node.halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${node.manualMadar||terminal&&high?2.8:1.6}"`:''}/>`
+      + svgText(node.name,x,nameY,nameSize,{bold:boldNames}) + strengthBadge + dates + timelineNote + madarBadge + terminalBadge + '</g>';
   }).join('');
   const height = rowYs.at(-1)+rowHalves.at(-1)+32;
   const hiddenLegend=hiddenCount?svgText(hiddenDrawingLabel(hiddenCount),width/2,firstRowY-rowHalves[0]-13,12,{color:'#52665b',bold:true}):'';
@@ -1877,8 +1932,10 @@ function render(refineLayout=false,preserveFontLayout=false) {
       const name = drawing.names[Number(node.dataset.node)];
       node.setAttribute('tabindex','0');
       node.setAttribute('role','button');
+      const timelineStatus=node.dataset.timelineStatus;
+      const chronologyDescription=timelineStatus==='unknown'?tr('تواريخ مجهولة · موضع مستنتج'):timelineStatus==='adjusted'?tr('موضع معدّل لترتيب السند'):'';
       const assessment = displayedAssessment(name);
-      node.setAttribute('aria-label',tr('بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:''))+(drawing.terminals.has(name)?'. '+terminalCountLabel(drawing.terminals.get(name)):'')+((project.manualMadars??[]).includes(name)?'. '+tr('★ مدار يدوي'):''));
+      node.setAttribute('aria-label',tr('بطاقة '+name+(assessment?'. تقدير الراوي: '+assessment.label:''))+(drawing.terminals.has(name)?'. '+terminalCountLabel(drawing.terminals.get(name)):'')+((project.manualMadars??[]).includes(name)?'. '+tr('★ مدار يدوي'):'')+(chronologyDescription?'. '+chronologyDescription:''));
       node.addEventListener('click',()=>openNode(name));
       node.addEventListener('keydown',event=>{
         if (event.key==='Enter' || event.key===' ') {event.preventDefault(); openNode(name);}
@@ -1941,6 +1998,7 @@ function render(refineLayout=false,preserveFontLayout=false) {
     list.append(card);
   }
   if(drawing) bindPathHighlights($('graph'),list);
+  if(tourSession)queueTourRefresh();
 }
 function resetForm() {
   editing = null;
@@ -2232,6 +2290,7 @@ $('fullscreenMagnifierToggle').onclick=toggleMagnifier;
 let treeFullscreen=false,nativeTreeFullscreen=false;
 function setTreeFullscreen(enabled){
   treeFullscreen=enabled;
+  if(tourSession)queueTourRefresh();
   document.body.classList.toggle('tree-fullscreen',enabled);
   $('fullscreenExitBar').hidden=!enabled;
   magnetPoint=null;
@@ -2464,6 +2523,7 @@ function rememberWorking() {
 function updateWorkingUI(message) {
   if(message!==undefined) workingMessage=message;
   const button=$('autosaveToggle');
+  if(tourSession){button.disabled=$('saveProject').disabled=$('openProject').disabled=$('newProject').disabled=$('example').disabled=true;$('workingStatus').textContent=tr('مشروع تدريبي مؤقت · لا يُحفظ إلى ملف العمل');return;}
   button.setAttribute('aria-pressed',String(!!working?.autosave));
   button.textContent=tr(working?.autosave?'الحفظ التلقائي: مفعّل':'الحفظ التلقائي: متوقف');
   $('workingStatus').textContent=tr(workingMessage||(working?('نسخة العمل: '+working.handle.name+(working.autosave?' · حفظ تلقائي':' · حفظ يدوي')):'لا توجد نسخة عمل مرتبطة. يُحفظ المشروع في المتصفح.'));
@@ -2531,7 +2591,7 @@ async function createWorking(autosave) {
   return enqueueWorkingSave(binding);
 }
 async function withFilePicker(task) {
-  if(filePickerBusy) return;
+  if(tourSession||filePickerBusy) return;
   filePickerBusy=true;updateWorkingUI('');
   try {await task();}
   catch(error){if(error.name!=='AbortError')status('تعذر الوصول إلى ملف العمل: '+error.message,true);}
@@ -2763,6 +2823,7 @@ function syncHelpPage(focus=true) {
   else {window.scrollTo(0,studioScroll);if(focus)$('helpButton').focus({preventScroll:true});}
 }
 $('helpButton').onclick=()=>{
+  if(tourSession)finishTour();
   if(!helpVisible){window.history.pushState({isnadHelp:true},'',initialShareToken?'#share='+initialShareToken+'&help=1':'#help');syncHelpPage();}
 };
 function backToProject(){
@@ -2775,6 +2836,7 @@ for(const button of document.querySelectorAll('[data-help-target]')) button.oncl
   section.querySelector('h3').focus({preventScroll:true});
 };
 function syncShareNavigation(){
+  if(tourSession)finishTour();
   if(shareToken()!==initialShareToken){window.location.reload();return;}
   syncHelpPage();
 }
@@ -2789,7 +2851,7 @@ $('languageToggle').onclick=()=>{
   $('zoom').textContent=tr($('graph').classList.contains('fit')?'الحجم الفعلي':'ملاءمة العرض');
 };
 $('colorblindToggle').onclick=()=>{
-  setColorblind(!colorblind);try{localStorage.setItem(colorblindKey,String(colorblind));}catch{}render();
+  setColorblind(!colorblind);if(!tourSession)try{localStorage.setItem(colorblindKey,String(colorblind));}catch{}render();
 };
 $('svgExport').onclick = ()=>{if(drawing) download(svgBlob(drawing),'svg');};
 $('pngExport').onclick = async ()=>{
@@ -2856,6 +2918,171 @@ async function initializeStudio(){
   if(!sharedSession) restoreWorking();
   syncHelpPage(false);
 }
+
+/* An optional, real-controls walkthrough in an isolated, unsaved practice project. */
+const demoTeacher='الشيخ (تدريب)', demoStudentA='التلميذ أ (تدريب)', demoStudentB='التلميذ ب (تدريب)';
+const demoRoutes=[
+ {source:'المصدر أ (تدريب)',chain:['المخرج أ (تدريب)',demoStudentA,demoTeacher],note:'مثال افتراضي للتدريب فقط',narrationType:'غير محدد'},
+ {source:'المصدر ب (تدريب)',chain:['المخرج ب (تدريب)',demoStudentB,demoTeacher],note:'مثال افتراضي للتدريب فقط',narrationType:'غير محدد'}
+];
+const tourSteps=[
+ {target:'#projectTitle',ar:['عنوان المشروع','اكتب عنوان الشجرة في الحقل المحدد. هذه نسخة تدريبية بأسماء افتراضية، ولن يتغير مشروعك أو ملف العمل.'],en:['Name your project','Type a title in the highlighted field. This is an isolated practice project with fictional names; your current project and working file are safe.']},
+ {target:'#routeForm',fill:'first',ar:['أضف الطريق الأول','أدخل المصدر، ثم اسماً واحداً في كل سطر. للمرفوع يمكنك وضع النبي ﷺ أولاً أو آخراً؛ وللموقوف ابدأ بالمخرج وانته بصاحب الخبر. اضغط «تعبئة المثال»، ثم «أضف الطريق».'],en:['Add the first chain','Enter the reference and one narrator per line. For prophetic reports, put the Prophet ﷺ first or last; for non-prophetic reports, start with the compiler. Click "Fill example", then "Add path".']},
+ {target:'#routeForm',fill:'second',ar:['أضف طريقاً آخر','اضغط «تعبئة المثال» ثم «أضف الطريق». يشترك الطريقان في الشيخ، فيدمج البرنامج اسمه تلقائياً. لا يعني تطابق الأسماء تطابق الهوية.'],en:['Add a second chain','Click "Fill example", then "Add path". Both routes share a teacher, so matching names merge automatically. Matching text alone does not prove identity.']},
+ {target:()=>document.querySelector('#routes select'),ar:['نوع الرواية','جرّب القائمة المنسدلة بجانب المصدر. اختر موصولاً أو موقوفاً أو مرسلاً أو غير محدد. النوع التلقائي يعتمد على طبقة الراوي، وليس حكماً على صحة الحديث.'],en:['Choose a report type','Try the dropdown beside a source: connected, mawquf, mursal, or unknown. Auto uses narrator generation; this is not an authenticity grade.']},
+ {target:'#routes',ar:['اعرض الطرق المختارة','اضغط «عرض هذا الطريق فقط»، ثم اختر مربع «في العرض» لطريق آخر. تبقى الأرقام الأصلية. اضغط «عرض جميع الطرق» للرجوع.'],en:['Isolate and compare paths','Click "Show only this path", then check "In view" on another path. Original numbers stay unchanged. Use "Show all paths" to restore the complete tree.']},
+ {target:()=>tourNarratorElement(),ar:['استكشف بطاقة الراوي','مرّر المؤشر فوق البطاقة المحددة لإبراز جميع طرق الراوي. انقر عليها لفتح محرّر الراوي. الضغط خارج البطاقة يزيل الإبراز.'],en:['Explore a narrator','Hover over the highlighted card to reveal its related paths. Click the card to open its editor. Clicking away clears the highlight.']},
+ {target:()=>document.querySelector('#nodeDialog[open] #nodeAssessmentFields')||tourNarratorElement(),modal:'node',ar:['عدّل الراوي','جرّب تعديل الطبقة أو اختيار تقدير موثوقيته ولونه. يمكنك تحديده كمدار يدوياً وعرض جميع طرقه أو إخفائها. احفظ الراوي، أو انتقل إلى الخطوة التالية لإدخال التواريخ.'],en:['Edit narrator details','Try the generation and reliability assessment, adjust its color, or mark the narrator as Madar. The card can also show or hide all its paths. Save changes or continue to the date step.']},
+ {target:()=>document.querySelector('#nodeDialog[open] #nodeDates')||tourNarratorElement(),modal:'dates',fill:'dates',ar:['أدخل تواريخ الرواة','افتح قسم الميلاد والوفاة. أدخل السنوات الهجرية الموثقة فقط؛ السالب لما قبل الهجرة. «تعبئة المثال» يضع تواريخ افتراضية على الشيخ التدريبي. اضغط «حفظ الراوي».'],en:['Add birth and death dates','Open the optional dates section. Enter verified Hijri years only; negative years are before Hijrah. "Fill example" inserts fictional dates on the practice teacher. Click "Save narrator".']},
+ {target:()=>!$('timelineToggle').hidden?$('timelineToggle'):$('graph'),ar:['اقرأ الخط الزمني','بدّل بين العرض المضغوط والزمني. التواريخ المجهولة تظهر بعلامة موضع مستنتج دون سنوات مختلقة، والموضع المعدّل مميز أيضاً. في المثال الافتراضي توفي الشيخ قبل ميلاد أحد تلاميذه، لذا رابطهما متقطع.'],en:['Read the timeline','Toggle compact and timeline views. Undated cards are labeled inferred, not assigned invented years; adjusted positions are also marked. In the fictional sample the teacher died before one student was born, so their link is dashed.']},
+ {target:'#madarToggle',ar:['حلّل المدار والعلو والنزول','فعّل مؤشر المدار لرؤية الدرجات. يُلوّن أعلى ربع من الدرجات الموجبة بالبرونزي. نهايات الطرق زرقاء؛ الأغمق يدل على زيادة عدد الروابط، لا على ضعف الرواية.'],en:['Analyze Madar and chain length','Enable the Madar index to display scores. The top quarter of positive scores are bronze. Endpoints are blue; darker blue means more recorded links, not weaker authenticity.']},
+ {target:'#recalculateLayout',ar:['أعد ترتيب الروابط','اضغط «إعادة ترتيب الروابط» لتجربة توزيع أقل تقاطعاً وأقصر روابط. لا يتغير ترتيب الرواة في الأسانيد.'],en:['Reorder links','Click "Reorder links" to try a layout with shorter, fewer crossing links. Saved chain order is unchanged.']},
+ {target:'#zoomLevel',ar:['كبّر الشجرة واضبط الخط','جرّب نسبة التكبير أو «الحجم الفعلي». شريط حجم خط الرواة يغيّر النص دون تغيير التكبير. عند تكبير 42٪ يظهر خط 17 px بحجم 7.14 px تقريباً.'],en:['Zoom and resize text','Try the zoom percentage or "Actual size". The narrator font slider changes text without changing zoom. At 42% zoom, 17 px appears about 7.14 px.']},
+ {target:'#colorblindToggle',ar:['إمكانية القراءة','جرّب «وضع عمى الألوان»، أو «إعدادات العرض» للتباين العالي وسماكة الروابط. العدسة المكبرة تكبّر الجزء المحدد 4 مرات. يمكن الجمع بين هذه الخيارات.'],en:['Improve readability','Try "Colorblind mode" or "Display settings" for high contrast and link thickness. The magnifier enlarges the selected area 4×. These options can be combined.']},
+ {target:()=>treeFullscreen?$('fullscreenExitBar'):$('fullscreenToggle'),ar:['ملء الشاشة','اضغط «ملء الشاشة». يبقى زر الخروج وحجم الخط والعدسة متاحين. اضغط زر الإنهاء أو Esc للخروج.'],en:['Fullscreen','Click "Fullscreen". The exit button, font slider, and magnifier remain available. Exit using the button or Esc.']},
+ {target:'#saveCopy',ar:['الحفظ والتصدير والمشاركة','نزّل JSON لحفظ مشروع قابل للتعديل، أو SVG/PNG لصورة الرسم، أو «مشاركة الشجرة» للرابط. حفظ نسخة العمل والحفظ التلقائي معطلان أثناء التدريب؛ يعودان إلى حالتهما السابقة عند الانتهاء. اضغط «إنهاء» لاستعادة مشروعك.'],en:['Save, export, and share','Download JSON for an editable project, SVG/PNG for the graph, or use "Share tree" for a link. Working-file saving and autosave are paused during practice and restored afterward. Click Finish to return to your project.']}
+];
+function tourNarratorElement(){
+ const graph=$('graph');const idx=drawing?.names.indexOf(demoTeacher)??-1;
+ return idx>=0?graph.querySelector('[data-node="'+idx+'"]'):graph.querySelector('[data-node]');
+}
+function resolveTourTarget(step){
+ const t=step.fill&&['first','second'].includes(step.fill)&&$('source').value&&$('chain').value?$('submitRoute'):(typeof step.target==='function'?step.target():document.querySelector(step.target));
+ return t&&t.getClientRects().length?t:null;
+}
+function clearTourTarget(){document.querySelectorAll('.tour-target').forEach(el=>el.classList.remove('tour-target'));}
+function refreshTour(scroll=false){
+ if(!tourSession)return;
+ const step=tourSteps[tourSession.step], panel=$('tourPanel'), openDialog=document.querySelector('dialog[open]');
+ const host=openDialog||document.body;
+ if(panel.parentElement!==host)host.append(panel);
+ panel.hidden=false;
+ $('tourCount').textContent=english?'Step '+(tourSession.step+1)+' of '+tourSteps.length:'الخطوة '+(tourSession.step+1)+' من '+tourSteps.length;
+ $('tourProgress').max=tourSteps.length;$('tourProgress').value=tourSession.step+1;
+ const [heading,body]=english?step.en:step.ar;
+ $('tourHeading').textContent=heading;$('tourText').textContent=body;
+ $('tourBack').disabled=tourSession.step===0;
+ $('tourNext').textContent=tourSession.step===tourSteps.length-1?(english?'Finish':'إنهاء'):tr('التالي');
+ const fill=$('tourFill');fill.hidden=!step.fill;
+ $('tourHint').hidden=false;$('tourHint').textContent=english?'Practice mode • nothing writes to your working file. You can move forward or leave at any time.':'وضع التدريب • لا تُكتب التعديلات إلى ملف العمل. يمكنك المتابعة أو الخروج في أي وقت.';
+ clearTourTarget();
+ const target=resolveTourTarget(step);
+ if(target&&(!openDialog||openDialog.contains(target))){
+   target.classList.add('tour-target');
+   if(scroll)target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+   const r=target.getBoundingClientRect();
+   panel.classList.toggle('tour-top-position',!openDialog&&r.top>window.innerHeight*.48);
+ }else panel.classList.remove('tour-top-position');
+}
+function queueTourRefresh(){
+ if(!tourSession||tourRefreshPending)return;
+ tourRefreshPending=true;
+ requestAnimationFrame(()=>{tourRefreshPending=false;refreshTour(false);});
+}
+function fillTourRoute(which){
+ const route=demoRoutes[which];
+ resetForm();
+ $('source').value=route.source;$('chain').value=route.chain.join('\n');$('note').value=route.note;$('narrationType').value=route.narrationType;
+ $('submitRoute').scrollIntoView({block:'center',behavior:'instant'});refreshTour(false);$('submitRoute').focus({preventScroll:true});
+}
+function ensureTourRoutes(count){
+ if(project.routes.length>=count)return;
+ let routes=[...project.routes];
+ for(const route of demoRoutes)if(routes.length<count&&!routes.some(r=>r.source===route.source))routes.push(structuredClone(route));
+ if(routes.length!==project.routes.length){
+   project=validate({...project,routes});resetForm();render();
+ }
+}
+function ensureTourDates(){
+ // Use fictional sample names only; never assign invented dates to real narrators.
+ const names=new Set(project.routes.flatMap(r=>r.chain)), dates={...(project.narratorDates??{})};
+ let changed=false;
+ for(const [name,years] of [[demoTeacher,{birth:70,death:100}],[demoStudentA,{birth:110,death:150}]]){
+   if(names.has(name)&&!Object.hasOwn(dates,name)){dates[name]=years;changed=true;}
+ }
+ if(changed){project=validate({...project,narratorDates:dates});timelineEnabled=true;render();}
+}
+function tourOpenNarrator(){
+ if($('nodeDialog').open)return;
+ const target=tourNarratorElement();
+ if(target){const name=drawing.names[Number(target.dataset.node)];if(name)openNode(name);}
+}
+function gotoTour(step){
+ if(!tourSession)return;
+ const n=Math.max(0,Math.min(tourSteps.length-1,step));
+ // Close unrelated dialogs before navigating; the card steps keep the editor open.
+ const next=tourSteps[n];
+ for(const d of document.querySelectorAll('dialog[open]'))if(d.id!=='nodeDialog'||!next.modal)d.close();
+ if(treeFullscreen&&n!==13)exitTreeFullscreen();
+ tourSession.step=n;
+ if(n>=2)ensureTourRoutes(n===2?1:2);
+ if(n>=4&&n<=14&&(!drawing||!drawing.names.length)){selectedRoutes=null;hiddenNodes.clear();render();}
+ if(n===5){selectedRoutes=null;hiddenNodes.clear();render();}
+ if(next.modal){tourOpenNarrator();if(next.modal==='dates'&&$('nodeDialog').open)$('nodeDates').open=true;}
+ if(n===8)ensureTourDates();
+ refreshTour(true);$('tourHeading').focus({preventScroll:true});
+}
+function startTour(){
+ if(tourSession||filePickerBusy)return;
+ if(helpVisible){
+   window.history.replaceState(null,'',window.location.pathname+window.location.search+(initialShareToken?'#share='+initialShareToken:''));
+   syncHelpPage(false);
+ }
+ const graph=$('graph');
+ const draft=Object.fromEntries(['projectTitle','source','chain','note','narrationType'].map(id=>[id,$(id).value]));
+ tourSession={step:0,original:{project,editing,selectedName,selectedRoutes:selectedRoutes===null?null:new Set(selectedRoutes),hidden:[...hiddenNodes],timelineEnabled,madarEnabled,graphZoom,fit:graph.classList.contains('fit'),a11y:{...a11y},colorblind,drawing,draft,sharedNotice:$('sharedNotice').hidden,scroll:window.scrollY,graphLeft:graph.scrollLeft,graphTop:graph.scrollTop,status:$('status').textContent,statusError:$('status').classList.contains('error')}};
+ $('sharedNotice').hidden=true;
+ timelineEnabled=true;madarEnabled=false;graphZoom=1;graph.classList.add('fit');
+ // Keep the user's visual preferences during the lesson, but restore any trial changes at the end.
+ setProject({version:1,title:english?'Practice tree — fictional example':'شجرة تدريبية — مثال افتراضي',routes:[]});
+ updateWorkingUI();$('startTutorial').disabled=true;
+ gotoTour(0);
+}
+function finishTour(){
+ if(!tourSession)return;
+ const saved=tourSession.original;
+ tourSession=null;clearTourTarget();
+ for(const d of document.querySelectorAll('dialog[open]'))d.close();
+ if(treeFullscreen)exitTreeFullscreen();
+ const panel=$('tourPanel');document.body.append(panel);panel.hidden=true;
+ project=saved.project;editing=saved.editing;selectedName=saved.selectedName;
+ selectedRoutes=saved.selectedRoutes;hiddenNodes.clear();for(const name of saved.hidden)hiddenNodes.add(name);
+ timelineEnabled=saved.timelineEnabled;madarEnabled=saved.madarEnabled;graphZoom=saved.graphZoom;
+ $('graph').classList.toggle('fit',saved.fit);a11y=saved.a11y;applyA11yAppearance();setColorblind(saved.colorblind);
+ drawing=saved.drawing;
+ for(const [id,v] of Object.entries(saved.draft))$(id).value=v;
+ $('formTitle').textContent=tr(editing===null?'إضافة طريق':'تعديل الطريق '+(editing+1));
+ $('submitRoute').textContent=tr(editing===null?'أضف الطريق':'حفظ الطريق');$('cancelRoute').hidden=editing===null;
+ $('narrationType').setCustomValidity('');
+ $('sharedNotice').hidden=saved.sharedNotice;$('startTutorial').disabled=false;
+ render(false,true);updateWorkingUI();
+ $('status').textContent=saved.status;$('status').classList.toggle('error',saved.statusError);
+ requestAnimationFrame(()=>{if(!tourSession){$('graph').scrollLeft=saved.graphLeft;$('graph').scrollTop=saved.graphTop;window.scrollTo(0,saved.scroll);$('startTutorial').focus({preventScroll:true});}});
+}
+$('startTutorial').onclick=startTour;
+$('tourExit').onclick=finishTour;
+$('tourNext').onclick=()=>{if(!tourSession)return;if(tourSession.step===tourSteps.length-1)finishTour();else gotoTour(tourSession.step+1);};
+$('tourBack').onclick=()=>{if(tourSession)gotoTour(tourSession.step-1);};
+$('tourFill').onclick=()=>{
+ if(!tourSession)return;const fill=tourSteps[tourSession.step].fill;
+ if(fill==='first'||fill==='second')fillTourRoute(fill==='first'?0:1);
+ if(fill==='dates'){
+   tourOpenNarrator();
+   if(selectedName===demoTeacher){$('birthYear').value='70';$('deathYear').value='100';$('nodeDates').open=true;}
+   else $('tourHint').textContent=english?'Enter your own verified dates, or use the fictional example teacher.':'أدخل تواريخ موثقة أو اختر الشيخ التدريبي الافتراضي.';
+ }
+};
+$('routeForm').addEventListener('submit',()=>{if(!tourSession)return;const n=tourSession.step;if(n===1&&project.routes.length>=1||n===2&&project.routes.length>=2)queueMicrotask(()=>{if(tourSession?.step===n)gotoTour(n+1);});});
+$('nodeForm').addEventListener('submit',()=>{if(tourSession?.step===7&&!$('nodeDialog').open)queueMicrotask(()=>{if(tourSession?.step===7)gotoTour(8);});});
+if(typeof MutationObserver!=='undefined'){
+ const observer=new MutationObserver(()=>{
+   if(tourSession?.step===5&&$('nodeDialog').open){gotoTour(6);return;}
+   if(tourSession)queueTourRefresh();
+ });
+ for(const d of document.querySelectorAll('dialog'))observer.observe(d,{attributes:true,attributeFilter:['open']});
+}
+window.addEventListener('resize',()=>{if(tourSession)queueTourRefresh();});
+
 initializeStudio();
 </script>
 </body>
