@@ -127,7 +127,9 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton):not(#sta
 /* Optional live walkthrough, kept out of the project and of image exports. */
 .tour-coach{position:fixed;inset-inline-end:1rem;bottom:1rem;width:min(390px,calc(100vw - 2rem));z-index:1000;border:2px solid #216755;border-radius:13px;padding:1rem;background:#fff;color:#18362e;box-shadow:0 10px 34px #142f2940;max-height:min(50vh,440px);overflow:auto}
 .tour-coach[hidden]{display:none}.tour-coach.tour-top-position{bottom:auto;top:1rem}
-.tour-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}.tour-count{font-size:.8rem;font-weight:bold;color:#216755}.tour-top button{border:none;background:transparent;font-size:.85rem;padding:.3rem .45rem}
+.tour-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.tour-count{font-size:.8rem;font-weight:bold;color:#216755}
+#tourExit{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.55rem .75rem;border:2px solid #7b2029;border-radius:8px;background:#982832;color:#fff;font-size:.9rem;font-weight:700;flex-shrink:0;cursor:pointer}
+#tourExit:hover{background:#751e26;color:#fff}#tourExit:focus-visible{outline:3px solid #005a9c;outline-offset:3px}#tourExit .tour-exit-icon{font-size:1.3em;line-height:1}#tourExit kbd{font:inherit;font-size:.8em;border:1px solid currentColor;border-radius:4px;padding:.1em .3em;direction:ltr}
 .tour-coach progress{display:block;width:100%;height:7px;margin:.45rem 0 .7rem;accent-color:#216755}
 .tour-coach h2{font-size:1.1rem;margin:.3rem 0}.tour-coach p{font-size:.9rem;line-height:1.55;margin:.45rem 0 .7rem}.tour-actions{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;justify-content:flex-end}
 .tour-hint{font-size:.8rem;line-height:1.5;color:#52665b;background:#f2f5ee;border-radius:6px;padding:.5rem;margin:.6rem 0}
@@ -434,7 +436,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 </section>
 <div class="help-page-footer"><button type="button" id="backToProjectBottom" class="primary">العودة إلى المشروع</button></div></article></main>
 <aside id="tourPanel" class="tour-coach" hidden role="region" aria-labelledby="tourHeading" aria-live="polite">
-  <div class="tour-top"><span id="tourCount" class="tour-count"></span><button type="button" id="tourExit">إنهاء الجولة</button></div>
+  <div class="tour-top"><span id="tourCount" class="tour-count"></span><button type="button" id="tourExit" aria-keyshortcuts="Escape"><span class="tour-exit-icon" aria-hidden="true">×</span><span>إنهاء الجولة</span><kbd aria-hidden="true">Esc</kbd></button></div>
   <progress id="tourProgress" max="1" value="0" aria-label="تقدم الجولة"></progress>
   <h2 id="tourHeading" tabindex="-1"></h2><p id="tourText"></p>
   <div id="tourHint" class="tour-hint" hidden></div>
@@ -3061,6 +3063,15 @@ function finishTour(){
 }
 $('startTutorial').onclick=startTour;
 $('tourExit').onclick=finishTour;
+// Escape exits the entire practice session, including any dialog opened during it.
+document.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||!tourSession)return;
+ event.preventDefault();event.stopImmediatePropagation();finishTour();
+},true);
+document.addEventListener('cancel',event=>{
+ if(!tourSession)return;
+ event.preventDefault();finishTour();
+},true);
 $('tourNext').onclick=()=>{if(!tourSession)return;if(tourSession.step===tourSteps.length-1)finishTour();else gotoTour(tourSession.step+1);};
 $('tourBack').onclick=()=>{if(tourSession)gotoTour(tourSession.step-1);};
 $('tourFill').onclick=()=>{
