@@ -172,7 +172,14 @@ body.tree-fullscreen header,body.tree-fullscreen #studioView>aside,body.tree-ful
 body.tree-fullscreen #studioView{padding:0;margin:0}
 body.tree-fullscreen .workspace{position:fixed;inset:0;z-index:30;border:0;border-radius:0;display:flex;flex-direction:column;min-width:0;max-width:none;background:white}
 body.tree-fullscreen .workspace>.pad:first-child{display:none}
-#fullscreenExitBar{display:flex;justify-content:flex-end;flex:none;padding:.5rem .75rem;background:#fff;border-bottom:1px solid var(--line)}
+#fullscreenExitBar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;flex:none;padding:.5rem .75rem;background:#fff;border-bottom:1px solid var(--line)}
+.fullscreen-font{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;max-width:100%;color:var(--ink)}
+.fullscreen-font label{margin:0;font-weight:bold}
+.fullscreen-font button{min-width:44px;min-height:44px;font-size:1.15rem;font-weight:bold;border:1px solid #52665b}
+.fullscreen-font input[type=range]{width:clamp(4.5rem,12vw,9rem);min-height:44px;padding:0;border:0;accent-color:var(--green)}
+.fullscreen-font output{min-width:3.2rem;font-weight:bold;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
+.fullscreen-font :is(button,input):focus-visible{outline:3px solid #005a9c;outline-offset:2px}
+@media(max-width:520px){#fullscreenExitBar{padding:.4rem .5rem}.fullscreen-font{gap:.25rem}.fullscreen-font input[type=range]{width:5rem}.fullscreen-font label{font-size:.85rem}}
 #fullscreenExit{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.5rem .9rem;background:#18362e;color:#fff;border:2px solid #18362e;font-weight:bold;font-size:1rem}
 #fullscreenExit kbd{font:inherit;font-size:.85em;background:#fff;color:#18362e;border-radius:4px;padding:.15em .35em}
 #fullscreenExit:focus-visible{outline:3px solid #005a9c;outline-offset:3px}
@@ -237,7 +244,7 @@ body.tree-fullscreen .graph,body.tree-fullscreen #readingView{flex:1;min-height:
       </section>
       <p id="status" class="message" role="status"></p>
     </div>
-    <div id="fullscreenExitBar" hidden><button id="fullscreenExit" type="button"><span>إنهاء ملء الشاشة</span><kbd>Esc</kbd></button></div>
+    <div id="fullscreenExitBar" hidden><div class="fullscreen-font" role="group" aria-label="حجم خط الرواة"><label for="fullscreenFontSize">حجم خط الرواة</label><button type="button" id="fullscreenFontDown" aria-label="تصغير خط الرواة" title="تصغير خط الرواة">−</button><input id="fullscreenFontSize" type="range" min="14" max="40" step="1" value="17"><output id="fullscreenFontValue" for="fullscreenFontSize" aria-live="polite">17 px</output><button type="button" id="fullscreenFontUp" aria-label="تكبير خط الرواة" title="تكبير خط الرواة">+</button></div><button id="fullscreenExit" type="button"><span>إنهاء ملء الشاشة</span><kbd>Esc</kbd></button></div>
     <div class="graph-stage"><div id="graph" class="graph fit" tabindex="0" aria-label="عارض الشجرة"></div>
       <section id="readingView" tabindex="0" aria-label="عرض نصي" hidden></section>
       <div id="graphMagnifier" aria-hidden="true" hidden><strong>عدسة مكبرة</strong><div id="magnifierContent" style="flex:1;min-height:0;display:flex"></div></div>
@@ -408,7 +415,7 @@ body.tree-fullscreen .graph,body.tree-fullscreen #readingView{flex:1;min-height:
 </section>
 <section class="help-section" id="help-display"><h3 tabindex="-1">اللغة وإمكانية القراءة</h3>
 <p>بدّل بين العربية والإنجليزية من أعلى الصفحة؛ تبقى أسماء الرواة والمصادر والنصوص كما كتبتها. فعّل وضع عمى الألوان لتغيير ألوان الروابط وأنماطها، وإظهار تدرّج بطاقات نهايات الطرق مع إطار متقطع وعدد الروابط المكتوب.</p>
-<p>افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة لعرض الشجرة فقط دون قائمة الطرق أو أدوات التحكم، ثم إنهاء ملء الشاشة أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
+<p>افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.</p>
 </section>
 <section class="help-section" id="help-colorblind"><h3 tabindex="-1">وضع عمى الألوان</h3>
 <p>لتفعيل الوضع اضغط وضع عمى الألوان فوق الشجرة. اضغط الزر مرة أخرى للرجوع إلى الألوان العادية. يتغير العرض فقط؛ لا تتغير أنواع الروايات أو أحكام الرواة أو مؤشر المدار، وتُستخدم الألوان الجديدة أيضاً في تصدير الصور.</p>
@@ -454,8 +461,8 @@ body.tree-fullscreen .graph,body.tree-fullscreen #readingView{flex:1;min-height:
 const $ = id => document.getElementById(id);
 let english=false;
 const en=new Map([
-["افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة لعرض الشجرة فقط دون قائمة الطرق أو أدوات التحكم، ثم إنهاء ملء الشاشة أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Open Accessibility to change narrator and interface font sizes and link thickness. Cards and links automatically rearrange. A minimum font size allows scrolling instead of shrinking text in Fit view. High contrast and colorblind mode can be combined. Text-only view lists selected chains, and the magnifier follows the pointer or keyboard-focused narrator. Use Fullscreen to display just the graph without the path list or toolbar, then Exit fullscreen or Escape to return. Preferences are saved in your browser."],
-['إمكانية الوصول','Accessibility'],['إعدادات إمكانية الوصول','Accessibility settings'],['ملء الشاشة','Fullscreen'],['إنهاء ملء الشاشة','Exit fullscreen'],['عرض نصي','Text-only view'],['عرض الشجرة','Tree view'],['عدسة مكبرة','Magnifier'],['حجم خط الرواة','Narrator font size'],['الحد الأدنى لحجم الخط عند الملاءمة','Minimum font size in fit view'],['حجم خط الواجهة','Interface font size'],['خط عريض لأسماء الرواة','Bold narrator names'],['تباين عالٍ','High contrast'],['سماكة الروابط','Link thickness'],['تطبيق الإعدادات','Apply settings'],['استعادة الإعدادات الافتراضية','Restore defaults'],['متوقف','Off'],['تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.','These settings are saved in your browser and do not change isnad data.'],
+["افتح إمكانية الوصول لتغيير حجم خط الرواة والواجهة وسماكة الروابط. تُعاد حسابات البطاقات والروابط تلقائياً. يتيح الحد الأدنى لحجم الخط التمرير بدلاً من تصغير الأسماء عند ملاءمة العرض. يمكنك الجمع بين التباين العالي ووضع عمى الألوان. يعرض العرض النصي الأسانيد المختارة في قوائم، وتتبع العدسة المكبرة مؤشر الفأرة أو الراوي المحدد بلوحة المفاتيح. اضغط ملء الشاشة لعرض الشجرة دون قائمة الطرق. يبقى التحكم بحجم خط الرواة بجانب زر إنهاء ملء الشاشة؛ اضغط زر الإنهاء أو Escape للعودة. تُحفظ الإعدادات في المتصفح.","Open Accessibility to change narrator and interface font sizes and link thickness. Cards and links automatically rearrange. A minimum font size allows scrolling instead of shrinking text in Fit view. High contrast and colorblind mode can be combined. Text-only view lists selected chains, and the magnifier follows the pointer or keyboard-focused narrator. Use Fullscreen to display the graph without the path list. The narrator font size control stays available beside Exit fullscreen; select Exit fullscreen or press Escape to return. Preferences are saved in your browser."],
+['إمكانية الوصول','Accessibility'],['إعدادات إمكانية الوصول','Accessibility settings'],['ملء الشاشة','Fullscreen'],['إنهاء ملء الشاشة','Exit fullscreen'],['عرض نصي','Text-only view'],['عرض الشجرة','Tree view'],['عدسة مكبرة','Magnifier'],['حجم خط الرواة','Narrator font size'],['تصغير خط الرواة','Decrease narrator font size'],['تكبير خط الرواة','Increase narrator font size'],['الحد الأدنى لحجم الخط عند الملاءمة','Minimum font size in fit view'],['حجم خط الواجهة','Interface font size'],['خط عريض لأسماء الرواة','Bold narrator names'],['تباين عالٍ','High contrast'],['سماكة الروابط','Link thickness'],['تطبيق الإعدادات','Apply settings'],['استعادة الإعدادات الافتراضية','Restore defaults'],['متوقف','Off'],['تُحفظ هذه الإعدادات في متصفحك ولا تغيّر بيانات الأسانيد.','These settings are saved in your browser and do not change isnad data.'],
 ["تحديد كمدار", "Mark as Madar"],
 ["★ مدار يدوي", "★ Manual madar"],
 ["تعذّر قراءة المدارات المحددة يدوياً.", "Could not read manually marked madars."],
@@ -1852,6 +1859,7 @@ $('recalculateLayout').onclick=()=>{
 };
 $('madarToggle').onclick=()=>{madarEnabled=!madarEnabled;render();};
 function syncViewerButtons(){
+  syncFullscreenFont();
   $('readingToggle').setAttribute('aria-pressed',String(a11y.reading));
   $('readingToggle').textContent=tr(a11y.reading?'عرض الشجرة':'عرض نصي');
   $('magnifierToggle').setAttribute('aria-pressed',String(a11y.magnifier));
@@ -1919,6 +1927,23 @@ $('graph').addEventListener('focusin',event=>{
   const rect=node.getBoundingClientRect();magnetPoint={x:rect.left+rect.width/2,y:rect.top+rect.height/2};updateMagnifier();
 });
 $('graph').addEventListener('scroll',updateMagnifier,{passive:true});
+function syncFullscreenFont(value=a11y.fontSize){
+  $('fullscreenFontSize').value=value;
+  const sizeText=value+' px';
+  if($('fullscreenFontValue').textContent!==sizeText)$('fullscreenFontValue').textContent=sizeText;
+  $('fullscreenFontDown').disabled=value<=14;
+  $('fullscreenFontUp').disabled=value>=40;
+}
+function changeFullscreenFont(value){
+  if(!Number.isFinite(value))return;
+  const fontSize=Math.max(14,Math.min(40,Math.round(value)));
+  if(fontSize===a11y.fontSize){syncFullscreenFont();return;}
+  setA11y({...a11y,fontSize});
+}
+$('fullscreenFontSize').addEventListener('input',()=>syncFullscreenFont(Number($('fullscreenFontSize').value)));
+$('fullscreenFontSize').addEventListener('change',()=>changeFullscreenFont(Number($('fullscreenFontSize').value)));
+$('fullscreenFontDown').onclick=()=>changeFullscreenFont(a11y.fontSize-1);
+$('fullscreenFontUp').onclick=()=>changeFullscreenFont(a11y.fontSize+1);
 function syncA11yValues(){
   $('narratorFontValue').textContent=$('narratorFontSize').value+' px';
   $('minNarratorFontValue').textContent=Number($('minNarratorFontSize').value)?$('minNarratorFontSize').value+' px':tr('متوقف');
