@@ -127,6 +127,8 @@ body.help-view header .actions > :not(#languageToggle):not(#helpButton):not(#sta
 /* Optional live walkthrough, kept out of the project and of image exports. */
 .tour-coach{position:fixed;inset-inline-end:1rem;bottom:1rem;width:min(390px,calc(100vw - 2rem));z-index:1000;border:2px solid #216755;border-radius:13px;padding:1rem;background:#fff;color:#18362e;box-shadow:0 10px 34px #142f2940;max-height:min(50vh,440px);overflow:auto}
 .tour-coach[hidden]{display:none}.tour-coach.tour-top-position{bottom:auto;top:1rem}
+.matn-options[hidden]{display:none}.matn-options{align-items:center;flex-wrap:wrap}.matn-options label{margin:.2rem 0}.matn-options select{max-width:300px}.matn-route-info{margin:.4rem 0;font-size:.82rem}.matn-route-info summary{font-weight:bold;cursor:pointer;color:var(--green)}.matn-route-info p{white-space:pre-wrap;overflow-wrap:anywhere}.matn-badge{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:.12rem .35rem;color:var(--ink);font-weight:bold;font-size:.8rem}
+.transmission-row{border-top:1px solid var(--line);margin-top:.75rem;padding-top:.7rem;min-width:0}.transmission-pair{display:flex;flex-wrap:wrap;gap:.3rem;align-items:baseline;font-weight:bold;overflow-wrap:anywhere}.transmission-preview{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;font-size:.85rem}.transmission-swatch{width:44px;height:4px;border-radius:3px;flex-shrink:0}.transmission-legend[hidden]{display:none}.transmission-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;font-size:.82rem;margin:.45rem 0}.transmission-gradient{width:100px;height:6px;border-radius:3px;background:linear-gradient(to right,hsl(0,66%,39%),hsl(72.5,66%,39%),hsl(145,66%,39%))}.transmission-unrecorded:before{content:"";display:inline-block;width:23px;height:3px;background:#41464e;margin-inline-end:.4rem;vertical-align:middle}body.colorblind .transmission-gradient{background:linear-gradient(to right,#a04c00,#797979,#005a9c)}#reportLegend.transmission-view span:not(.madar-highlight):not(.terminal-highlight)::before{border-color:#41464e!important}#reportLegend.transmission-view .mawquf::before{border:0!important;height:3px;background:repeating-linear-gradient(to right,#41464e 0 10px,transparent 10px 13px,#41464e 13px 15px,transparent 15px 18px)}
 .tour-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.tour-count{font-size:.8rem;font-weight:bold;color:#216755}
 #tourExit{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;flex-shrink:0}
 #tourExit kbd{font:inherit;font-size:.8em;direction:ltr}
@@ -253,6 +255,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
       <label for="chain">الرواة بالترتيب</label>
       <small id="chainHelp">اكتب اسماً في كل سطر. يمكن إدخال الحديث المرفوع بدءاً بالنبي ﷺ أو انتهاءً به؛ وستضع الشجرة النبي ﷺ في الأعلى تلقائياً. للموقوف، ابدأ بالمُخرِّج وانته بمن نُسب إليه الخبر. يُحدَّد الوصل والإرسال تلقائياً بحسب طبقة الراوي الذي يروي عن النبي. لتحديد طبقة راوٍ، انقر على عقدته.</small>
       <textarea id="chain" dir="auto" rows="7" required aria-describedby="chainHelp" placeholder="أبو داود&#10;يحيى بن موسى البلخي&#10;إبراهيم بن عيينة"></textarea>
+      <details id="routeMatnDetails" class="date-details"><summary>متن الحديث (اختياري)</summary><label for="routeMatn" class="sr-only">متن الحديث (اختياري)</label><textarea id="routeMatn" dir="auto" rows="5" maxlength="20000"></textarea></details>
       <label for="note">ملاحظة</label><textarea id="note" dir="auto" rows="2" maxlength="240"></textarea>
       <div class="actions"><button id="submitRoute" class="primary">أضف الطريق</button><button id="cancelRoute" type="button" hidden>إلغاء</button></div>
     </form>
@@ -260,7 +263,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إعدادات العرض</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="narratorFontSize">حجم خط الرواة</label><input id="narratorFontSize" type="range" min="14" max="40" step="1" value="17"><output id="narratorFontValue" for="narratorFontSize" aria-live="polite">17 px</output></div><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="transmissionToggle" type="button" aria-pressed="false" hidden>ألوان صيغ الأداء</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إعدادات العرض</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="narratorFontSize">حجم خط الرواة</label><input id="narratorFontSize" type="range" min="14" max="40" step="1" value="17"><output id="narratorFontValue" for="narratorFontSize" aria-live="polite">17 px</output></div><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
       <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
@@ -272,7 +275,9 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
         <small>تُستبعد الطرق التي تحتوي على هؤلاء الرواة من العرض فقط؛ الأسانيد الأصلية لم تتغير.</small>
       </div>
       <p class="muted" style="margin:.6rem 0">تبدأ الشجرة بصاحب الخبر في الأعلى. اختر الطرق المعروضة من قائمة المصادر، أو انقر على الراوي لتعديله وعرض أحد طرقه.</p>
-      <div class="legend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="madar-highlight">★ مدار يدوي</span><span class="terminal-highlight">آخر راوٍ · تدرّج العلو والنزول</span></div>
+      <div class="legend" id="reportLegend"><span>موصول</span><span class="mawquf">موقوف</span><span class="mursal">مرسل</span><span class="unknown">غير محدد</span><span class="madar-highlight" title="أعلى ربع من الرواة ذوي مؤشر مدار موجب، مع المتعادلين على الحد">أعلى المدارات (25٪)</span><span class="madar-highlight">★ مدار يدوي</span><span class="terminal-highlight">آخر راوٍ · تدرّج العلو والنزول</span></div>
+      <div id="matnOptions" class="view-selection matn-options" hidden><label class="check"><input type="checkbox" id="matnIndicators" checked>مؤشر اختلاف المتون</label><label for="matnReference">مرجع مقارنة المتون</label><select id="matnReference" dir="auto"></select><small>تشابه الألفاظ</small></div>
+      <div id="transmissionLegend" class="transmission-legend" hidden><span>دلالة أقل صراحة</span><span class="transmission-gradient" aria-hidden="true"></span><span>دلالة أكثر صراحة</span><span class="transmission-unrecorded">غير مسجل</span></div>
       <section id="madarPanel" class="madar-panel" hidden aria-labelledby="madarHeading">
         <h3 id="madarHeading">مؤشر المدار</h3>
         <p id="madarSummary" class="muted"></p>
@@ -348,6 +353,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
       <label for="assessmentTone">لون التقدير</label>
       <div class="strength-scale" dir="ltr"><span>أضعف</span><input id="assessmentTone" type="range" min="0" max="100" aria-valuetext="وسط التدرج"><span>أقوى</span></div>
     </div>
+    <details id="nodeTransmission" class="date-details"><summary>صيغ التحمل والأداء (اختياري)</summary><small>اختر اللفظ من المصدر واضبط لون دلالته على التحمل. يُطبّق على الرابط المشترك بين الاسمين في جميع الطرق، ولا يثبت السماع أو صحة الحديث.</small><div id="transmissionRows"></div></details>
     <details id="nodeDates" class="date-details">
       <summary>تاريخ الميلاد والوفاة (اختياري)</summary>
       <div class="date-fields">
@@ -379,7 +385,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 <p>شجرة الإسناد أداة لتنظيم طرق الحديث ومقارنتها بصرياً. ابدأ بـ"مثال حديث الجبن" للتعرّف على الواجهة، أو اختر "مشروع فارغ" وأدخل عنوان الحديث. اختر "English" أو "العربية" من أعلى الصفحة في أي وقت؛ تبقى أسماء الرواة والمصادر كما أدخلتها.</p><ol class="help-steps"><li>إن كانت لديك شجرة محفوظة، اختر "فتح مشروع" وحدد ملف JSON.</li><li>للبدء من الصفر، اختر "مشروع فارغ". احفظ نسخة من المشروع القديم قبل استبداله.</li><li>يمكنك منذ البداية ربط ملف العمل وتفعيل "الحفظ التلقائي"؛ انظر قسم "احفظ مشروعك وشاركه".</li></ol>
 </section>
 <section class="help-section" id="help-paths"><h3 tabindex="-1">أدخل الأسانيد وصنّفها</h3>
-<ol class="help-steps"><li>اكتب اسم المصدر ورقم الحديث أو الجزء والصفحة في حقل "المصدر والموضع".</li><li>اكتب اسماً واحداً في كل سطر دون عبارات التحديث. للحديث المرفوع يمكن إدخال النبي ﷺ أولاً أو آخراً؛ يضعه البرنامج في الأعلى. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.</li><li>أضف رقم المصدر ونص التنبيه أو اختلاف الألفاظ في حقل "ملاحظة" عند الحاجة، ثم اضغط "أضف الطريق".</li></ol><figure class="help-visual"><figcaption>من قائمة الأسماء إلى الشجرة</figcaption><div class="help-input-demo"><div class="help-demo-form"><span class="help-demo-label">المصدر والموضع</span><div class="help-mock-input" dir="auto">مسند أحمد</div><span class="help-demo-label">الرواة بالترتيب</span><div class="help-mock-input help-mock-textarea" dir="rtl" lang="ar">رسول الله ﷺ<br>أبو الدرداء<br>جبير بن نفير<br>زيد بن أرطاة<br>عبد الرحمن بن يزيد بن جابر<br>يحيى بن حمزة<br>إسحاق بن عيسى<br>أحمد بن حنبل</div><span class="help-faux-btn">أضف الطريق</span></div><span class="help-demo-arrow" aria-hidden="true">→</span><div class="help-mini-stack" dir="rtl" lang="ar"><div class="help-demo-node">رسول الله ﷺ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">أبو الدرداء</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">جبير بن نفير</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">زيد بن أرطاة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">عبد الرحمن بن يزيد بن جابر</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">يحيى بن حمزة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">إسحاق بن عيسى</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal">أحمد بن حنبل</div></div></div><p class="help-visual-caption">مثال من مسند أحمد: يظهر اتجاه الرواية من صاحب الخبر في الأعلى إلى المخرّج في الأسفل.</p></figure><p>افصل الأسانيد المختلفة ولو تكرر المرجع، ولا تُضف راوياً ساقطاً أو مخرّجاً غير ثابت. يمكن إدخال أكثر من طريق من المصدر نفسه؛ الأسماء المتطابقة تندمج في الرسم. عند إدخال لفظ الجلالة المعروف في حديث قدسي يظهر فوق النبي ﷺ.</p><h4>نوع الرواية</h4><p>اختر النوع في نموذج الإضافة أو القائمة المنسدلة بجانب الطريق. اتركه فارغاً أو اختر "تلقائي" ليُصنّف السند حسب طبقة الراوي المباشر عن النبي ﷺ: صحابي = موصول ظاهراً؛ تابعي دون ذكر صحابي = مرسل؛ وما لا يمكن تحديده يبقى غير محدد. عيّن الموقوف يدوياً عند الحاجة. يبقى اختيارك اليدوي حتى تعيده إلى "تلقائي".</p><div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط العادي</th><th>المعنى</th></tr></thead><tbody>
+<ol class="help-steps"><li>اكتب اسم المصدر ورقم الحديث أو الجزء والصفحة في حقل "المصدر والموضع".</li><li>اكتب اسماً واحداً في كل سطر دون عبارات التحديث. للحديث المرفوع يمكن إدخال النبي ﷺ أولاً أو آخراً؛ يضعه البرنامج في الأعلى. للموقوف، ابدأ بالمخرّج وانته بصاحب الخبر.</li><li>أضف رقم المصدر ونص التنبيه أو اختلاف الألفاظ في حقل "ملاحظة" عند الحاجة، ثم اضغط "أضف الطريق".</li></ol><figure class="help-visual"><figcaption>من قائمة الأسماء إلى الشجرة</figcaption><div class="help-input-demo"><div class="help-demo-form"><span class="help-demo-label">المصدر والموضع</span><div class="help-mock-input" dir="auto">مسند أحمد</div><span class="help-demo-label">الرواة بالترتيب</span><div class="help-mock-input help-mock-textarea" dir="rtl" lang="ar">رسول الله ﷺ<br>أبو الدرداء<br>جبير بن نفير<br>زيد بن أرطاة<br>عبد الرحمن بن يزيد بن جابر<br>يحيى بن حمزة<br>إسحاق بن عيسى<br>أحمد بن حنبل</div><span class="help-faux-btn">أضف الطريق</span></div><span class="help-demo-arrow" aria-hidden="true">→</span><div class="help-mini-stack" dir="rtl" lang="ar"><div class="help-demo-node">رسول الله ﷺ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">أبو الدرداء</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">جبير بن نفير</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">زيد بن أرطاة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">عبد الرحمن بن يزيد بن جابر</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">يحيى بن حمزة</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node">إسحاق بن عيسى</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal">أحمد بن حنبل</div></div></div><p class="help-visual-caption">مثال من مسند أحمد: يظهر اتجاه الرواية من صاحب الخبر في الأعلى إلى المخرّج في الأسفل.</p></figure><p>افصل الأسانيد المختلفة ولو تكرر المرجع، ولا تُضف راوياً ساقطاً أو مخرّجاً غير ثابت. يمكن إدخال أكثر من طريق من المصدر نفسه؛ الأسماء المتطابقة تندمج في الرسم. عند إدخال لفظ الجلالة المعروف في حديث قدسي يظهر فوق النبي ﷺ.</p><h4>متون الطرق</h4><p>أدخل متن الحديث لكل طريق في حقل متن الحديث (اختياري). اختر متن المرجع فوق الشجرة؛ يظهر تشابه الكلمات مع المرجع بجانب كل طريق وفي بطاقة آخر راوٍ. إذا انتهت طرق متعددة بالراوي نفسه يظهر نطاق النسب. يمكن إخفاء المؤشرات دون حذف النصوص.</p><p>تُحسب النسبة من الكلمات المشتركة مع احتساب التكرار وإهمال التشكيل والترقيم وترتيب الكلمات؛ 100٪ لا تعني تطابق النص حرفياً ولا صحة الرواية أو عدمها.</p><h4>نوع الرواية</h4><p>اختر النوع في نموذج الإضافة أو القائمة المنسدلة بجانب الطريق. اتركه فارغاً أو اختر "تلقائي" ليُصنّف السند حسب طبقة الراوي المباشر عن النبي ﷺ: صحابي = موصول ظاهراً؛ تابعي دون ذكر صحابي = مرسل؛ وما لا يمكن تحديده يبقى غير محدد. عيّن الموقوف يدوياً عند الحاجة. يبقى اختيارك اليدوي حتى تعيده إلى "تلقائي".</p><div class="help-table-wrap"><table class="help-table"><thead><tr><th>نوع الرواية</th><th>مظهر الرابط العادي</th><th>المعنى</th></tr></thead><tbody>
 <tr><td>موصول</td><td><span class="help-line connected" aria-hidden="true"></span> أخضر متصل</td><td>سند متصل ظاهراً بحسب المعلومات المدخلة</td></tr>
 <tr><td>موقوف</td><td><span class="help-line mawquf" aria-hidden="true"></span> أزرق متصل</td><td>خبر منسوب إلى غير النبي ﷺ</td></tr>
 <tr><td>مرسل</td><td><span class="help-line mursal" aria-hidden="true"></span> برتقالي متقطع</td><td>رواية تابعي عن النبي ﷺ دون ذكر الصحابي</td></tr>
@@ -401,7 +407,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
     <div class="help-strength-preview" dir="ltr"><span>أضعف</span><div class="help-strength-track cb" aria-hidden="true"><i></i></div><span>أقوى</span></div>
   </div>
   <small>مثال توضيحي لشريط التقدير في بطاقة الراوي؛ يُستخدم الشريط الفعلي لضبط لون التقييم.</small>
-</figure><h4>الميلاد والوفاة</h4><p>افتح قسم تاريخ الميلاد والوفاة وأدخل السنوات الهجرية المعلومة فقط. استخدم السالب لما قبل الهجرة مثل -20، واترك المجهول فارغاً، ولا تخمّن تاريخاً لراوٍ مبهم. احفظ الراوي؛ تظهر التواريخ على البطاقة ويصبح العرض الزمني متاحاً.</p>
+</figure><h4>صيغ التحمل والأداء</h4><p>افتح قسم صيغ التحمل والأداء في بطاقة أي راوٍ، واختر الصيغة لكل شيخ أو تلميذ مباشر مثل سمعت، حدثني، قرأت على، عن أو قال. اضبط لون الصيغة بالشريط أو أدخل نصاً مخصصاً. احفظ البطاقة لتظهر الألوان على الروابط.</p><figure class="help-strength-figure"><figcaption>تدرج صيغ الأداء</figcaption><div class="help-strength-preview" dir="ltr"><span>دلالة أقل صراحة</span><div class="help-strength-track" aria-hidden="true"></div><span>دلالة أكثر صراحة</span></div><div class="help-strength-preview" dir="ltr"><span>دلالة أقل صراحة</span><div class="help-strength-track cb" aria-hidden="true"></div><span>دلالة أكثر صراحة</span></div></figure><p>بدّل بين ألوان صيغ الأداء وألوان أنواع الروايات فوق الشجرة. في عرض الصيغ، تميّز أنماط الخطوط نوع الرواية، واللون الرمادي يعني عدم تسجيل الصيغة. تُظهر تلميحات الروابط اللفظ، ويظل التعارض الزمني بخط طويل متقطع. في وضع عمى الألوان يتحول التدرج إلى برتقالي–رمادي–أزرق.</p><p>هذه الألوان تصف صراحة اللفظ لا ثبوت اللقاء أو صحة الرواية، وتُحفظ الصيغة للرابط المشترك بين الشيخ والتلميذ لا لكل طريق على حدة.</p><h4>الميلاد والوفاة</h4><p>افتح قسم تاريخ الميلاد والوفاة وأدخل السنوات الهجرية المعلومة فقط. استخدم السالب لما قبل الهجرة مثل -20، واترك المجهول فارغاً، ولا تخمّن تاريخاً لراوٍ مبهم. احفظ الراوي؛ تظهر التواريخ على البطاقة ويصبح العرض الزمني متاحاً.</p>
 </section>
 <section class="help-section" id="help-analysis"><h3 tabindex="-1">حلّل الشجرة والمدارات</h3>
 <h4>الخط الزمني</h4><p>عند توفر تواريخ الرواة، يرتّب العرض الزمني البطاقات تقريبياً حسب السنة المتاحة أو متوسط الميلاد والوفاة عند توفرهما، مع احترام ترتيب الإسناد. موضع البطاقة ليس تاريخ السماع. اضغط "عرض مضغوط" لإزالة المحور الزمني أو "عرض زمني" للرجوع إليه.</p><p>لا تظهر علامات السنوات إلا للمواضع الموافقة للتواريخ المدخلة. تميّز البطاقات غير المؤرخة بعبارة تواريخ مجهولة، والبطاقات التي اضطر ترتيب الإسناد إلى إزاحتها بعبارة موضع معدّل. لا تستنتج سنة من موضع بطاقة غير مؤرخة.</p><h4>كشف التعارض الزمني</h4><figure class="help-visual"><figcaption>عندما يتوفى الشيخ قبل ميلاد التلميذ</figcaption><div class="help-demo-cases"><div><span class="help-demo-label">تعارض زمني</span><div class="help-demo-node ">وفاة الشيخ: 80 هـ</div><div class="help-demo-pipe conflict" aria-hidden="true"></div><div class="help-demo-node ">ميلاد التلميذ: 90 هـ</div></div><div><span class="help-demo-label">لا تعارض ظاهر</span><div class="help-demo-node ">وفاة الشيخ: 80 هـ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node ">ميلاد التلميذ: 70 هـ</div></div></div><p class="help-visual-caption">الخط الطويل المتقطع تنبيه لمراجعة التاريخ أو الهوية؛ يبقى لون نوع الرواية الأصلي.</p></figure><p>إذا سبقت وفاة الشيخ ميلاد التلميذ يتحول الرابط بينهما فقط إلى خط طويل متقطع. لا تنبيه عند تساوي السنتين أو غياب تاريخ أو إذا كان الميلاد أسبق. يظهر مفتاح التنبيه داخل الرسم عند وجود تعارض؛ مرّر المؤشر على الرابط لقراءة التفسير والتاريخين. يعمل في العرض الزمني والمضغوط وملء الشاشة وعمى الألوان والتصدير، ولا يغيّر التصنيف أو التقييم.</p><p>غياب التنبيه لا يثبت اللقاء أو السماع. تحقّق من التواريخ وهويات الرواة قبل الحكم.</p><h4>المدار والعلو والنزول</h4><figure class="help-visual"><figcaption>كيف تُقرأ ألوان البطاقات</figcaption><div class="help-demo-cases"><div><div class="help-mini-tree"><div class="help-demo-node madar">الشيخ</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-tree-branches"><div class="help-tree-branch"><div class="help-demo-node terminal">التلميذ أ</div></div><div class="help-tree-branch"><div class="help-demo-node ">التلميذ ب</div><div class="help-demo-pipe " aria-hidden="true"></div><div class="help-demo-node terminal dark">التلميذ ج</div></div></div></div></div><div class="help-color-key"><div class="help-demo-node madar">المدار: برونزي</div><div class="help-demo-node terminal">نهاية أقصر: أزرق فاتح</div><div class="help-demo-node terminal dark">نهاية أطول: أزرق أغمق</div><div class="help-demo-node terminal both">مدار ونهاية معاً</div><div class="help-demo-node ">راوٍ عادي</div></div></div><p class="help-visual-caption">رسم افتراضي: الشيخ له تلميذان، والطريق الممتد إلى التلميذ ج أطول من الطريق إلى التلميذ أ.</p></figure><p>يقيس مؤشر المدار مدى انتشار الحديث في الأسانيد المعروضة بحسب نسبة الأسانيد المميزة المارة بالراوي وعدد تلاميذه المباشرين. يُحسب السند المتطابق مرة واحدة، ولا يدخل النبي ﷺ أو لفظ الجلالة في الترتيب.</p><div class="help-formula">المؤشر = 100 × نسبة الأسانيد المميزة × (1 − 1 ÷ عدد التلاميذ المباشرين)</div><p>من لا تلميذ له أو له تلميذ واحد درجته صفر. مثال: راوٍ في نصف الأسانيد وله تلميذان يحصل على 25. تبرز أعلى 25٪ من الدرجات الموجبة بالبرونزي (مع المتعادلين عند الحد)، واللون الأغمق للدرجة الأعلى. فعّل "مؤشر المدار" لإظهار الدرجات وجدول الأسانيد والتلاميذ؛ اضغط الاسم لفتح بطاقته. يبقى التلوين الآلي حتى عند إغلاق الجدول.</p><p>لتحديد مدار باجتهاد الباحث، فعّل "تحديد كمدار" في البطاقة واحفظها. يظهر ★ مدار يدوي بالبرونزي حتى عند إيقاف المؤشر، ولا تتغير الدرجات المحسوبة. إذا كان الراوي نهاية طريق أيضاً، تبقى البطاقة زرقاء بإطار برونزي. المؤشر إحصائي لا يثبت استقلال الأسانيد أو صحة الرواية.</p><p>تدرّج نهايات الطرق يُظهر العلو والنزول: أفتح لأقل عدد روابط وأغمق لأكثرها. العدد مكتوب داخل البطاقة ويحسب الانتقالات المدخلة دون لفظ الجلالة؛ إذا انتهت عدة طرق براوٍ واحد يظهر أطولها. يتغير التدرج بحسب الطرق المعروضة، وإذا تساوت الأطوال يظهر لون موحد. اللون لا يدل على الصحة.</p><h4>إعادة ترتيب الروابط</h4><p>إذا ازدحمت الفروع أو تقاطعت الروابط اضغط "إعادة ترتيب الروابط". يمكن تكرار المحاولة؛ يحتفظ البرنامج بالترتيب الأفضل وفق مقياسه دون ضمان الحل الأمثل. تبقى أسماء الرواة وترتيبهم في الأسانيد المحفوظة دون تغيير.</p>
@@ -936,6 +942,8 @@ const en=new Map([
 ["الشجرة المشتركة منفصلة عن مشروع المستلم المحلي؛ يمكنه تنزيل JSON لحفظ تعديلاته أو الضغط على \"العودة إلى مشروعي\". إذا كانت الروابط طويلة جداً أو مبتورة في تطبيقات المراسلة فأرسل ملف JSON بدلاً منها.","A shared tree is separate from the recipient's local project; they can download JSON to keep edits or click \"Return to my project\". If messaging apps truncate long links, send JSON instead."],
 ["راجع نسبة التكبير واضغط \"الحجم الفعلي\" أو ارفع التكبير.","Check zoom and use \"Actual size\" or increase magnification."]
 ]);
+for(const [key,value] of [["صيغ التحمل والأداء (اختياري)", "Transmission modes (optional)"], ["صيغة الأداء", "Transmission wording"], ["بلا صيغة", "Not recorded"], ["صيغة مخصصة…", "Custom wording…"], ["نص الصيغة", "Custom wording"], ["دلالة أقل صراحة", "Less explicit"], ["دلالة أكثر صراحة", "More explicit"], ["لون صيغة الأداء", "Transmission color"], ["ألوان صيغ الأداء", "Transmission colors"], ["ألوان أنواع الروايات", "Report-type colors"], ["غير مسجل", "Not recorded"], ["لا توجد روابط مباشرة لهذا الراوي.", "No direct narrator links."], ["الشيخ", "Teacher"], ["التلميذ", "Student"], ["سمعت", "Heard (سمعت)"], ["حدثني", "Told me (حدثني)"], ["حدثنا", "Told us (حدثنا)"], ["أخبرني", "Informed me (أخبرني)"], ["أخبرنا", "Informed us (أخبرنا)"], ["قرأت على", "Read to (قرأت على)"], ["قرئ عليه وأنا أسمع", "Read to him while I listened"], ["أنبأني", "Reported to me (أنبأني)"], ["أنبأنا", "Reported to us (أنبأنا)"], ["عن", "From (عن)"], ["قال", "Said (قال)"], ["أجازني", "Authorized me (ijazah)"], ["كتب إلي", "Wrote to me"], ["وجدت", "I found (wijadah)"], ["تختلف صيغ الأداء للرابط بعد الدمج. وحّدها قبل الدمج.", "Transmission wordings would conflict after merging. Reconcile them first."], ["تعذّرت قراءة صيغ الأداء من ملف المشروع.", "Could not read transmission modes from the project."], ["اختر اللفظ من المصدر واضبط لون دلالته على التحمل. يُطبّق على الرابط المشترك بين الاسمين في جميع الطرق، ولا يثبت السماع أو صحة الحديث.", "Choose the wording from the source and adjust its reception-explicitness color. It applies to the shared link between these names across all paths and does not establish hearing or authenticity."], ["صيغ التحمل والأداء", "Modes of transmission"], ["افتح قسم صيغ التحمل والأداء في بطاقة أي راوٍ، واختر الصيغة لكل شيخ أو تلميذ مباشر مثل سمعت، حدثني، قرأت على، عن أو قال. اضبط لون الصيغة بالشريط أو أدخل نصاً مخصصاً. احفظ البطاقة لتظهر الألوان على الروابط.", "Open “Transmission modes” on any narrator card and choose the wording for each direct teacher or student, such as heard, told me, read to, from, or said. Adjust the color with the slider or enter custom wording. Save the card to show the link colors."], ["بدّل بين ألوان صيغ الأداء وألوان أنواع الروايات فوق الشجرة. في عرض الصيغ، تميّز أنماط الخطوط نوع الرواية، واللون الرمادي يعني عدم تسجيل الصيغة. تُظهر تلميحات الروابط اللفظ، ويظل التعارض الزمني بخط طويل متقطع. في وضع عمى الألوان يتحول التدرج إلى برتقالي–رمادي–أزرق.", "Switch between “Transmission colors” and “Report-type colors” above the graph. In transmission view, line patterns identify report types, gray means wording not recorded, and link tooltips show the wording. Chronology conflicts retain long dashes. In colorblind mode the gradient changes to orange–gray–blue."], ["هذه الألوان تصف صراحة اللفظ لا ثبوت اللقاء أو صحة الرواية، وتُحفظ الصيغة للرابط المشترك بين الشيخ والتلميذ لا لكل طريق على حدة.", "These colors describe the explicitness of wording, not established contact or authenticity; wording is saved for the shared teacher–student link, not separately for each path."], ["تدرج صيغ الأداء", "Transmission wording scale"]]) if(!en.has(key))en.set(key,value);
+for(const [key,value] of [["متن الحديث (اختياري)", "Matn (optional)"], ["مرجع مقارنة المتون", "Reference matn"], ["مؤشر اختلاف المتون", "Matn variant indicator"], ["تشابه الألفاظ", "Word similarity"], ["لم يُدخل متن", "No matn entered"], ["متن المرجع", "Reference matn"], ["متون الطرق", "Route matns"], ["أدخل متن الحديث لكل طريق في حقل متن الحديث (اختياري). اختر متن المرجع فوق الشجرة؛ يظهر تشابه الكلمات مع المرجع بجانب كل طريق وفي بطاقة آخر راوٍ. إذا انتهت طرق متعددة بالراوي نفسه يظهر نطاق النسب. يمكن إخفاء المؤشرات دون حذف النصوص.", "Enter the text for each path in the optional “Matn” field. Choose the reference matn above the graph; word similarity to that reference appears beside each path and on its terminal card. Shared terminal cards show the range of scores. Indicators can be hidden without deleting texts."], ["تُحسب النسبة من الكلمات المشتركة مع احتساب التكرار وإهمال التشكيل والترقيم وترتيب الكلمات؛ 100٪ لا تعني تطابق النص حرفياً ولا صحة الرواية أو عدمها.", "The percentage uses shared words, counting repetitions and ignoring diacritics, punctuation, and word order. 100% does not necessarily mean identical text, nor does the score establish authenticity."], ["تعذّرت قراءة متن الحديث من ملف المشروع.", "Could not read the matn from the project."]]) if(!en.has(key))en.set(key,value);
 function tr(text) {
  if(!english||typeof text!=='string')return text;
  if(en.has(text))return en.get(text);
@@ -1034,6 +1042,53 @@ function setColorblind(enabled) {
 const strengthColor = score => colorblind
   ? (score<=50?`hsl(29, ${Math.round(100-2*score)}%, 31%)`:`hsl(207, ${Math.round(2*(score-50))}%, 31%)`)
   : `hsl(${score*1.45}, 66%, 39%)`;
+// Presets are editable visual conventions, not judgments of isnad validity.
+const transmissionPresets=[['سمعت',100],['حدثني',95],['حدثنا',95],['قرأت على',95],['قرئ عليه وأنا أسمع',95],['أخبرني',90],['أخبرنا',90],['أنبأني',75],['أنبأنا',75],['كتب إلي',60],['أجازني',55],['عن',30],['قال',25],['وجدت',15]];
+const transmissionKey=(teacher,student)=>JSON.stringify([teacher,student]);
+const transmissionOf=(teacher,student)=> (project.transmissions??[]).find(t=>t.teacher===teacher&&t.student===student);
+const transmissionDash=kind=>kind==='mawquf'?' stroke-dasharray="10 3 2 3"':dashes[kind];
+const transmissionNeutral='#41464e';
+function transmissionPairs(routes,roles){
+ const pairs=new Map();
+ for(const route of routes){
+  const chain=sourceOrder(route.chain,roles);
+  for(let i=1;i<chain.length;i++){
+   const teacher=chain[i],student=chain[i-1];
+   if(!isAllahName(teacher)&&!isAllahName(student))pairs.set(transmissionKey(teacher,student),{teacher,student});
+  }
+ }
+ return pairs;
+}
+// Multiset Dice similarity: normalized tokens, including repetitions, not a semantic or authenticity assessment.
+function matnWords(matn=''){
+ return matn.normalize('NFKC').replace(/[\p{M}\u0640]/gu,'').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
+}
+function matnSimilarity(a,b){
+ const x=matnWords(a),y=matnWords(b);if(!x.length||!y.length)return null;
+ const counts=new Map();for(const word of x)counts.set(word,(counts.get(word)??0)+1);
+ let shared=0;for(const word of y){const n=counts.get(word)??0;if(n){shared++;counts.set(word,n-1);}}
+ return Math.round(200*shared/(x.length+y.length));
+}
+function matnReferenceIndex(){
+ const candidate=project.matnReference;
+ return Number.isInteger(candidate)&&matnWords(project.routes[candidate]?.matn).length?candidate:project.routes.findIndex(r=>matnWords(r.matn).length);
+}
+function matnScores(){
+ const reference=matnReferenceIndex();if(reference<0)return new Map();
+ return new Map(project.routes.flatMap((r,i)=>{const score=matnSimilarity(r.matn??'',project.routes[reference].matn);return score===null?[]:[[i,score]];}));
+}
+function matnTerminalBadges(entries){
+ const scores=matnScores(),groups=new Map();
+ if(project.matnIndicators===false)return groups;
+ for(const [index,route] of entries){
+  if(!scores.has(index))continue;
+  const terminal=sourceOrder(route.chain,project.narratorRoles).find(name=>!isAllahName(name));
+  if(!terminal)continue;
+  if(!groups.has(terminal))groups.set(terminal,[]);
+  groups.get(terminal).push({index,score:scores.get(index)});
+ }
+ return groups;
+}
 const assessmentOf = (name,assessments) => Object.hasOwn(assessments,name) ? assessments[name] : null;
 const assessmentPresets = [
   ['متروك',6,'abandoned'], ['ضعيف جدا',13,'very weak'], ['ضعيف',23,'weak'],
@@ -1209,16 +1264,28 @@ function validate(data) {
     }
     const narrationType = route.narrationType ?? '';
     if (!limited(narrationType,24) || (clean(narrationType) && !typedKind(narrationType))) throw new Error(typeError);
+    const matn=route.matn??"";
+    if(!limited(matn,20000))throw new Error("تعذّرت قراءة متن الحديث من ملف المشروع.");
     const chain = route.chain.map(clean);
     return {source:clean(route.source),narrationType:clean(narrationType),
-      kind:typedKind(narrationType) ?? classify(chain,narratorRoles),chain,note:clean(route.note)};
+      kind:typedKind(narrationType) ?? classify(chain,narratorRoles),chain,note:clean(route.note),matn:matn.trim()};
   });
   const marks=data.manualMadars??[];
   if(!Array.isArray(marks)||marks.length>12000||marks.some(name=>!limited(name,160)||!clean(name))) throw new Error('تعذّر قراءة المدارات المحددة يدوياً.');
   const names=new Set(routes.flatMap(route=>route.chain));
   const manualMadars=[...new Set(marks.map(clean))].filter(name=>names.has(name)&&!isAllahName(name)&&!isProphetName(name)&&narratorRole(name,narratorRoles)!=='prophet');
+  const rawTransmissions=data.transmissions??[];
+  if(!Array.isArray(rawTransmissions)||rawTransmissions.length>12000||rawTransmissions.some(t=>!t||!limited(t.teacher,160)||!clean(t.teacher)||!limited(t.student,160)||!clean(t.student)||!limited(t.label,80)||!clean(t.label)||!Number.isInteger(t.tone)||t.tone<0||t.tone>100))
+    throw new Error('تعذّرت قراءة صيغ الأداء من ملف المشروع.');
+  const pairs=transmissionPairs(routes,narratorRoles),transmissionMap=new Map();
+  for(const t of rawTransmissions){
+    const teacher=clean(t.teacher),student=clean(t.student),key=transmissionKey(teacher,student);
+    if(pairs.has(key))transmissionMap.set(key,{teacher,student,label:clean(t.label),tone:t.tone});
+  }
+  const transmissions=[...transmissionMap.values()];
+  const linkColorMode=data.linkColorMode==='report'?'report':data.linkColorMode==='transmission'||transmissions.length?'transmission':'report';
   buildGraph(routes.entries(),narratorRoles);
-  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments,narratorDates,manualMadars};
+  return {version:1,title:clean(data.title),routes,narratorRoles,narratorAssessments,narratorDates,manualMadars,transmissions,linkColorMode,matnIndicators:data.matnIndicators!==false,matnReference:Number.isInteger(data.matnReference)&&routes[data.matnReference]?.matn?data.matnReference:null};
 }
 
 function status(message='', error=false) {
@@ -1553,6 +1620,11 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
   const linkSpacing=Math.max(8,lineThickness+6);
   const graphColors=a11y.contrast?(colorblind?{connected:'#00487f',mawquf:'#773e00',mursal:'#492469',unknown:'#161616'}:{connected:'#104d3c',mawquf:'#244c86',mursal:'#793700',unknown:'#272727'}):colors;
   if (!nodes.size) return null;
+  const useTransmission=project.linkColorMode==='transmission'&&(project.transmissions??[]).length>0;
+  const linkColors=useTransmission?Object.fromEntries(Object.keys(labels).map(kind=>[kind,transmissionNeutral])):graphColors;
+  const linkDash=kind=>useTransmission?transmissionDash(kind):dashes[kind];
+  const transmissionMap=new Map((project.transmissions??[]).map(t=>[transmissionKey(t.teacher,t.student),t]));
+  const variantBadges=matnTerminalBadges(entries);
   const madar=calculateMadar(entries,project.narratorRoles);
   const highlights=madarHighlights(madar);
   const manualMarked=new Set(project.manualMadars??[]);
@@ -1588,8 +1660,13 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     node.manualMadar=manualMarked.has(node.name);
     node.madarText=node.manualMadar?[tr('★ مدار يدوي'),scoreText].filter(Boolean).join(' · '):scoreText;
     node.terminalText=terminals.has(node.name)?terminalCountLabel(terminals.get(node.name)):'';
-    node.width = Math.ceil(Math.max(112,node.terminalText?textWidth(node.terminalText,detailSize,true)+30:0,textWidth(node.name,nameSize,boldNames)+30,assessmentWidth,node.dateText?textWidth(node.dateText,detailSize)+30:0,node.madarText?textWidth(node.madarText,detailSize,true)+30:0,node.timelineNote?textWidth(node.timelineNote,detailSize,true)+30:0));
-    const details=[node.assessment,node.dateText,node.timelineNote,node.madarText,node.terminalText].filter(Boolean).length;
+    const variants=variantBadges.get(node.name)??[];
+    const scores=variants.map(v=>v.score);
+    const lo=Math.min(...scores),hi=Math.max(...scores);
+    node.matnText=scores.length?tr('تشابه الألفاظ')+': '+(lo===hi?lo+'%':lo+'–'+hi+'%')+(scores.length>1?' · '+scores.length:''):'';
+    node.matnTooltip=variants.map(v=>'#'+(v.index+1)+' '+v.score+'%').join(' · ');
+    node.width = Math.ceil(Math.max(112,node.terminalText?textWidth(node.terminalText,detailSize,true)+30:0,textWidth(node.name,nameSize,boldNames)+30,assessmentWidth,node.dateText?textWidth(node.dateText,detailSize)+30:0,node.madarText?textWidth(node.madarText,detailSize,true)+30:0,node.timelineNote?textWidth(node.timelineNote,detailSize,true)+30:0,node.matnText?textWidth(node.matnText,detailSize,true)+30:0));
+    const details=[node.assessment,node.dateText,node.timelineNote,node.madarText,node.terminalText,node.matnText].filter(Boolean).length;
     node.contentHeight=nameLine+details*detailLine;
     node.halfHeight=Math.ceil(Math.max(42,node.contentHeight+16)/2);
     add(node);
@@ -1614,7 +1691,8 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
   const terminalSpace=terminals.size?27:0;
   const hiddenSpace=hiddenCount?23:0;
   const chronologySpace=hasChronologyConflict?26:0;
-  const firstRowY=(hasStrengths?158:130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0)+hiddenSpace+chronologySpace-21+rowHalves[0];
+  const transmissionSpace=useTransmission?27:0;
+  const firstRowY=(hasStrengths?158:130)+(timeline?30:hasDates?12:0)+terminalSpace+(terminals.size?10:0)+hiddenSpace+chronologySpace+transmissionSpace-21+rowHalves[0];
   const rowYs=[firstRowY];
   for(const distance of rowDistances)rowYs.push(rowYs.at(-1)+distance);
   const shift = (width-left-layoutRight+axisSpace)/2;
@@ -1627,7 +1705,7 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
   const legend = Object.keys(labels).map((kind,index)=>{
     const x = width/2+200-index*145;
     return svgText(tr(labels[kind]),x-12,82,english?11:15)
-      + `<path d="M${x+43} 77 h32" stroke="${graphColors[kind]}" stroke-width="${Math.max(3,lineThickness)}"${dashes[kind]}/>`;
+      + `<path d="M${x+43} 77 h32" stroke="${linkColors[kind]}" stroke-width="${Math.max(3,lineThickness)}"${linkDash(kind)}/>`;
   }).join('');
   const terminalLegend=terminals.size?(
     svgText(tr('العلو'),width/2-125,111,12)+svgText(tr('النزول'),width/2+125,111,12)
@@ -1635,7 +1713,16 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     +`<rect x="${width/2-63}" y="99" width="126" height="13" rx="4" fill="url(#terminal-gradient)" stroke="#32678b"${colorblind?' stroke-dasharray="5 3"':''}/>`
   ):'';
   const terminalStops=[shortest,longest].map((n,i)=>`<stop offset="${100*i}%" stop-color="${terminalColor(n,shortest,longest)}"/>`).join('');
-  const markers = Object.entries(graphColors).map(([kind,color]) =>
+  const transmissionLegend=useTransmission?(()=>{
+    const y=(hasStrengths?140:112)+terminalSpace;
+    return svgText(tr('دلالة أقل صراحة'),width/2-150,y,12)+svgText(tr('دلالة أكثر صراحة'),width/2+102,y,12)
+      +'<rect x="'+(width/2-70)+'" y="'+(y-9)+'" width="90" height="7" rx="3" fill="url(#strength-gradient)"/>'
+      +svgText(tr('غير مسجل'),width/2+226,y,12)
+      +'<path d="M'+(width/2+166)+' '+(y-4)+' h19" stroke="'+transmissionNeutral+'" stroke-width="3"/>';
+  })():'';
+  const markerColors={...linkColors};
+  if(useTransmission)for(const t of transmissionMap.values())markerColors['transmission-'+t.tone]=strengthColor(t.tone);
+  const markers = Object.entries(markerColors).map(([kind,color]) =>
     `<marker id="arrow-${kind}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="${Math.max(7,lineThickness*2)}" markerHeight="${Math.max(7,lineThickness*2)}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`).join('');
   const links = [...edges.values()].map(edge => [...edge.types].map((kind,index) => {
     const offset = (index-(edge.types.size-1)/2)*linkSpacing;
@@ -1650,7 +1737,10 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     }
     const routeNumbers=edge.routes.filter(n=>project.routes[n-1].kind===kind);
     const warning=edge.chronologyConflict?' · '+tr('توفي الشيخ قبل ولادة التلميذ')+' ('+yearLabel(edge.from.dates.death)+' / '+yearLabel(edge.to.dates.birth)+')':'';
-    return `<path data-routes="${routeNumbers.join(' ')}"${edge.chronologyConflict?' data-chronology-conflict="true"':''} d="${path}" fill="none" stroke="${graphColors[kind]}" stroke-width="${lineThickness}"${edge.chronologyConflict?chronologyDash:dashes[kind]} marker-end="url(#arrow-${kind})"><title>${escaped(tr(labels[kind])+warning)} · ${routeNumbers.join(', ')}</title></path>`;
+    const t=transmissionMap.get(transmissionKey(edge.from.name,edge.to.name));
+    const marker=useTransmission&&t?'transmission-'+t.tone:kind;
+    const color=markerColors[marker],wording=t?tr('صيغة الأداء')+': '+tr(t.label)+' ('+t.tone+'/100)':tr('غير مسجل');
+    return `<path data-routes="${routeNumbers.join(' ')}"${edge.chronologyConflict?' data-chronology-conflict="true"':''} d="${path}" fill="none" stroke="${color}" stroke-width="${lineThickness}"${edge.chronologyConflict?chronologyDash:linkDash(kind)} marker-end="url(#arrow-${marker})"><title>${escaped(tr(labels[kind])+warning+((t||useTransmission)?' · '+wording:''))} · ${routeNumbers.join(', ')}</title></path>`;
   }).join('')).join('');
   const strengthStops = [0,25,50,75,100].map(score =>
     `<stop offset="${score}%" stop-color="${strengthColor(score)}"/>`).join('');
@@ -1661,7 +1751,7 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     : '';
   const axis=timeline ? (() => {
     const x=90, end=firstRowY+(rows.length-1)*rowStep;
-    let result=svgText(tr('محور هجري تقريبي · علامات للتواريخ المدخلة فقط'),width/2,(hasStrengths?140:112)+terminalSpace,13,{color:'#52665b'})
+    let result=svgText(tr('محور هجري تقريبي · علامات للتواريخ المدخلة فقط'),width/2,(hasStrengths?140:112)+terminalSpace+transmissionSpace,13,{color:'#52665b'})
       +`<path d="M${x} ${firstRowY} V${end}" stroke="#a6b8af" stroke-width="1.5" stroke-dasharray="4 5"/>`;
     // Only genuine, unshifted dates produce axis labels. No fabricated years on undated levels.
     for(const [rank,years] of timeline.anchors) {
@@ -1701,8 +1791,10 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
     const marked=terminal||high;
     const highlightAttrs=marked?` data-highlight="${terminal&&high?'both':terminal?'terminal':'madar'}" style="--highlight-fill:${fill};--highlight-stroke:${stroke}"`:'';
     const terminalBadge=terminal?svgText(node.terminalText,x,detailY,detailSize,{bold:true,color:'#18362e'}):'';
+    if(terminal)detailY+=detailLine;
+    const matnBadge=node.matnText?'<g><title>'+escaped(tr('مرجع مقارنة المتون')+' #'+(matnReferenceIndex()+1)+' · '+node.matnTooltip)+'</title>'+svgText(node.matnText,x,detailY,detailSize,{bold:true,color:'#18362e'})+'</g>':'';
     return `<g data-node="${index}"${timeline&&node.timelineStatus?` data-timeline-status="${node.timelineStatus}"`: ''} data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${cardTop}" width="${node.width}" height="${node.halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${node.manualMadar||terminal&&high?2.8:1.6}"`:''}/>`
-      + svgText(node.name,x,nameY,nameSize,{bold:boldNames}) + strengthBadge + dates + timelineNote + madarBadge + terminalBadge + '</g>';
+      + svgText(node.name,x,nameY,nameSize,{bold:boldNames}) + strengthBadge + dates + timelineNote + madarBadge + terminalBadge + matnBadge + '</g>';
   }).join('');
   const height = rowYs.at(-1)+rowHalves.at(-1)+32;
   const hiddenLegend=hiddenCount?svgText(hiddenDrawingLabel(hiddenCount),width/2,firstRowY-rowHalves[0]-13,12,{color:'#52665b',bold:true}):'';
@@ -1713,7 +1805,7 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0,preserveOrder=fal
       +svgText(label,width/2+27,y,13,{color:'#52665b',bold:true});
   })():'';
   const base = `<defs>${markers}<linearGradient id="strength-gradient">${strengthStops}</linearGradient><linearGradient id="terminal-gradient">${terminalStops}</linearGradient></defs>`
-    + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + chronologyLegend + hiddenLegend + axis + links + boxes;
+    + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + transmissionLegend + chronologyLegend + hiddenLegend + axis + links + boxes;
   function svg() {
     const h = height;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="${a11y.contrast?'#fff':'#f9faf4'}"/>${base}</svg>`;
@@ -1919,6 +2011,18 @@ function render(refineLayout=false,preserveFontLayout=false) {
     }
   }
   $('zoom').disabled = $('recalculateLayout').disabled = !drawing;
+  const ref=matnReferenceIndex(),scores=matnScores();
+  $('matnOptions').hidden=ref<0;
+  $('matnIndicators').checked=project.matnIndicators!==false;
+  $('matnReference').replaceChildren(...entries.filter(([i])=>scores.has(i)).map(([i,r])=>new Option((i+1)+'. '+r.source,i)));
+  if(ref>=0)$('matnReference').value=String(ref);
+  const hasTransmissions=(project.transmissions??[]).length>0;
+  const showTransmissions=hasTransmissions&&project.linkColorMode==='transmission';
+  $('transmissionToggle').hidden=!hasTransmissions;
+  $('transmissionToggle').setAttribute('aria-pressed',String(showTransmissions));
+  $('transmissionToggle').textContent=tr(showTransmissions?'ألوان أنواع الروايات':'ألوان صيغ الأداء');
+  $('transmissionLegend').hidden=!showTransmissions;
+  $('reportLegend').classList.toggle('transmission-view',showTransmissions);
   $('timelineToggle').hidden=!drawing?.hasDates;
   $('timelineToggle').textContent=tr(drawing?.timeline?'عرض مضغوط':'عرض زمني');
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
@@ -1980,6 +2084,13 @@ function render(refineLayout=false,preserveFontLayout=false) {
     heading.append(title,controls);
     const sequence = element('p',route.chain.map(name=>'\u2068'+name+'\u2069').join(' · '));
     card.append(heading,sequence);
+    if(route.matn){
+      const details=element('details','','matn-route-info'),summary=element('summary',tr('متن الحديث (اختياري)'));
+      if(project.matnIndicators!==false&&scores.has(index)){
+        const badge=element('span',index===ref?tr('متن المرجع'):' '+scores.get(index)+'%','matn-badge');summary.append(' ',badge);
+      }
+      const body=element('p',route.matn);body.dir='auto';details.append(summary,body);card.append(details);
+    }
     if (route.note) {
       const note = element('p',route.note,'muted');
       note.dir = 'auto';
@@ -1991,6 +2102,8 @@ function render(refineLayout=false,preserveFontLayout=false) {
     actions.append(isolate,action(tr('تعديل'),()=>editRoute(index)),action(tr('حذف'),()=>{
       if (!confirm(tr('حذف الطريق من المشروع؟'))) return;
       project.routes.splice(index,1);
+      if(project.matnReference===index)project.matnReference=null;else if(project.matnReference>index)project.matnReference--;
+      project=validate(project);
       shiftSelectionAfterDeletion(index);
       resetForm();
       render();
@@ -2005,6 +2118,7 @@ function render(refineLayout=false,preserveFontLayout=false) {
 function resetForm() {
   editing = null;
   $('routeForm').reset();
+  $('routeMatnDetails').open=false;
   $('narrationType').setCustomValidity('');
   $('formTitle').textContent = tr('إضافة طريق');
   $('submitRoute').textContent = tr('أضف الطريق');
@@ -2018,6 +2132,8 @@ function editRoute(index) {
   $('source').value = route.source;
   $('chain').value = route.chain.join('\n');
   $('note').value = route.note;
+  $('routeMatn').value=route.matn??'';
+  $('routeMatnDetails').open=!!route.matn;
   $('formTitle').textContent = tr('تعديل الطريق '+(index+1));
   $('submitRoute').textContent = tr('حفظ الطريق');
   $('cancelRoute').hidden = false;
@@ -2033,6 +2149,53 @@ function updateNodeFields() {
   $('propheticSourceChoice').hidden = isAllah;
   $('nodeDates').hidden=isAllah;
   $('manualMadarChoice').hidden = $('nodeGeneration').hidden = $('nodeAssessmentFields').hidden = isAllah || sourceChoice.checked;
+}
+let transmissionEditors=[];
+function openTransmissionEditor(name){
+ const root=$('transmissionRows');root.replaceChildren();transmissionEditors=[];
+ const pairs=[...transmissionPairs(project.routes,project.narratorRoles).values()].filter(t=>t.teacher===name||t.student===name);
+ $('nodeTransmission').hidden=!pairs.length;
+ $('nodeTransmission').open=pairs.some(t=>transmissionOf(t.teacher,t.student));
+ for(const pair of pairs){
+  const existing=transmissionOf(pair.teacher,pair.student),row=element('div','','transmission-row');
+  const heading=element('div','','transmission-pair');
+  const teacher=element('span',tr('الشيخ')+': '+pair.teacher),student=element('span',tr('التلميذ')+': '+pair.student);
+  teacher.dir=student.dir='auto';heading.append(teacher,element('span','·'),student);
+  const id='transmission-mode-'+transmissionEditors.length,select=element('select','');
+  select.id=id;select.add(new Option(tr('بلا صيغة'),''));for(const [label] of transmissionPresets)select.add(new Option(tr(label),label));select.add(new Option(tr('صيغة مخصصة…'),'custom'));
+  const label=element('label',tr('صيغة الأداء'));label.htmlFor=id;
+  const customWrap=element('div',''),custom=element('input',''),customLabel=element('label',tr('نص الصيغة'));
+  custom.type='text';custom.maxLength=80;custom.dir='auto';custom.id=id+'-custom';customLabel.htmlFor=custom.id;customWrap.append(customLabel,custom);
+  const details=element('div',''),scale=element('div','','strength-scale');scale.dir='ltr';
+  const range=element('input','');range.type='range';range.min='0';range.max='100';range.step='1';range.id=id+'-tone';
+  const rangeLabel=element('label',tr('لون صيغة الأداء'));rangeLabel.htmlFor=range.id;
+  scale.append(element('span',tr('دلالة أقل صراحة')),range,element('span',tr('دلالة أكثر صراحة')));
+  const preview=element('div','','transmission-preview'),swatch=element('span','','transmission-swatch'),value=element('span','');swatch.setAttribute('aria-hidden','true');preview.append(swatch,value);
+  details.append(rangeLabel,scale,preview);
+  row.append(heading,label,select,customWrap,details);root.append(row);
+  select.value=existing?(transmissionPresets.some(([l])=>l===existing.label)?existing.label:'custom'):'';
+  custom.value=select.value==='custom'?existing.label:'';
+  range.value=existing?.tone??50;
+  const refresh=()=>{customWrap.hidden=select.value!=='custom';details.hidden=!select.value;custom.required=select.value==='custom';swatch.style.backgroundColor=strengthColor(range.valueAsNumber);value.textContent=(select.value==='custom'?clean(custom.value):tr(select.value))+' · '+range.value+' / 100';};
+  select.onchange=()=>{range.value=transmissionPresets.find(([l])=>l===select.value)?.[1]??50;refresh();};range.oninput=custom.oninput=refresh;refresh();
+  transmissionEditors.push({pair,select,custom,range});
+ }
+}
+function editedTransmissions(oldName,newName){
+ const editedKeys=new Set(transmissionEditors.map(({pair})=>transmissionKey(pair.teacher,pair.student)));
+ const items=(project.transmissions??[]).filter(t=>!editedKeys.has(transmissionKey(t.teacher,t.student)));
+ for(const {pair,select,custom,range} of transmissionEditors){
+  const label=select.value==='custom'?clean(custom.value):select.value;
+  if(label)items.push({...pair,label,tone:range.valueAsNumber});
+ }
+ const mapped=new Map();
+ for(const t of items){
+  const teacher=t.teacher===oldName?newName:t.teacher,student=t.student===oldName?newName:t.student,key=transmissionKey(teacher,student);
+  const prior=mapped.get(key);
+  if(prior&&(prior.label!==t.label||prior.tone!==t.tone))throw new Error('تختلف صيغ الأداء للرابط بعد الدمج. وحّدها قبل الدمج.');
+  mapped.set(key,{...t,teacher,student});
+ }
+ return [...mapped.values()];
 }
 function openNode(name) {
   selectedName = name;
@@ -2068,6 +2231,7 @@ function openNode(name) {
   $('birthYear').value=dates?.birth??'';
   $('deathYear').value=dates?.death??'';
   $('nodeDates').open=!!dates;
+  openTransmissionEditor(name);
   $('assessmentTone').value = assessment?.tone ?? 50;
   updateToneLabel();
   $('mergeNode').checked = false;
@@ -2416,7 +2580,7 @@ $('routeForm').onsubmit = event => {
     return;
   }
   try {
-    const route = {source:$('source').value,narrationType,note:$('note').value,
+    const route = {source:$('source').value,narrationType,note:$('note').value,matn:$('routeMatn').value,
       chain:$('chain').value.split(/\r?\n/u).map(clean).filter(Boolean)};
     const routes = [...project.routes];
     routes[editing ?? routes.length] = route;
@@ -2469,7 +2633,9 @@ $('nodeForm').onsubmit = event => {
     const manualMadars=new Set(project.manualMadars??[]);
     manualMadars.delete(selectedName);
     if($('markMadar').checked&&!isAllah&&!isProphet) manualMadars.add(name);
-    project = validate({...project,routes,narratorRoles,narratorAssessments,narratorDates,manualMadars:[...manualMadars]});
+    const transmissions=editedTransmissions(selectedName,name);
+    const linkColorMode=transmissions.length&&!(project.transmissions??[]).length?'transmission':project.linkColorMode;
+    project = validate({...project,routes,narratorRoles,narratorAssessments,narratorDates,manualMadars:[...manualMadars],transmissions,linkColorMode});
     if(name!==selectedName && hiddenNodes.delete(selectedName)) hiddenNodes.add(name);
     if (editing!==null) {
       $('chain').value = $('chain').value.split(/\r?\n/u).map(old=>clean(old)===selectedName?name:old).join('\n');
@@ -2852,6 +3018,9 @@ $('languageToggle').onclick=()=>{
   $('submitRoute').textContent=tr(editing===null?'أضف الطريق':'حفظ الطريق');
   $('zoom').textContent=tr($('graph').classList.contains('fit')?'الحجم الفعلي':'ملاءمة العرض');
 };
+$('matnIndicators').onchange=()=>{project.matnIndicators=$('matnIndicators').checked;render();persist();};
+$('matnReference').onchange=()=>{project.matnReference=Number($('matnReference').value);render();persist();};
+$('transmissionToggle').onclick=()=>{project.linkColorMode=project.linkColorMode==='transmission'?'report':'transmission';render();persist();};
 $('colorblindToggle').onclick=()=>{
   setColorblind(!colorblind);if(!tourSession)try{localStorage.setItem(colorblindKey,String(colorblind));}catch{}render();
 };
@@ -3031,7 +3200,7 @@ function startTour(){
    syncHelpPage(false);
  }
  const graph=$('graph');
- const draft=Object.fromEntries(['projectTitle','source','chain','note','narrationType'].map(id=>[id,$(id).value]));
+ const draft=Object.fromEntries(['projectTitle','source','chain','note','narrationType','routeMatn'].map(id=>[id,$(id).value]));
  tourSession={step:0,original:{project,editing,selectedName,selectedRoutes:selectedRoutes===null?null:new Set(selectedRoutes),hidden:[...hiddenNodes],timelineEnabled,madarEnabled,graphZoom,fit:graph.classList.contains('fit'),a11y:{...a11y},colorblind,drawing,draft,sharedNotice:$('sharedNotice').hidden,scroll:window.scrollY,graphLeft:graph.scrollLeft,graphTop:graph.scrollTop,status:$('status').textContent,statusError:$('status').classList.contains('error')}};
  $('sharedNotice').hidden=true;
  timelineEnabled=true;madarEnabled=false;graphZoom=1;graph.classList.add('fit');
