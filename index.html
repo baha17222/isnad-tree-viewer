@@ -367,7 +367,7 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 <p>يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.</p>
 <p>اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.</p>
 <p>يتطلب الحفظ المباشر متصفحاً يدعم الوصول للملفات مثل Chrome أو Edge وإذن الكتابة. قد تحتاج إلى إعادة منح الإذن بعد إعادة التحميل. إذا تغيّر ملف العمل خارج البرنامج فأعد فتحه أو احفظ ملفاً آخر لتجنب فقدان التعديلات.</p>
-<p>اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن التصدير الطرق والمصادر والملاحظات الخاصة بالعرض الحالي.</p>
+<p>اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن تصدير الصور الشجرة المعروضة فقط دون قائمة الطرق والمصادر والملاحظات.</p>
 <p>اضغط مشاركة الشجرة لإنشاء رابط يحتوي على نسخة من المشروع والطرق المحددة وإعدادات العرض. انسخ الرابط وأرسله؛ يفتح المستلم الشجرة مباشرة. لا تُرفع البيانات إلى خادم، لكن أي شخص لديه الرابط يمكنه قراءة المشروع كاملاً. لا تغيّر الشجرة المشتركة مشروع المستلم المحلي، ويمكنه تنزيل نسخة JSON لحفظ تعديلاته. قد تكون الروابط الطويلة غير مناسبة لبعض تطبيقات المراسلة.</p>
 <p>لإنشاء رابط أقصر، اضغط إنشاء رابط قصير. يستخدم هذا الخيار خدمة is.gd الخارجية ويرسل إليها الرابط الكامل بما فيه بيانات المشروع. يمكنك دائماً استخدام الرابط الكامل دون هذه الخدمة.</p>
 </section>
@@ -510,7 +510,7 @@ const en=new Map([
 ["يحتفظ البرنامج تلقائياً بنسخة من المشروع في المتصفح بعد التعديلات المحفوظة. تبقى هذه النسخة على الجهاز نفسه؛ قد تضيع إذا حذفت بيانات المتصفح أو غيّرت الجهاز، لذا نزّل نسخة JSON احتياطية.", "The app keeps a browser-local copy after committed edits. This copy stays on the same device; clearing browser data or switching devices may lose it, so download a JSON backup."],
 ["اضغط فتح مشروع لاختيار ملف JSON موجود. اضغط حفظ نسخة العمل لاختيار ملف إذا لم يكن هناك ملف مرتبط، أو لتحديث الملف نفسه عند وجوده. شغّل الحفظ التلقائي لتُكتب التعديلات المحفوظة إلى ملف العمل نفسه دون تنزيل ملفات جديدة. أوقفه إذا أردت الحفظ يدوياً فقط.", "Click Open project to choose an existing JSON file. Click Save working copy to select a file if none is linked, or update the same file if one is linked. Turn on Autosave to write committed edits to that file without new downloads. Turn it off to save manually."],
 ["يتطلب الحفظ المباشر متصفحاً يدعم الوصول للملفات مثل Chrome أو Edge وإذن الكتابة. قد تحتاج إلى إعادة منح الإذن بعد إعادة التحميل. إذا تغيّر ملف العمل خارج البرنامج فأعد فتحه أو احفظ ملفاً آخر لتجنب فقدان التعديلات.", "Direct file saving requires a browser with file access support, such as Chrome or Edge, and write permission. You may need to grant permission again after reloading. If the working file changes outside the app, reopen it or save another file to avoid overwriting changes."],
-["اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن التصدير الطرق والمصادر والملاحظات الخاصة بالعرض الحالي.", "Choose Download JSON copy for an editable backup. Export the currently displayed graph as SVG for scalable graphics or PNG for an image. Exports include the paths, sources and notes for the current view."],
+["اختر تنزيل نسخة JSON لعمل نسخة احتياطية قابلة للتحرير. صدّر الشجرة المعروضة حالياً بصيغة SVG لتكبيرها دون فقد الجودة، أو PNG كصورة. يتضمن تصدير الصور الشجرة المعروضة فقط دون قائمة الطرق والمصادر والملاحظات.", "Choose Download JSON copy for an editable backup. Export the currently displayed graph as SVG for scalable graphics or PNG for an image. Image exports include only the displayed tree, without the path list, sources or notes."],
 ["حل المشكلات والحدود", "Troubleshooting and limits"],
 ["إذا ظهر راوٍ مرتين بسبب اختلاف الاسم أو الكنية فراجع هويته وادمج الاسمين عند التأكد. إذا ظهر خطأ حلقة في الإسناد فراجع ترتيب الرواة أو ميّز أسماء الأشخاص المختلفين.", "If a narrator appears twice because of spelling or kunya variants, verify their identity before merging. If a chain-cycle error appears, check chain direction or distinguish namesakes."],
 ["يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في الطريق الواحد. للحفاظ على سهولة القراءة، اعرض مجموعة طرق أصغر عند ازدحام الشجرة.", "A project supports up to 200 paths, with 2–60 names per path. For readability in a crowded tree, show a smaller subset of paths."],
@@ -1228,10 +1228,6 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
   const gap = 18, padding = 30, halfHeight=(hasDates?32:21)+((madarEnabled||hasManual)?11:0)+(terminals.size?10:0), rowStep=(hasDates?88:68)+((madarEnabled||hasManual)?22:0)+(terminals.size?20:0), axisSpace=timeline?108:0;
   const {left,right:layoutRight,layout} = compactRows(rows,edges,gap,rowStep,halfHeight,previousLayout);
   const heading = entries.length===1 ? entries[0][1].source : project.title || tr('شجرة الإسناد');
-  const sources = entries.map(([i,r]) => ({
-    heading:`${i+1}. ${r.source} · ${routeLabel(r)}`,
-    chain:r.chain, note:r.note, kind:r.kind
-  }));
   const width = Math.ceil(Math.max(620,textWidth(heading,26,true)+60,layoutRight-left+2*padding+axisSpace));
   const terminalSpace=terminals.size?27:0;
   const hiddenSpace=hiddenCount?23:0;
@@ -1312,40 +1308,13 @@ function makeDrawing(entries,previousLayout=null,hiddenCount=0) {
     return `<g data-node="${index}" data-routes="${[...node.routes].join(' ')}"${highlightAttrs}><rect x="${x-node.width/2}" y="${y-halfHeight}" width="${node.width}" height="${halfHeight*2}" rx="9" fill="${fill}" stroke="${stroke}"${colorblind&&terminal?' stroke-dasharray="6 3"':''}${marked?` stroke-width="${node.manualMadar||terminal&&high?2.8:1.6}"`:''}/>`
       + svgText(node.name,x,nameY,17,{bold:true}) + strengthBadge + dates + madarBadge + terminalBadge + '</g>';
   }).join('');
-  const graphHeight = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
-  let y = graphHeight+34;
-  const right = width-padding;
-  let bibliography = `<path d="M${padding} ${graphHeight} H${right}" stroke="#bdccbc"/>`
-    + svgText(tr('الطرق والمصادر'),right,y,20,{anchor:english?'end':'start',bold:true});
-
-  function addWrapped(words,size,color) {
-    let line = '';
-    for (const word of words) {
-      const next = line ? line+' '+word : word;
-      if (line && textWidth(next,size)>width-2*padding) {
-        y+=24;
-        bibliography += svgText(line,right,y,size,{anchor:/\p{Script=Arabic}/u.test(line)?'start':'end',color});
-        line = word;
-      } else line = next;
-    }
-    if (line) {
-      y+=24;
-      bibliography += svgText(line,right,y,size,{anchor:/\p{Script=Arabic}/u.test(line)?'start':'end',color});
-    }
-  }
-  for (const source of sources) {
-    y+=12;
-    addWrapped(source.heading.split(' '),16,colors[source.kind]);
-    addWrapped(source.chain.join(' · ').split(' '),15,'#18362e');
-    if (source.note) addWrapped(source.note.split(' '),14,'#52665b');
-  }
-  const height = y+30;
+  const height = firstRowY+(rows.length-1)*rowStep+halfHeight+32;
   const hiddenLegend=hiddenCount?svgText(hiddenDrawingLabel(hiddenCount),width/2,firstRowY-halfHeight-13,12,{color:'#52665b',bold:true}):'';
   const base = `<defs>${markers}<linearGradient id="strength-gradient">${strengthStops}</linearGradient><linearGradient id="terminal-gradient">${terminalStops}</linearGradient></defs>`
     + svgText(heading,width/2,47,26,{bold:true}) + legend + terminalLegend + strengthLegend + hiddenLegend + axis + links + boxes;
-  function svg(includeSources) {
-    const h = includeSources ? height : graphHeight;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}${includeSources?bibliography:''}</svg>`;
+  function svg() {
+    const h = height;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${h}" viewBox="0 0 ${width} ${h}" font-family="${font}"><title>${escaped(heading)}</title><rect width="100%" height="100%" rx="10" fill="#f9faf4"/>${base}</svg>`;
   }
   return {svg,width,height,layout,madar,terminals,hasDates,timeline:!!timeline,names:orderedNodes.map(node => node.name)};
 }
@@ -1553,7 +1522,7 @@ function render(refineLayout=false) {
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
   clearPathHighlights=()=>{};
   $('graph').onpointerleave=null;
-  $('graph').innerHTML = drawing?.svg(false) ?? '';
+  $('graph').innerHTML = drawing?.svg() ?? '';
   applyGraphZoom();
   renderMadar();
   if (drawing) {
@@ -2088,7 +2057,7 @@ function download(blob,extension) {
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
-const svgBlob = drawing => new Blob([drawing.svg(true)],{type:'image/svg+xml;charset=utf-8'});
+const svgBlob = drawing => new Blob([drawing.svg()],{type:'image/svg+xml;charset=utf-8'});
 $('saveCopy').onclick=()=>download(new Blob([projectJSON()],{type:'application/json'}),'json');
 $('saveProject').onclick=()=>withFilePicker(async()=>{
   if(!working||working.blocked){await createWorking(false);return;}
