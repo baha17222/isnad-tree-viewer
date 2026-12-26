@@ -162,7 +162,6 @@ body.colorblind .route.path-related{background:#e5efff;box-shadow:inset 3px 0 #0
 .madar-table button{padding:.2rem .35rem;text-align:right;border:0;background:transparent;text-decoration:underline}
 .madar-table td:last-child{font-weight:bold;color:#6b4a2b}
 .madar-node-stats{margin:.65rem 0;padding:.6rem .7rem;border-radius:8px;background:#f4ebdc;color:#6b4a2b;font-size:.85rem;line-height:1.7}
-#madarToggle[aria-pressed="true"]{background:#f4ebdc;color:#6b4a2b;border-color:#b49a75}
 .graph [data-routes]{transition:opacity .12s ease}
 .graph [data-routes].path-muted{opacity:.17}
 .graph path[data-routes].path-related{stroke-width:var(--highlight-link-width,3.7)}
@@ -265,7 +264,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="madarToggle" aria-pressed="false" aria-controls="madarPanel">مؤشر المدار</button><button id="transmissionToggle" type="button" aria-pressed="false" hidden>ألوان صيغ الأداء</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إعدادات العرض</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="narratorFontSize">حجم خط الرواة</label><input id="narratorFontSize" type="range" min="14" max="40" step="1" value="17"><output id="narratorFontValue" for="narratorFontSize" aria-live="polite">17 px</output></div><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="transmissionToggle" type="button" aria-pressed="false" hidden>ألوان صيغ الأداء</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إعدادات العرض</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="narratorFontSize">حجم خط الرواة</label><input id="narratorFontSize" type="range" min="14" max="40" step="1" value="17"><output id="narratorFontValue" for="narratorFontSize" aria-live="polite">17 px</output></div><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
       </div>
       <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
@@ -282,13 +281,15 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
       <div class="matn-controls"><div><label for="matnReference">مرجع مقارنة المتون</label><select id="matnReference" dir="auto"></select></div><form id="matnFilterForm" class="matn-filter-form"><div><label for="matnPhrase">عبارة المتن</label><input id="matnPhrase" dir="auto" maxlength="20000"></div><div><label for="matnFilterMode">نوع المطابقة</label><select id="matnFilterMode"><option value="contains">يحتوي على العبارة</option><option value="excludes">لا يحتوي على العبارة</option><option value="exact">مطابقة المتن كاملاً</option></select></div><button type="submit" class="primary">تطبيق المرشح</button><button type="button" id="clearMatnFilter">إزالة المرشح</button></form></div>
       <small>تجاهل التشكيل وعلامات الترقيم عند مطابقة الكلمات بالترتيب.</small><p id="matnFilterStatus" class="muted matn-filter-status" role="status"></p>
       <div id="matnVariantTable" class="matn-table-wrap"></div></details>
-      <div id="transmissionLegend" class="transmission-legend" hidden><span>دلالة أقل صراحة</span><span class="transmission-gradient" aria-hidden="true"></span><span>دلالة أكثر صراحة</span><span class="transmission-unrecorded">غير مسجل</span></div>
-      <section id="madarPanel" class="madar-panel" hidden aria-labelledby="madarHeading">
-        <h3 id="madarHeading">مؤشر المدار</h3>
+      <details id="madarPanel" class="matn-options date-details" hidden>
+        <summary id="madarToggle">مؤشر المدار</summary>
+        <div class="madar-panel">
         <p id="madarSummary" class="muted"></p>
         <small>المؤشر = 100 × نسبة الأسانيد المميزة المارة بالراوي × (1 − 1 ÷ عدد تلاميذه المباشرين). من له تلميذ واحد أو لا تلميذ له يحصل على صفر. تُستبعد الأسانيد المتطابقة من العد. هذا مقياس وصفي للطرق المعروضة، وليس حكما على صحة الرواية أو استقلال الطرق تاريخيا.</small>
         <div id="madarRanking" class="madar-table-wrap"></div>
-      </section>
+        </div>
+      </details>
+      <div id="transmissionLegend" class="transmission-legend" hidden><span>دلالة أقل صراحة</span><span class="transmission-gradient" aria-hidden="true"></span><span>دلالة أكثر صراحة</span><span class="transmission-unrecorded">غير مسجل</span></div>
       <p id="status" class="message" role="status"></p>
     </div>
     <div id="fullscreenExitBar" hidden><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="fullscreenFontSize">حجم خط الرواة</label><input id="fullscreenFontSize" type="range" min="14" max="40" step="1" value="17"><output id="fullscreenFontValue" for="fullscreenFontSize" aria-live="polite">17 px</output></div><button id="fullscreenMagnifierToggle" type="button" aria-pressed="false" aria-controls="graphMagnifier"><span>عدسة مكبرة</span> <span dir="ltr">4×</span></button><button id="fullscreenExit" type="button"><span>إنهاء ملء الشاشة</span><kbd>Esc</kbd></button></div>
@@ -1994,11 +1995,10 @@ function bindPathHighlights(graph,list) {
 }
 function renderMadar() {
   const panel=$('madarPanel'), ranking=$('madarRanking');
-  $('madarToggle').disabled=!drawing;
-  $('madarToggle').setAttribute('aria-pressed',String(madarEnabled));
-  panel.hidden=!madarEnabled||!drawing;
+  panel.hidden=!drawing;
+  panel.open=madarEnabled;
   ranking.replaceChildren();
-  if(panel.hidden) return;
+  if(panel.hidden||!madarEnabled) return;
   const {stats,total}=drawing.madar;
   $('madarSummary').textContent=tr(`حسب ${total} إسناد مميز من الطرق المعروضة.`);
   const ranked=[...stats.values()].filter(s=>s.students.size>1||(project.manualMadars??[]).includes(s.name)).sort((a,b)=>b.score-a.score||b.chains-a.chains||b.students.size-a.students.size||a.name.localeCompare(b.name,'ar'));
@@ -2415,7 +2415,7 @@ $('recalculateLayout').onclick=()=>{
     ? 'أُعيد ترتيب الشجرة لتقليل طول الروابط وتقاطعها.'
     : 'أُعيد الحساب؛ الترتيب الحالي هو الأفضل بين الحلول المجربة.');
 };
-$('madarToggle').onclick=()=>{madarEnabled=!madarEnabled;render();};
+$('madarToggle').onclick=event=>{event.preventDefault();if(!drawing)return;madarEnabled=!madarEnabled;render();};
 function syncViewerButtons(){
   syncNarratorFont();
   for(const id of ['magnifierToggle','fullscreenMagnifierToggle']){
