@@ -2174,6 +2174,17 @@ function applyClusterPhrase(term){
  $('matnOptions').open=true;
  $('matnPhrase').focus({preventScroll:true});
 }
+// Arabic counted nouns in the cluster summary, selector and plot tooltips.
+function clusterCount(n,one,two,plural,accusative,singular,enOne,enPlural){
+ if(english)return n+' '+(n===1?enOne:enPlural);
+ if(n===1)return one;
+ if(n===2)return two;
+ const tail=n%100;
+ return n+' '+(n===0||tail>=3&&tail<=10?plural:tail>=11?accusative:singular);
+}
+const clusterPathCount=n=>clusterCount(n,'طريق واحد','طريقان','طرق','طريقًا','طريق','path','paths');
+const clusterGroupCount=n=>clusterCount(n,'مجموعة واحدة','مجموعتان','مجموعات','مجموعةً','مجموعة','cluster','clusters');
+const clusterWordingCount=n=>clusterCount(n,'لفظ مميز واحد','لفظان مميزان','ألفاظ مميزة','لفظًا مميزًا','لفظ مميز','distinct wording','distinct wordings');
 function clusterButton(label,callback,disabled=false){
  const b=action(tr(label),callback);b.type='button';b.disabled=disabled;return b;
 }
@@ -2245,7 +2256,7 @@ function drawMatnClusterPlot(data,clusters,selected,choose){
   const color=palette[i%palette.length],isSelected=i===selected,opacity=selected!==null&&!isSelected ? .48 : 1;
   const el=clusterPlotEllipse(c.members.map(j=>points[j]));
   const ellipse=make('ellipse',{cx:el.cx,cy:el.cy,rx:el.rx,ry:el.ry,transform:'rotate('+el.rotation+' '+el.cx+' '+el.cy+')',fill:color,'fill-opacity':isSelected ? .2 : .095,stroke:color,'stroke-width':isSelected?3:1.5,'stroke-opacity':opacity,'stroke-dasharray':colorblind||i>=palette.length?(i%3===0?'none':i%3===1?'6 3':'2 3'):'none',class:'cluster-plot-target'});
-  ellipse.append(make('title',{},tr('مجموعة')+' '+(i+1)+' · '+c.indices.length+' '+(english?'paths':'طريق')));
+  ellipse.append(make('title',{},tr('مجموعة')+' '+(i+1)+' · '+clusterPathCount(c.indices.length)));
   ellipse.addEventListener('click',()=>choose(i));hulls.append(ellipse);
   for(const j of c.members){
    const [x,y]=points[j],doc=data.docs[j],r=Math.min(9,4.5+Math.log2(doc.indices.length));
@@ -2275,14 +2286,14 @@ function renderMatnClusters(entries,ref){
  if(clusterCache.threshold!==threshold){clusterCache.clusters=matnClustersAt(clusterCache.data,threshold);clusterCache.threshold=threshold;clusterCache.selected=null;}
  const {data,clusters}=clusterCache;
  const recorded=data.docs.reduce((n,d)=>n+d.indices.length,0);
- $('clusterSummary').textContent=english?clusters.length+' clusters · '+recorded+' recorded routes · '+data.docs.length+' distinct normalized wordings · '+(entries.length-recorded)+' without matn':clusters.length+' مجموعة · '+recorded+' طريقا بمتن · '+data.docs.length+' لفظا مميزا بعد التطبيع · '+(entries.length-recorded)+' بلا متن';
+ $('clusterSummary').textContent=clusterGroupCount(clusters.length)+' · '+clusterPathCount(recorded)+(english?' with matn':' بمتن')+' · '+clusterWordingCount(data.docs.length)+(english?' after normalization':' بعد التطبيع')+' · '+clusterPathCount(entries.length-recorded)+(english?' without matn':' بلا متن');
  const matrixOpen=results.querySelector('.cluster-matrix')?.open??false;
  results.replaceChildren();if(!clusters.length)return;
  const grid=element('div','','cluster-grid');
  const selected=clusterCache.selected??null;
  const controls=element('div','','cluster-plot-controls'),label=element('label',tr('اختر مجموعة')),chooser=element('select','');
  chooser.id='clusterPlotSelect';label.htmlFor=chooser.id;
- chooser.add(new Option(tr('كل المجموعات'),''));clusters.forEach((c,i)=>chooser.add(new Option(tr('مجموعة')+' '+(i+1)+' · '+c.indices.length+' '+(english?'paths':'طريق'),String(i))));
+ chooser.add(new Option(tr('كل المجموعات'),''));clusters.forEach((c,i)=>chooser.add(new Option(tr('مجموعة')+' '+(i+1)+' · '+clusterPathCount(c.indices.length),String(i))));
  chooser.value=selected===null?'':String(selected);
  function choose(i){clusterCache.selected=i;renderMatnClusters(entries,ref);$('clusterPlotSelect')?.focus({preventScroll:true});}
  chooser.onchange=()=>choose(chooser.value===''?null:Number(chooser.value));
@@ -2292,7 +2303,7 @@ function renderMatnClusters(entries,ref){
   if(i!==selected)continue;
   const card=element('article','','cluster-card'),title=element('h3',tr('مجموعة')+' '+(i+1));title.id='matn-cluster-title-'+i;title.tabIndex=-1;
   const eligible=c.indices.filter(index=>!routeHidden(index)&&matnRouteMatches(index)&&gradeRouteMatches(index)),shown=c.indices.filter(routeIncluded).length;
-  const summary=element('p',english?c.indices.length+' paths · '+c.members.length+' distinct wordings · '+shown+' in view':c.indices.length+' طريق · '+c.members.length+' لفظ مميز · '+shown+' في العرض','muted');
+  const summary=element('p',clusterPathCount(c.indices.length)+' · '+clusterWordingCount(c.members.length)+' · '+clusterPathCount(shown)+(english?' in view':' في العرض'),'muted');
   const stat=element('p',tr('متوسط التشابه داخل المجموعة')+': '+(c.members.length>1?Math.round(c.mean)+'%':'—'),'cluster-stat');
   const cloud=element('div','','cluster-cloud');cloud.setAttribute('aria-label',tr('الألفاظ والعبارات المميزة'));
   const max=c.terms[0]?.weight||1;
