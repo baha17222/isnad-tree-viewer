@@ -269,7 +269,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
   <section class="panel workspace" aria-labelledby="treeTitle">
     <div class="pad">
       <div class="bar"><h2 id="treeTitle" tabindex="-1">الشجرة</h2>
-        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="transmissionToggle" type="button" aria-pressed="false" hidden>ألوان صيغ الأداء</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إعدادات العرض</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="narratorFontSize">حجم خط الرواة</label><input id="narratorFontSize" type="range" min="14" max="40" step="1" value="17"><output id="narratorFontValue" for="narratorFontSize" aria-live="polite">17 px</output></div><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button></div>
+        <div class="actions"><button id="allRoutes" hidden>عرض جميع الطرق</button><button id="timelineToggle" hidden>عرض مضغوط</button><button id="recalculateLayout" title="تقليل تقاطع الروابط وأطوالها مع الحفاظ على ترتيب الرواة">إعادة ترتيب الروابط</button><button id="transmissionToggle" type="button" aria-pressed="false" hidden>ألوان صيغ الأداء</button><button id="colorblindToggle" aria-pressed="false">وضع عمى الألوان</button><button id="accessibilityButton" type="button" aria-haspopup="dialog">إعدادات العرض</button><button id="fullscreenToggle" type="button" aria-pressed="false">ملء الشاشة</button><button id="magnifierToggle" type="button" aria-pressed="false">عدسة مكبرة</button><div class="zoom-controls" role="group" aria-label="تكبير الشجرة"><button id="zoomOut" type="button" aria-label="تصغير" title="تصغير">−</button><div class="zoom-percent"><input id="zoomLevel" type="number" min="1" max="800" step="1" inputmode="numeric" value="100" aria-label="نسبة التكبير المئوية" title="نسبة التكبير المئوية"><span aria-hidden="true">%</span></div><output id="zoomStatus" class="zoom-status" role="status" aria-live="polite" aria-atomic="true"></output><button id="zoomIn" type="button" aria-label="تكبير" title="تكبير">+</button></div><button id="zoom" type="button">الحجم الفعلي</button><div class="font-slider" role="group" aria-label="حجم خط الرواة"><label for="narratorFontSize">حجم خط الرواة</label><input id="narratorFontSize" type="range" min="14" max="40" step="1" value="17"><output id="narratorFontValue" for="narratorFontSize" aria-live="polite">17 px</output></div><button id="svgExport" dir="ltr">↓ SVG</button><button id="pngExport" dir="ltr">↓ PNG</button><button id="reportExport" type="button">تصدير تقرير Word</button></div>
       </div>
       <div id="sharedNotice" class="view-selection" hidden><small>شجرة مشتركة: يمكنك تعديلها دون تغيير مشروعك المحلي. نزّل نسخة JSON لحفظ تعديلاتك.</small><button id="returnPersonal" type="button">العودة إلى مشروعي</button></div>
       <div id="viewSelection" class="view-selection" aria-live="polite" hidden></div>
@@ -454,7 +454,7 @@ body.tree-fullscreen .graph{flex:1;min-height:0;max-height:none}
 </tbody></table></div><p>الإطار المتقطع حول نهاية الطريق وسيلة للتمييز البصري، وليس انقطاعاً في الإسناد. تبقى عبارة الجرح والتعديل وعدد روابط الطريق المرجع الأساسي؛ لا تعتمد على اللون وحده.</p>
 </section>
 <section class="help-section" id="help-saving"><h3 tabindex="-1">احفظ مشروعك وشاركه</h3>
-<h4>الحفظ في المتصفح ونسخة العمل</h4><p>يحفظ البرنامج التعديلات المحفوظة في المتصفح تلقائياً حتى عند إيقاف حفظ ملف العمل. هذه النسخة محلية وقد تضيع عند حذف بيانات المتصفح؛ نزّل نسخة JSON احتياطية.</p><ol class="help-steps"><li>اختر "حفظ نسخة العمل" لتحديد ملف JSON أو تحديث الملف المرتبط نفسه.</li><li>فعّل "الحفظ التلقائي" لكتابة التعديلات المحفوظة في الملف نفسه، وأوقفه للحفظ اليدوي فقط.</li><li>راجع حالة نسخة العمل. يحتاج الحفظ المباشر إلى متصفح يدعم الوصول للملفات مثل Chrome أو Edge وإذن كتابة. إذا تغيّر الملف خارج البرنامج أعد فتحه أو احفظ نسخة أخرى. قد يلزم تجديد الإذن بعد إعادة التحميل.</li></ol><h4>اختر نوع الملف أو رابط المشاركة</h4><div class="help-table-wrap"><table class="help-table "><thead><tr><th>الأداة</th><th>ما يُحفظ</th><th>الاستخدام</th></tr></thead><tbody><tr><td><span class="help-faux-btn">تنزيل نسخة JSON</span></td><td>المشروع كاملاً، بما في ذلك الطرق المخفية والتقديرات والتواريخ والملاحظات والمدارات اليدوية. لا يحفظ مرشحات العرض أو التكبير.</td><td>نسخة احتياطية قابلة للتحرير.</td></tr><tr><td><span class="help-faux-btn">SVG</span></td><td>الرسم المعروض ومفاتيحه دون قائمة الطرق أو أدوات التحكم.</td><td>صورة متجهية قابلة للتكبير دون فقد الجودة.</td></tr><tr><td><span class="help-faux-btn">PNG</span></td><td>الرسم المعروض فقط كصورة نقطية.</td><td>إدراج الرسم في مستند أو إرساله.</td></tr><tr><td><span class="help-faux-btn">مشاركة الشجرة</span></td><td>المشروع كاملاً مع الطرق المختارة والإخفاء والعرض الزمني أو المضغوط وحالة مؤشر المدار والتكبير وعمى الألوان.</td><td>فتح الشجرة مباشرة بالرابط.</td></tr></tbody></table></div><p>تصدير الصور لا يتضمن قائمة الطرق والمصادر والملاحظات أو العدسة المكبرة؛ التكبير على الشاشة لا يغيّر أبعاد الملف المصدّر. إعدادات الخط المحلية وملف العمل المرتبط لا تنتقل مع رابط المشاركة.</p><h4>خصوصية المشاركة</h4><p>اضغط "مشاركة الشجرة" ثم انسخ الرابط. يحتوي الرابط على نسخة المشروع بأكمله، بما في ذلك الملاحظات والطرق غير المعروضة، ويُضغط تلقائياً باستخدام gzip عندما يدعمه المتصفح. لا يرفع الرابط الكامل البيانات إلى خادم، لكن أي شخص يملكه يمكنه قراءة المشروع. اختر "إنشاء رابط قصير" فقط إذا قبلت إرسال الرابط الكامل إلى خدمة is.gd الخارجية.</p><p>الشجرة المشتركة منفصلة عن مشروع المستلم المحلي؛ يمكنه تنزيل JSON لحفظ تعديلاته أو الضغط على "العودة إلى مشروعي". إذا كانت الروابط طويلة جداً أو مبتورة في تطبيقات المراسلة فأرسل ملف JSON بدلاً منها.</p>
+<h4>الحفظ في المتصفح ونسخة العمل</h4><p>يحفظ البرنامج التعديلات المحفوظة في المتصفح تلقائياً حتى عند إيقاف حفظ ملف العمل. هذه النسخة محلية وقد تضيع عند حذف بيانات المتصفح؛ نزّل نسخة JSON احتياطية.</p><ol class="help-steps"><li>اختر "حفظ نسخة العمل" لتحديد ملف JSON أو تحديث الملف المرتبط نفسه.</li><li>فعّل "الحفظ التلقائي" لكتابة التعديلات المحفوظة في الملف نفسه، وأوقفه للحفظ اليدوي فقط.</li><li>راجع حالة نسخة العمل. يحتاج الحفظ المباشر إلى متصفح يدعم الوصول للملفات مثل Chrome أو Edge وإذن كتابة. إذا تغيّر الملف خارج البرنامج أعد فتحه أو احفظ نسخة أخرى. قد يلزم تجديد الإذن بعد إعادة التحميل.</li></ol><h4>اختر نوع الملف أو رابط المشاركة</h4><div class="help-table-wrap"><table class="help-table "><thead><tr><th>الأداة</th><th>ما يُحفظ</th><th>الاستخدام</th></tr></thead><tbody><tr><td><span class="help-faux-btn">تنزيل نسخة JSON</span></td><td>المشروع كاملاً، بما في ذلك الطرق المخفية والتقديرات والتواريخ والملاحظات والمدارات اليدوية. لا يحفظ مرشحات العرض أو التكبير.</td><td>نسخة احتياطية قابلة للتحرير.</td></tr><tr><td><span class="help-faux-btn">SVG</span></td><td>الرسم المعروض ومفاتيحه دون قائمة الطرق أو أدوات التحكم.</td><td>صورة متجهية قابلة للتكبير دون فقد الجودة.</td></tr><tr><td><span class="help-faux-btn">PNG</span></td><td>الرسم المعروض فقط كصورة نقطية.</td><td>إدراج الرسم في مستند أو إرساله.</td></tr><tr><td><span class="help-faux-btn">تصدير تقرير Word</span></td><td>تقرير قابل للتحرير: الحديث المرجعي، جميع الطرق بمصادرها وأسانيدها ومتونها، ثم الشجرة الكاملة وشجرة لكل مدار بارز أو يدوي، دون التقيد بمرشحات العرض.</td><td>تقرير Word</td></tr><tr><td><span class="help-faux-btn">مشاركة الشجرة</span></td><td>المشروع كاملاً مع الطرق المختارة والإخفاء والعرض الزمني أو المضغوط وحالة مؤشر المدار والتكبير وعمى الألوان.</td><td>فتح الشجرة مباشرة بالرابط.</td></tr></tbody></table></div><p>تصدير الصور لا يتضمن قائمة الطرق والمصادر والملاحظات أو العدسة المكبرة؛ التكبير على الشاشة لا يغيّر أبعاد الملف المصدّر. إعدادات الخط المحلية وملف العمل المرتبط لا تنتقل مع رابط المشاركة.</p><h4>خصوصية المشاركة</h4><p>اضغط "مشاركة الشجرة" ثم انسخ الرابط. يحتوي الرابط على نسخة المشروع بأكمله، بما في ذلك الملاحظات والطرق غير المعروضة، ويُضغط تلقائياً باستخدام gzip عندما يدعمه المتصفح. لا يرفع الرابط الكامل البيانات إلى خادم، لكن أي شخص يملكه يمكنه قراءة المشروع. اختر "إنشاء رابط قصير" فقط إذا قبلت إرسال الرابط الكامل إلى خدمة is.gd الخارجية.</p><p>الشجرة المشتركة منفصلة عن مشروع المستلم المحلي؛ يمكنه تنزيل JSON لحفظ تعديلاته أو الضغط على "العودة إلى مشروعي". إذا كانت الروابط طويلة جداً أو مبتورة في تطبيقات المراسلة فأرسل ملف JSON بدلاً منها.</p>
 </section>
 <section class="help-section" id="help-troubleshooting"><h3 tabindex="-1">حل المشكلات والحدود</h3>
 <div class="help-table-wrap"><table class="help-table "><thead><tr><th>المشكلة</th><th>ما الذي تراجعه؟</th></tr></thead><tbody><tr><td>راوٍ مكرر أو حلقة في الإسناد</td><td>تحقق من الهوية والأسماء المتشابهة وترتيب السند قبل الدمج.</td></tr><tr><td>عدد طرق الرسم أقل مما توقعت</td><td>راجع مربعات الاختيار ومرشحات الرواة وتطابق نهايات الطرق.</td></tr><tr><td>الخط صغير رغم ضبطه</td><td>راجع نسبة التكبير واضغط "الحجم الفعلي" أو ارفع التكبير.</td></tr><tr><td>التنبيه الزمني لا يظهر</td><td>تأكد من حفظ وفاة الشيخ وميلاد التلميذ وأن الرابط ضمن الطرق المعروضة.</td></tr><tr><td>تعذّر الحفظ أو فتح رابط</td><td>تحقق من الإذن والمتصفح واستخدم تنزيل JSON احتياطياً.</td></tr></tbody></table></div><p>يدعم المشروع حتى 200 طريق، ومن اسمين إلى 60 اسماً في كل طريق. اختر مجموعة طرق أصغر إذا ازدحمت الشجرة. تبقى مراجعة المصادر وتوثيق الرواة ودراسة العلل والحكم على الروايات مسؤولية الباحث؛ لا يقوم البرنامج بالتحقيق تلقائياً.</p>
@@ -985,6 +985,7 @@ for(const [key,value] of [["أدخل نص كل رواية في حقل «متن �
 for(const [key,value] of [["النسبة من طرق المجموعة التي تتضمن العبارة كاملة. المقترحات تقريبية لغوية وليست تحليلاً دلالياً.", "Percentage of cluster paths containing the complete phrase. Suggestions are lexical approximations, not semantic analysis."], ["العبارات المعروضة", "Displayed phrases"], ["عبارات مقترحة", "Suggested phrases"], ["عباراتي", "My phrases"], ["المقترحة وعباراتي", "Suggested and my phrases"], ["أضف كلمات أو عبارات للمقارنة", "Add words or phrases to compare"], ["عبارة في كل سطر", "One phrase per line"], ["إضافة العبارات", "Add phrases"], ["لم تُضف عبارة جديدة. الحد الأقصى 100 عبارة، كل منها 500 حرف.", "No new phrase added. Limit: 100 phrases, 500 characters each."], ["اختر عباراتك أو أضف المقترحات بزر +. انقر نص العبارة لتصفية الطرق. لا يؤثر الاختيار في التجميع نفسه.", "Enter your own phrases or save suggestions with +. Click the phrase itself to filter paths. This does not change clustering."], ["محفوظة في عباراتي", "Saved in My phrases"], ["إزالة العبارة من عباراتي", "Remove from My phrases"], ["إضافة العبارة إلى عباراتي", "Add to My phrases"], ["لم تضف أي عبارات بعد.", "No custom phrases yet."], ["لا توجد مقترحات مناسبة. أضف عبارات للمقارنة.", "No suitable suggestions. Add phrases to compare."]]) en.set(key,value);
 en.set("الحد الأقصى لكل عبارة 500 حرف.","Each phrase can contain up to 500 characters.");
 for(const [key,value] of [["قارن المتون ومجموعاتها", "Compare matns and clusters"], ["عبارات مقترحة: يولّد البرنامج حتى 12 عبارة أو كلمة اعتماداً على تواترها وتباينها بين المجموعات، مع تفضيل السياق الأطول وحدود الجمل التقريبية وتقليل الشذرات المتكررة.", "Suggested phrases: up to 12 automatically ranked words or phrases, using frequency, between-cluster contrast, approximate clause boundaries, and suppression of redundant fragments."], ["عباراتي: اكتب كلمة أو عبارة كاملة في كل سطر ثم اضغط «إضافة العبارات». يمكنك إضافة عبارات لا توجد في أي متن؛ تظهر لها نسبة 0٪. الحد 100 عبارة، و500 حرف لكل عبارة.", "My phrases: enter one word or complete phrase per line, then click “Add phrases”. A phrase absent from every matn displays 0%. Up to 100 phrases, 500 characters each."], ["المقترحة وعباراتي: يجمع القائمتين دون تكرار. اضغط + بجانب أي مقترح لحفظه، أو − بجانب عبارة محفوظة لإزالتها من اختياراتك (قد تبقى ظاهرة إن كانت من المقترحات).", "Suggested and my phrases: combines both lists without duplicates. Use + to save a suggestion or − to remove a saved phrase (it may still appear if automatically suggested)."], ["مثال تدريبي على جدول العبارات", "Practice phrase comparison"], ["مثال: مجموعة فيها ثلاث طرق بلفظ السوق، ومجموعة أخرى فيها طريقان بلفظ النهر.", "Example: one cluster has three paths mentioning the market, and another has two mentioning the river."], ["النسب من الطرق الأصلية لا من الصيغ المميزة فقط. لا تُحسب المرادفات أو الصيغ التي تختلف بحرف عطف ملتصق على أنها مطابقة. الاختيارات محفوظة مع المشروع ولا تغير التجميع. المقترحات تقريب لغوي، لا تحليل دلالي أو حكم على الرواية.", "Percentages count original paths, not just distinct wordings. Synonyms and forms with a different attached conjunction are not treated as exact matches. Selections are saved with the project and do not change clustering. Suggestions are lexical approximations, not semantic analysis or hadith rulings."], ["إذا لم تظهر عبارة ذات دلالة في المقترحات، فأضفها بنفسك في «عباراتي»؛ لا يلزم أن تكون ضمن الكلمات الظاهرة في سحابة الكلمات.", "If an important phrase is missing from suggestions, add it under “My phrases”; it need not appear in the word cloud."], ["يمكنك الخروج من الجولة في أي وقت بواسطة زر «إنهاء الجولة» أو Esc. تتدرج الجولة من إدخال طريقين إلى تصنيف الطرق، وإعداد صيغ الأداء والتواريخ، والمقارنة والتجميع واختيار العبارات ثم أدوات العرض والحفظ.", "Exit at any time using “Exit tutorial” or Esc. The tour progresses from two paths through grading, transmission modes, dates, matn comparison, clustering and custom phrases, then display and saving tools."]]) en.set(key,value);
+for(const [key,value] of [["تصدير تقرير Word","Export report (Word)"],["جارٍ إعداد تقرير Word…","Preparing Word report…"],["تم تصدير تقرير Word.","Word report exported."],["تعذّر تصدير تقرير Word.","Could not export Word report."],["تقرير Word","Word report"],["تقرير قابل للتحرير: الحديث المرجعي، جميع الطرق بمصادرها وأسانيدها ومتونها، ثم الشجرة الكاملة وشجرة لكل مدار بارز أو يدوي، دون التقيد بمرشحات العرض.","Editable report: reference hadith, all paths with their sources, isnads and matns, then the complete tree and a tree for each highlighted or manual madar, regardless of display filters."]]) en.set(key,value);
 function tr(text) {
  if(!english||typeof text!=='string')return text;
  if(en.has(text))return en.get(text);
@@ -2751,6 +2752,7 @@ function render(refineLayout=false,preserveFontLayout=false) {
   $('timelineToggle').hidden=!drawing?.hasDates;
   $('timelineToggle').textContent=tr(drawing?.timeline?'عرض مضغوط':'عرض زمني');
   $('svgExport').disabled = $('pngExport').disabled = !drawing;
+  $('reportExport').disabled = reportBusy || !project.routes.length;
   clearPathHighlights=()=>{};
   $('graph').onpointerleave=null;
   $('graph').innerHTML = drawing?.svg() ?? '';
@@ -3548,11 +3550,11 @@ $('projectFile').onchange = async event=>{
     status(error instanceof SyntaxError?'تعذّرت قراءة ملف JSON.':error.message,true);
   }
 };
-function download(blob,extension) {
+function download(blob,extension,title=project.title) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = (project.title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,90) || 'isnad')+'.'+extension;
+  link.download = (title.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,90) || 'isnad')+'.'+extension;
   document.body.append(link);
   link.click();
   link.remove();
@@ -3793,6 +3795,140 @@ $('pngExport').onclick = async ()=>{
   } catch { status('تعذّر تصدير PNG. جرّب تصدير SVG أو عرض طريق واحد.',true); }
   finally { URL.revokeObjectURL(url); }
 };
+// Build an editable Word report entirely in the browser, without external services.
+let reportBusy=false;
+const reportXML=value=>escaped(String(value??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,''));
+const reportNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+function reportSnapshot(){
+  const entries=[...project.routes.entries()], reference=matnReferenceIndex();
+  const translate=(ar,en)=>english?en:ar;
+  const routes=entries.map(([index,route])=>({number:index+1,source:route.source,
+    isnad:sourceOrder(route.chain,project.narratorRoles,project.narratorOrigins).join(' · '),matn:route.matn||''}));
+  const madar=calculateMadar(entries,project.narratorRoles,project.narratorOrigins);
+  const names=[...new Set([...madarHighlights(madar).keys(),...(project.manualMadars??[])])]
+    .filter(name=>madar.stats.has(name))
+    .sort((a,b)=>madar.stats.get(b).score-madar.stats.get(a).score||a.localeCompare(b,'ar'));
+  const groups=[], included=new Set();
+  const oldTimeline=timelineEnabled,oldMadar=madarEnabled;
+  try{
+    timelineEnabled=false;madarEnabled=true;
+    function add(title,subset,description=''){
+      const graph=makeDrawing(subset);
+      if(graph)groups.push({title,description,numbers:subset.map(([i])=>i+1),svgText:graph.svg(),width:graph.width,height:graph.height});
+    }
+    add(translate('الشجرة الكاملة','Complete isnad tree'),entries);
+    for(const name of names){
+      const subset=entries.filter(([,route])=>route.chain.includes(name));
+      for(const [i] of subset)included.add(i);
+      add(translate('مدار: ','Madar: ')+name,subset,translate('مؤشر المدار: ','Madar index: ')+madarScore(madar.stats.get(name)));
+    }
+    if(names.length){
+      const other=entries.filter(([i])=>!included.has(i));
+      if(other.length)add(translate('الطرق خارج المدارات المحددة','Paths outside the selected madars'),other);
+    }
+  }finally{timelineEnabled=oldTimeline;madarEnabled=oldMadar;}
+  return {title:project.title,english,reference:reference>=0?reference:0,routes,groups,madarCount:names.length};
+}
+async function reportPNG(graph){
+  const url=URL.createObjectURL(new Blob([graph.svgText],{type:'image/svg+xml;charset=utf-8'}));
+  try{
+    const img=new Image();img.src=url;await img.decode();
+    const scale=Math.min(3,8192/graph.width,8192/graph.height,Math.sqrt(20_000_000/(graph.width*graph.height)));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(graph.width*scale));canvas.height=Math.max(1,Math.round(graph.height*scale));
+    const context=canvas.getContext('2d');if(!context)throw Error('Canvas unavailable');
+    context.drawImage(img,0,0,canvas.width,canvas.height);
+    const png=await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('PNG export failed')),'image/png'));
+    return new Uint8Array(await png.arrayBuffer());
+  }finally{URL.revokeObjectURL(url);}
+}
+// ZIP store method: DOCX is an Open Packaging Convention ZIP container.
+const reportCRCTable=Uint32Array.from({length:256},(_,i)=>{
+  let c=i;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);return c>>>0;
+});
+function reportZip(files){
+  const encoder=new TextEncoder(),parts=[],central=[];let offset=0;
+  for(const [name,value] of files){
+    const n=encoder.encode(name),data=typeof value==='string'?encoder.encode(value):value;
+    let crc=0xffffffff;for(const b of data)crc=(crc>>>8)^reportCRCTable[(crc^b)&255];crc=(crc^0xffffffff)>>>0;
+    const local=new Uint8Array(30+n.length),v=new DataView(local.buffer);
+    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(12,0x21,true);
+    v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,n.length,true);local.set(n,30);
+    const c=new Uint8Array(46+n.length),w=new DataView(c.buffer);
+    w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x0800,true);w.setUint16(14,0x21,true);
+    w.setUint32(16,crc,true);w.setUint32(20,data.length,true);w.setUint32(24,data.length,true);w.setUint16(28,n.length,true);w.setUint32(42,offset,true);c.set(n,46);
+    parts.push(local,data);central.push(c);offset+=local.length+data.length;
+  }
+  const end=new Uint8Array(22),e=new DataView(end.buffer);
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,central.length,true);e.setUint16(10,central.length,true);
+  e.setUint32(12,central.reduce((sum,c)=>sum+c.length,0),true);e.setUint32(16,offset,true);
+  return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function buildReportDOCX(snapshot,images){
+  const rtl=!snapshot.english,t=(ar,en)=>rtl?ar:en,xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const wns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const relns='http://schemas.openxmlformats.org/package/2006/relationships';
+  const rpr=(arabic,bold=false)=>'<w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+(bold?'<w:b/><w:bCs/>':'')+(arabic?'<w:rtl/>':'')+'</w:rPr>';
+  function run(value,bold=false){
+    const s=String(value??''),arabic=/[\u0600-\u06ff\u0750-\u08ff]/u.test(s);
+    return '<w:r>'+rpr(arabic,bold)+s.split(/\r?\n/).map((line,i)=>(i?'<w:br/>':'')+'<w:t xml:space="preserve">'+reportXML(line)+'</w:t>').join('')+'</w:r>';
+  }
+  function para(value,style='Normal',page=false,label=''){
+    const arabic=rtl||/[\u0600-\u06ff\u0750-\u08ff]/u.test(value);
+    return '<w:p><w:pPr><w:pStyle w:val="'+style+'"/>'+(page?'<w:pageBreakBefore/>':'')+(arabic?'<w:bidi/><w:jc w:val="right"/>':'')+'</w:pPr>'+(label?run(label+': ',true):'')+run(value)+'</w:p>';
+  }
+  const section=landscape=>'<w:sectPr><w:type w:val="nextPage"/><w:pgSz w:w="'+(landscape?15840:12240)+'" w:h="'+(landscape?12240:15840)+'"'+(landscape?' w:orient="landscape"':'')+'/><w:pgMar w:top="900" w:right="900" w:bottom="900" w:left="900" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr>';
+  function routeContent(route){
+    return para(route.source,'Normal',false,t('المصدر','Source'))+para(route.isnad,'Normal',false,t('الإسناد','Isnad'))+
+      para(route.matn||t('لم يُدخل متن','No matn recorded'),'Normal',false,t('المتن','Matn'));
+  }
+  let body=para(snapshot.title||t('تقرير الحديث','Hadith report'),'Title');
+  body+=para(t('الحديث المرجعي','Reference hadith'),'Heading1');
+  if(snapshot.routes[snapshot.reference])body+=routeContent(snapshot.routes[snapshot.reference]);
+  body+=para(t('جميع الطرق','All transmission routes')+' ('+snapshot.routes.length+')','Heading1');
+  for(const route of snapshot.routes)body+=para(t('الطريق ','Route ')+route.number,'Heading2')+routeContent(route);
+  body+='<w:p><w:pPr>'+section(false)+'</w:pPr></w:p>';
+  body+=para(t('الملحق: أشجار الأسانيد','Appendix: Isnad trees'),'Heading1');
+  body+=para(t('المدارات: أبرز 25٪ من المؤشرات الموجبة (مع المتعادلين) والمدارات المحددة يدوياً. قد يشترك الطريق في أكثر من مدار.','Madars: top 25% of positive scores (including ties), plus manually marked madars. A path may belong to more than one madar.'));
+  if(!snapshot.madarCount)body+=para(t('لا توجد مدارات متفرعة أو محددة يدوياً.','No branching or manually marked madars.'));
+  function image(graph,i){
+    const factor=Math.min(9.65*914400/graph.width,5.35*914400/graph.height);
+    const cx=Math.round(graph.width*factor),cy=Math.round(graph.height*factor),id=i+1;
+    return '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+id+'" name="Tree '+id+'" descr="'+reportXML(graph.title)+'"/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+id+'" name="Tree '+id+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdTree'+id+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+  }
+  snapshot.groups.forEach((graph,i)=>{
+    body+=para(graph.title,'Heading2',i>0);
+    if(graph.description)body+=para(graph.description);
+    body+=para(graph.numbers.join('، ').replaceAll('، ',rtl?'، ':', '),'Normal',false,t('الطرق','Routes'));
+    body+=image(graph,i);
+  });
+  body+=section(true);
+  const styles=xml+'<w:styles xmlns:w="'+wns+'"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'+
+    [['Title','Title',44],['Heading1','heading 1',34],['Heading2','heading 2',28]].map(([id,name,size])=>'<w:style w:type="paragraph" w:styleId="'+id+'"><w:name w:val="'+name+'"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="200" w:after="100"/>'+(id==='Title'?'':'<w:outlineLvl w:val="'+(id==='Heading1'?0:1)+'"/>')+'</w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="206653"/><w:sz w:val="'+size+'"/><w:szCs w:val="'+size+'"/></w:rPr></w:style>').join('')+'</w:styles>';
+  const files=[
+    ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],
+    ['_rels/.rels',xml+'<Relationships xmlns="'+relns+'"><Relationship Id="rId1" Type="'+reportNS+'/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml',xml+'<w:document xmlns:w="'+wns+'" xmlns:r="'+reportNS+'" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>'+body+'</w:body></w:document>'],
+    ['word/styles.xml',styles],
+    ['word/_rels/document.xml.rels',xml+'<Relationships xmlns="'+relns+'"><Relationship Id="rIdStyles" Type="'+reportNS+'/styles" Target="styles.xml"/>'+images.map((_,i)=>'<Relationship Id="rIdTree'+(i+1)+'" Type="'+reportNS+'/image" Target="media/tree'+(i+1)+'.png"/>').join('')+'</Relationships>'],
+    ...images.map((bytes,i)=>['word/media/tree'+(i+1)+'.png',bytes])
+  ];
+  return reportZip(files);
+}
+$('reportExport').onclick=async()=>{
+  if(reportBusy||!project.routes.length)return;
+  reportBusy=true;$('reportExport').disabled=true;$('reportExport').setAttribute('aria-busy','true');
+  status('جارٍ إعداد تقرير Word…');
+  try{
+    const snapshot=reportSnapshot(),images=[];
+    for(const graph of snapshot.groups)images.push(await reportPNG(graph));
+    download(buildReportDOCX(snapshot,images),'docx',snapshot.title);
+    status('تم تصدير تقرير Word.');
+  }catch(error){console.error(error);status('تعذّر تصدير تقرير Word.',true);}
+  finally{reportBusy=false;$('reportExport').disabled=!project.routes.length;$('reportExport').removeAttribute('aria-busy');}
+};
+
 async function initializeStudio(){
   try {
     english=localStorage.getItem(storageKey+'-language')==='en';applyLanguage();
@@ -3875,7 +4011,7 @@ const tourSteps=[
  {id:'zoom',target:'#zoomLevel',ar:['كبّر الشجرة واضبط الخط','جرّب نسبة التكبير أو «الحجم الفعلي». شريط حجم خط الرواة يغيّر النص دون تغيير التكبير. عند تكبير 42٪ يظهر خط 17 px بحجم 7.14 px تقريباً.'],en:['Zoom and resize text','Try the zoom percentage or "Actual size". The narrator font slider changes text without changing zoom. At 42% zoom, 17 px appears about 7.14 px.']},
  {id:'readability',target:'#colorblindToggle',ar:['إمكانية القراءة','جرّب «وضع عمى الألوان»، أو «إعدادات العرض» للتباين العالي وسماكة الروابط. العدسة المكبرة تكبّر الجزء المحدد 4 مرات. يمكن الجمع بين هذه الخيارات.'],en:['Improve readability','Try "Colorblind mode" or "Display settings" for high contrast and link thickness. The magnifier enlarges the selected area 4×. These options can be combined.']},
  {id:'fullscreen',target:()=>treeFullscreen?$('fullscreenExitBar'):$('fullscreenToggle'),ar:['ملء الشاشة','اضغط «ملء الشاشة». يبقى زر الخروج وحجم الخط والعدسة متاحين. اضغط زر «إنهاء ملء الشاشة» للرجوع إلى الجولة. Esc ينهي الجولة كلها.'],en:['Fullscreen','Click "Fullscreen". The exit button, font slider, and magnifier remain available. Use the fullscreen exit button to return to the tour. Esc exits the entire tutorial.']},
- {id:'save',target:'#saveCopy',ar:['الحفظ والتصدير والمشاركة','نزّل JSON لحفظ مشروع قابل للتعديل، أو SVG/PNG لصورة الرسم، أو «مشاركة الشجرة» للرابط. حفظ نسخة العمل والحفظ التلقائي معطلان أثناء التدريب؛ يعودان إلى حالتهما السابقة عند الانتهاء. اضغط «إنهاء» لاستعادة مشروعك.'],en:['Save, export, and share','Download JSON for an editable project, SVG/PNG for the graph, or use "Share tree" for a link. Working-file saving and autosave are paused during practice and restored afterward. Click Finish to return to your project.']}
+ {id:'save',target:'#saveCopy',ar:['الحفظ والتصدير والمشاركة','نزّل JSON لحفظ مشروع قابل للتعديل، أو SVG/PNG لصورة الرسم، أو «تصدير تقرير Word» للحديث المرجعي وجميع الطرق وملحق الأشجار بحسب المدارات، أو «مشاركة الشجرة» للرابط. حفظ نسخة العمل والحفظ التلقائي معطلان أثناء التدريب؛ يعودان إلى حالتهما السابقة عند الانتهاء. اضغط «إنهاء» لاستعادة مشروعك.'],en:['Save, export, and share','Download JSON for an editable project, SVG/PNG for the graph, "Export report (Word)" for the reference hadith, all paths and the tree appendix by madar, or use "Share tree" for a link. Working-file saving and autosave are paused during practice and restored afterward. Click Finish to return to your project.']}
 ];
 function tourNarratorElement(name=demoTeacher){
  const graph=$('graph');const idx=drawing?.names.indexOf(name)??-1;
