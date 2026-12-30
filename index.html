@@ -2677,6 +2677,16 @@ function renderMatnClusters(entries,ref){
  form.append(field,add);
  toolbar.append(modeRow,form,msg,element('small',tr('اختر عباراتك أو أضف المقترحات بزر +. انقر نص العبارة لتصفية الطرق. لا يؤثر الاختيار في التجميع نفسه.')));
  matrix.append(toolbar);
+ // Duplicate the wording filter controls beside the frequency table; the
+ // project remains the single source of truth for the filtering mode.
+ const filterTools=element('div','','cluster-controls');
+ const additiveLabel=element('label','','check matn-additive-control'),additive=element('input','');
+ additive.id='matrixAdditive';additive.type='checkbox';additive.checked=project.matnAdditive===true;
+ additiveLabel.append(additive,document.createTextNode(tr('تصفية تراكمية (جميع العبارات)')));
+ additive.onchange=()=>{setMatnAdditive(additive.checked);$('matrixAdditive')?.focus({preventScroll:true});};
+ const clearMatrix=clusterButton('إزالة المرشح',()=>{clearMatnFilter();$('matrixAdditive')?.focus({preventScroll:true});},!project.matnFilter);
+ clearMatrix.id='clearMatrixFilter';
+ filterTools.append(additiveLabel,clearMatrix);matrix.append(filterTools);
  const head=element('thead',''),hr=element('tr','');hr.append(element('th',tr('العبارة')));
  clusters.forEach((c,i)=>{const h=element('th',tr('مجموعة')+' '+(i+1));h.scope='col';hr.append(h);});
  head.append(hr);table.append(head);
