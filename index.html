@@ -1056,6 +1056,8 @@ const knownRoles = new Map([
 // Source-checked practice dataset. The judgments below are attributed examples,
 // not an independent takhrij. Unknown dates and differing formulas are left blank.
 // Bibliographical and rijal references are retained in the notes and comments.
+// Use exact built-in assessment labels and their default tones where possible.
+// Keep custom descriptions only when a qualifier would otherwise be lost.
 const cheeseAbdMatn='أتى رسول الله صلى الله عليه وسلم بجبنة في غزوة تبوك فقيل يا رسول الله إن هذا طعام يصنعه أهل فارس أخشى أن يكون فيه ميتة قال: سموا الله عليه، وكلوا';
 const cheeseAbuDawudMatn='أتي النبي صلى الله عليه وسلم بجبنة في تبوك، فدعا بسكين، فسمى وقطع';
 const cheeseExampleRoutes=[
@@ -1073,18 +1075,18 @@ const cheeseExampleRoutes=[
 // Ibn Hajar, Taqrib al-Tahdhib, entries 5117, 227, 7655, 5573, 5341,
 // 3092, 6598, 4064, 3575, 2533, 2978, 878. Tone is a UI convention.
 const cheeseAssessments={
-  [amr]:{label:'صدوق يهم (ابن حجر)',tone:52},
-  [ibrahim]:{label:'صدوق يهم (ابن حجر)',tone:52},
-  [yahya]:{label:'ثقة (ابن حجر)',tone:90},
-  [isa]:{label:'ثقة مأمون (ابن حجر)',tone:95},
-  [shabi]:{label:'ثقة (ابن حجر)',tone:90},
+  [amr]:{label:'صدوق يهم',tone:52},
+  [ibrahim]:{label:'صدوق يهم',tone:52},
+  [yahya]:{label:'ثقة',tone:90},
+  [isa]:{label:'ثقة',tone:90},
+  [shabi]:{label:'ثقة',tone:90},
   'قيس بن الربيع':{label:'صدوق تغير لما كبر (ابن حجر)',tone:45},
   'الضحاك بن مزاحم':{label:'صدوق كثير الإرسال (ابن حجر)',tone:55},
-  'جابر الجعفي':{label:'ضعيف (ابن حجر)',tone:20},
-  'مسدد':{label:'ثقة حافظ (ابن حجر)',tone:98},
+  'جابر الجعفي':{label:'ضعيف',tone:23},
+  'مسدد':{label:'ثقة',tone:90},
   'عبد الرزاق':{label:'ثقة حافظ؛ تغير بآخره (ابن حجر)',tone:85},
-  'ابن أبي شيبة':{label:'ثقة حافظ (ابن حجر)',tone:98},
-  [dawud]:{label:'ثقة حافظ (ابن حجر)',tone:98}
+  'ابن أبي شيبة':{label:'ثقة',tone:90},
+  [dawud]:{label:'ثقة',tone:90}
 };
 // Only stated years, not guesses. Ibn Abbas 3 BH and 68 AH (Taqrib 3409);
 // Ibn Umar 73 or early 74, Isa 187 or 191, Jabir 127 or 132: left undated.
